@@ -403,6 +403,30 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   - questions en français : `^(comment|pourquoi|combien|quand|quel|quelle|quels|quelles|qui|que|qu'|quoi|est-ce|peut-on|faut-il|dois-je|puis-je|où)[ '-]`
 - **Filtre « requêtes de marque »** (annoncé par Google le 20/11/2025) : absent des sites à faible
   volume d'impressions, probablement le cas de terouva.com aujourd'hui.
-- **À faire, accès d'Hugo requis** : connexion à la Search Console dans le navigateur de la session,
-  puis lecture des deux filtres et ajout des H2. Les mesures en retard du 29/11 et du 3/12 se font
-  dans la même séance.
+- **Search Console lue le soir même** (Chrome d'Hugo). Total 16 mois (données depuis le 11/10) :
+  70 clics, 6 990 impressions, position 17,1, 460 requêtes. Regex huit mots : 27 requêtes, 141
+  impressions, 0 clic. Regex questions : 46 requêtes, 127 impressions, 0 clic.
+- **Question en H2, cinq pages** (`4f64888`), chaque question déjà servie par sa page dédiée :
+  guide répondre à une annonce (« bonjour je suis intéressé par votre annonce de location », 49 imp.,
+  pos. 7,8), signer le bail le jour de la visite (« combien de temps entre la visite et la signature
+  du bail », 36, 8,9 : section ajoutée), garant de plusieurs personnes (18 imp. en cinq formulations,
+  6 à 10), à quel âge louer (6, 8,4), RSA-AAH et garant (4, 10,5). Notes « Ce qui a changé » datées.
+  IndexNow (HTTP 200). Laissé : « bail à un seul nom mais vit en couple impôt » (3 imp.), il faudrait
+  des faits fiscaux sourcés.
+- **Mesures du 29/11 et du 3/12** (avant : 15/10 au 12/11, 29 jours ; après : 16/11 au 7/12,
+  22 jours ; impressions, position) : garant de plusieurs 81 / 9,6 → 183 / 8,2 ; louer sans avis
+  d'imposition 81 / 8,1 → 276 / 7,5 (1 clic) ; acompte 92 / 6,7 → 167 / 10,2 ; changer de garant
+  99 / 11,5 → 115 / 12,6 ; à quel âge 130 / 6,2 → 97 / 6,7 ; guide répondre 273 / 6,0 → 243 / 7,0 ;
+  guide garant-caution 78 / 43,2 → 220 / 65,7 (plus de requêtes génériques) ; refus 51 / 43,6 →
+  60 / 43,9 ; louer sans garant 30 / 76,4 → 38 / 82,2. Les titres en question doublent ou triplent
+  les impressions, pas encore les clics. Les trois guides piliers ne bougent pas.
+- **Pages outil du 19/11** : seule `meilleures-applications-trouver-location` apparaît (44 imp.,
+  31,5). Jinka : « Détectée, actuellement non indexée », jamais explorée.
+- **Indexation** : 92 pages dans l'index, 59 hors index : 48 détectées non explorées, 8 explorées
+  non indexées (7 images de partage et `flux.xml`, normal ; une vraie page,
+  `location-appartement-pour-stage`), 3 redirections `http` / `www` (normal). Plan du site déclaré
+  le 4/11, lu le 7/12, 141 adresses.
+- **404 servie** : `/blog/negocier-le-loyer-avant-signature-bail` (absente du dépôt, affichée en
+  position 1) redirige vers l'article (`48e6cd8`).
+- **Reste à Hugo** : « Demander une indexation » dans la Search Console pour les pages modifiées et
+  les quatre pages outil non explorées (quota d'une dizaine par jour).
