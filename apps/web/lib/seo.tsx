@@ -83,6 +83,22 @@ export function filAriane(etapes: Array<{ nom: string; chemin: string }>) {
   };
 }
 
+/**
+ * Date d'un schéma Article : le test des résultats enrichis de Google refuse
+ * une date seule (« il manque le fuseau horaire », relevé le 9 décembre).
+ * Les fichiers ne portent que le jour ; on le date à 9 h, heure de Paris,
+ * avec le décalage du jour (+01:00 l'hiver, +02:00 l'été).
+ */
+export function dateSchema(jour: string): string {
+  const midi = new Date(`${jour}T12:00:00Z`);
+  const decalage =
+    new Intl.DateTimeFormat("en", { timeZone: "Europe/Paris", timeZoneName: "longOffset" })
+      .formatToParts(midi)
+      .find((p) => p.type === "timeZoneName")
+      ?.value.replace("GMT", "") || "+01:00";
+  return `${jour}T09:00:00${decalage}`;
+}
+
 /** Bloc `<script type="application/ld+json">`, à poser dans une page. */
 export function DonneesStructurees({ data }: { data: unknown }) {
   return (

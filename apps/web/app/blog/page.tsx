@@ -15,7 +15,7 @@ import {
   piliersAvecPage,
   piliersHabites,
 } from "@/lib/blog";
-import { DonneesStructurees, filAriane, pageMetadata } from "@/lib/seo";
+import { DonneesStructurees, dateSchema, filAriane, pageMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site";
 
 /*
@@ -89,8 +89,8 @@ export default function Blog() {
       description: a.description,
       url: `${siteUrl}${cheminArticle(a)}`,
       image: [`${siteUrl}${cheminArticle(a)}/opengraph-image`],
-      datePublished: a.publieLe,
-      dateModified: a.modifieLe ?? a.publieLe,
+      datePublished: dateSchema(a.publieLe),
+      dateModified: dateSchema(a.modifieLe ?? a.publieLe),
     })),
   };
 

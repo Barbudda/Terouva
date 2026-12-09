@@ -10,7 +10,7 @@ import { typographier } from "@/components/blog/typographie";
 import { RelaisOutil } from "@/components/blog/RelaisOutil";
 import { BLOG, PILIERS, cheminArticle, dateLongue, type Article } from "@/lib/blog";
 import { GUIDES } from "@/lib/catalogue";
-import { DonneesStructurees, filAriane } from "@/lib/seo";
+import { DonneesStructurees, dateSchema, filAriane } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site";
 
 /**
@@ -49,8 +49,8 @@ export function CadreArticle({ article, children }: { article: Article; children
         description: article.description,
         image: [`${siteUrl}${chemin}/opengraph-image`],
         inLanguage: "fr-FR",
-        datePublished: article.publieLe,
-        dateModified: article.modifieLe ?? article.publieLe,
+        datePublished: dateSchema(article.publieLe),
+        dateModified: dateSchema(article.modifieLe ?? article.publieLe),
         mainEntityOfPage: `${siteUrl}${chemin}`,
         // L'organisation signe tant qu'aucune page auteur n'existe : on
         // n'invente pas de personne (ligne éditoriale, section 8).

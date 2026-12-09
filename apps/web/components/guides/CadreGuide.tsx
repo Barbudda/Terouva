@@ -12,7 +12,7 @@ import { RelaisOutil } from "@/components/blog/RelaisOutil";
 import { typographier } from "@/components/blog/typographie";
 import { GUIDES } from "@/lib/catalogue";
 import { PHOTOS, RESUMES } from "@/lib/guides-resumes";
-import { DonneesStructurees, filAriane } from "@/lib/seo";
+import { DonneesStructurees, dateSchema, filAriane } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -98,8 +98,8 @@ export function CadreGuide({ guide, children }: { guide: Guide; children: React.
           `${siteUrl}${guide.chemin}/opengraph-image`,
         ],
         inLanguage: "fr-FR",
-        datePublished: guide.publieLe,
-        dateModified: guide.modifieLe ?? guide.publieLe,
+        datePublished: dateSchema(guide.publieLe),
+        dateModified: dateSchema(guide.modifieLe ?? guide.publieLe),
         mainEntityOfPage: `${siteUrl}${guide.chemin}`,
         author: { "@type": "Organization", name: "Terouva", url: `${siteUrl}/` },
         publisher: { "@id": `${siteUrl}/#organization` },

@@ -7,7 +7,7 @@ import { RUBRIQUES, dateCourte } from "@/components/guides/CadreGuide";
 import { Rubrique, type FicheGuide } from "@/components/guides/Rubrique";
 import { GUIDES, OUTILS } from "@/lib/catalogue";
 import { FACADES, PHOTOS, captureOutil } from "@/lib/guides-resumes";
-import { DonneesStructurees, filAriane, pageMetadata } from "@/lib/seo";
+import { DonneesStructurees, dateSchema, filAriane, pageMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site";
 
 const CHEMIN = "/guides";
@@ -65,7 +65,7 @@ export default function Guides() {
         ...(PHOTOS[g.chemin] ? [`${siteUrl}${PHOTOS[g.chemin].src}`] : []),
         `${siteUrl}${g.chemin}/opengraph-image`,
       ],
-      datePublished: g.publieLe,
+      datePublished: dateSchema(g.publieLe),
     })),
   };
 
