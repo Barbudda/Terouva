@@ -451,3 +451,11 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   48) ; « garant en ligne » (15, pos. 42) ; « actionner le garant » (13, pos. 41) ; « nouvel acte de
   cautionnement » (23, pos. 40) ; « modele lettre refus dossier location » (16, pos. 62).
 - **Remesure vers le 23/12**, avec les neuf pages dont l'indexation a été demandée.
+- **Suite, les cinq sujets** : chacun a déjà sa page dans Google (Search Console, détail par page) ;
+  un article de plus l'aurait concurrencée, on complète. Sections ajoutées : « Faut-il un nouvel acte
+  de cautionnement ? » (changer de garant), « Peut-on proposer de payer un an de loyer d'avance ? »
+  (loyer d'avance, plutôt que le prorata qui reçoit la requête) ; modèle de message pour demander le
+  motif (guide refus de dossier). « actionner le garant » a déjà son intertitre dans le guide garant ;
+  « garant en ligne » arrive sur l'article retitré. Relu par blog-relecteur (deux faits ajoutés).
+  Règle de l'article 22 (pas de dépôt si loyer payé d'avance plus de deux mois) non citée : Légifrance
+  bloque la lecture automatique, à relever à la main avant de l'écrire. IndexNow HTTP 200.
