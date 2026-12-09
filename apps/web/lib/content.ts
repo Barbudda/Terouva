@@ -199,7 +199,7 @@ export const PARCOURS = {
  * par mois ; 20 % de moins sur les trois premiers mois pour qui s'inscrit sur
  * la liste d'attente. Seule source des montants : la FAQ, la clôture de
  * l'accueil, le billet d'inscription et llms.txt les lisent ici.
- * Lecture retenue : la remise s'applique aussi au premier mois (5,60 €).
+ * La remise s'applique aussi au premier mois, 5,60 € (confirmé par Hugo le 9 décembre).
  */
 const euros = (n: number) =>
   `${n.toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })} €`;
