@@ -68,6 +68,16 @@ const nextConfig: NextConfig = {
         destination: `https://${DOMAINE}/:chemin*`,
         permanent: true,
       },
+      /**
+       * Une adresse que Google affiche (Search Console, 9 décembre : position 1)
+       * mais qui n'a jamais existé dans le dépôt : elle tombait en 404. Elle
+       * renvoie vers l'article qui traite la question.
+       */
+      {
+        source: "/blog/negocier-le-loyer-avant-signature-bail",
+        destination: "/blog/negocier-loyer-avant-signature-bail",
+        permanent: true,
+      },
     ];
   },
 
