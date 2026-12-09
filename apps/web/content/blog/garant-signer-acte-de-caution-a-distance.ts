@@ -3,9 +3,9 @@ import { article } from "@/lib/blog-format";
 export default article({
   slug: "garant-signer-acte-de-caution-a-distance",
   titre: "Votre garant habite loin : peut-il signer l'acte de caution à distance ?",
-  titreSeo: "Garant loin : signer l'acte de caution à distance",
+  titreSeo: "Acte de cautionnement : signature électronique",
   description:
-    "L'acte de caution se signe à part du bail : signature électronique ou envoi papier, la mention que le garant appose lui-même, et ses pièces à distance.",
+    "Votre garant peut signer l'acte de cautionnement en ligne, par signature électronique, ou sur papier par courrier. La mention à écrire et les pièces.",
   chapeau:
     "Oui. Votre garant n'a pas besoin d'être présent : l'acte de cautionnement est un écrit distinct du bail, qu'il peut signer par voie électronique ou sur papier renvoyé par courrier. Seule exigence de fond : il appose lui-même la mention de son engagement, avec le montant maximal en lettres et en chiffres, puis reçoit son exemplaire de l'acte.",
   publieLe: "2026-11-04",

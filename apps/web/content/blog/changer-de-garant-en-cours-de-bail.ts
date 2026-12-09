@@ -6,7 +6,7 @@ export default article({
   // Titre repris de la Search Console (15/10 au 12/11) : « peut on changer de garant en cours de bail ».
   titreSeo: "Peut-on changer de garant en cours de bail ?",
   description:
-    "Changer de garant suppose l'accord du propriétaire. Ce que peut faire un garant qui veut partir, comment proposer un remplaçant, et sans garant du tout.",
+    "Oui, avec l'accord du propriétaire. Ce que peut faire un garant qui veut partir, comment proposer un remplaçant, et que faire sans garant du tout.",
   chapeau:
     "On peut changer de garant en cours de bail, mais avec l'accord du propriétaire : l'acte de cautionnement lie le garant à lui, pas à vous. Si l'acte fixe une durée, le garant ne peut pas partir avant son terme. Sans durée, il peut résilier, avec effet à la fin du bail. Proposer un remplaçant aide à l'obtenir.",
   publieLe: "2026-11-04",

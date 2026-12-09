@@ -3,9 +3,9 @@ import { article } from "@/lib/blog-format";
 export default article({
   slug: "premier-loyer-prorata",
   titre: "Le premier loyer se paie-t-il au prorata ?",
-  titreSeo: "Premier loyer : se paie-t-il au prorata ?",
+  titreSeo: "Loyer au prorata : calcul du premier mois",
   description:
-    "Entrée en cours de mois : ce que dit la loi, ce que fixe le bail, comment calculer le premier loyer au prorata des jours, et quand le payer.",
+    "Entrée en cours de mois : le calcul du loyer au prorata temporis, jour par jour, avec un exemple. La loi ne l'impose pas, le bail décide.",
   chapeau:
     "La loi ne fixe pas de règle de prorata : le loyer se paie aux termes prévus par le bail. Pour une entrée en cours de mois, le calcul au prorata des jours occupés est le plus simple. Faites écrire la méthode et le montant dans le bail, et ne payez rien avant de l'avoir signé.",
   publieLe: "2026-11-04",

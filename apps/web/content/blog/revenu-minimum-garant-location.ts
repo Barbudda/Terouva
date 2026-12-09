@@ -11,7 +11,7 @@ const F1169 = "https://www.service-public.gouv.fr/particuliers/vosdroits/F1169";
 export default article({
   slug: "revenu-minimum-garant-location",
   titre: "Quel revenu faut-il pour se porter garant ?",
-  titreSeo: "Garant de location : quel revenu minimum ?",
+  titreSeo: "Combien doit gagner un garant pour une location ?",
   description:
     "Aucun texte ne fixe de revenu minimum pour être garant. Ce que le propriétaire regarde, les pièces qu'il peut demander, et le cas du garant en CDD.",
   chapeau:

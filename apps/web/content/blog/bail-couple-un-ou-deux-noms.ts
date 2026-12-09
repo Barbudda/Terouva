@@ -10,7 +10,7 @@ const T35202 = "Service-public.gouv.fr · Couple de concubins locataire : 1 seul
 export default article({
   slug: "bail-couple-un-ou-deux-noms",
   titre: "Louer en couple : un bail à un nom ou à deux ?",
-  titreSeo: "Louer en couple : un bail à un nom ou à deux ?",
+  titreSeo: "Louer en couple : bail au nom de deux personnes ?",
   description:
     "Mariés, vous êtes tous deux titulaires d'office ; pacsés, sur simple demande ; en concubinage, seulement si les deux signent. Revenus et ajout d'un nom.",
   chapeau:
