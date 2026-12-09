@@ -10,6 +10,8 @@ export default article({
   chapeau:
     "On peut changer de garant en cours de bail, mais avec l'accord du propriétaire : l'acte de cautionnement lie le garant à lui, pas à vous. Si l'acte fixe une durée, le garant ne peut pas partir avant son terme. Sans durée, il peut résilier, avec effet à la fin du bail. Proposer un remplaçant aide à l'obtenir.",
   publieLe: "2026-11-04",
+  modifieLe: "2026-12-09",
+  misesAJour: [{ le: "2026-12-09", quoi: "réponse ajoutée sur le nouvel acte de cautionnement." }],
   pilier: "C",
   format: "cas-pratique",
   guidePilier: "/guides/garant-caution",
@@ -65,6 +67,22 @@ export default article({
       releveLe: "2026-11-04",
       citation: "La demande doit être faite avant la signature du bail",
     },
+    {
+      fait: "L'acte fait apparaître le loyer et sa révision tels qu'ils figurent au bail",
+      valeur: "loyer et conditions de révision repris du bail",
+      source: "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044073458",
+      titreSource: "Légifrance · Loi du 6 juillet 1989, article 22-1",
+      releveLe: "2026-11-05",
+      citation: "faisant apparaître le montant du loyer et les conditions de sa révision tels qu'ils figurent au contrat de location",
+    },
+    {
+      fait: "La caution personne physique appose elle-même la mention de son engagement, à peine de nullité",
+      valeur: "mention apposée par la caution elle-même",
+      source: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044071230",
+      titreSource: "Légifrance · Code civil, article 2297 (en vigueur depuis le 1er janvier 2022)",
+      releveLe: "2026-11-04",
+      citation: "la caution personne physique appose elle-même la mention qu'elle s'engage en qualité de caution à payer au créancier ce que lui doit le débiteur",
+    },
   ],
   corps: `
 ## Peut-on changer de garant en cours de bail ? {#possible}
@@ -88,6 +106,9 @@ L'ordre qui évite les trous de garantie :
 4. le propriétaire remet un écrit qui libère l'ancien garant, daté.
 
 Tant que l'étape 4 n'est pas faite, l'ancien garant reste engagé : gardez-le informé, il est le premier intéressé.
+
+## Faut-il un nouvel acte de cautionnement ? {#nouvel-acte}
+Oui. Le nouveau garant s'engage envers le propriétaire par son propre acte écrit : l'engagement de l'ancien ne passe pas sur lui. L'acte reprend le loyer et ses règles de révision, et le nouveau garant y appose lui-même la mention de son engagement. S'il habite loin, il peut [signer l'acte à distance](/blog/garant-signer-acte-de-caution-a-distance), en ligne ou par courrier.
 
 ## Le propriétaire peut-il refuser le changement ? {#refus}
 Oui. Rien ne l'oblige à libérer un garant qui reste engagé, ni à accepter un remplaçant qu'il juge moins solide. Son refus ne change rien à votre bail : l'ancien garant reste tenu selon son acte, et vous continuez à payer comme avant. Il vous reste à rendre la proposition plus convaincante, ou à attendre la fin du bail.

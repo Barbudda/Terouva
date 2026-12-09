@@ -14,6 +14,8 @@ export default article({
   chapeau:
     "En général un seul : le loyer se paie chaque mois, en début ou en fin de mois, à la date fixée par le bail. Si le bail prévoit un autre rythme, vous pouvez demander au propriétaire un paiement mensuel. Et quand le loyer se paie par trimestre d'avance, aucun dépôt de garantie ne peut s'y ajouter.",
   publieLe: "2026-11-04",
+  modifieLe: "2026-12-09",
+  misesAJour: [{ le: "2026-12-09", quoi: "réponse ajoutée sur le paiement d'un an de loyer d'avance." }],
   pilier: "D",
   format: "question",
   guidePilier: "/guides/depot-de-garantie",
@@ -90,6 +92,11 @@ Les frais d'agence ont leurs propres plafonds, détaillés dans [frais d'agence 
 Le bail peut prévoir un paiement trimestriel, mais vous pouvez alors demander un paiement mensuel au propriétaire. Et si le loyer est à payer d'avance chaque trimestre, le dépôt de garantie est interdit : le propriétaire ne peut pas cumuler les deux. Un trimestre d'avance plus un mois de dépôt, dans un même bail, ne tient donc pas.
 
 Faites la demande de paiement mensuel par écrit, idéalement avant la signature, pour que le bail l'écrive dès le départ.
+
+## Peut-on proposer de payer un an de loyer d'avance ? {#un-an}
+Vous pouvez le proposer, par exemple pour rassurer un propriétaire quand vous n'avez pas de garant, mais il n'est pas obligé d'accepter. S'il accepte, faites écrire dans le bail la somme versée, la période qu'elle couvre et ce que devient l'avance si vous partez plus tôt. Rien ne vous oblige à le proposer : vous pouvez toujours demander un paiement mensuel.
+
+Avant de vider votre épargne, comparez avec un [organisme qui se porte garant](/blog/organisme-garant-location), comme Visale : il rassure le propriétaire sans immobiliser votre argent.
 
 ## Et avant la signature du bail ? {#avant-signature}
 Rien. Aucune somme ne peut être réclamée par le propriétaire avant la signature du bail : ni loyer d'avance, ni réservation, ni dépôt. Une demande de virement pour « bloquer » le logement avant le bail est interdite, et elle peut être le signe d'une fausse annonce. Payez le jour de la signature, contre un bail signé.

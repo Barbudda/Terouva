@@ -202,6 +202,15 @@ export default function GuideRefusDeDossier() {
         ce qui a manqué : des revenus, un garant, une pièce. Demandez par écrit, en une phrase et
         sans reproche. Si le motif donné est interdit, ce message devient une preuve.
       </p>
+      <p>Un modèle de message, à envoyer par écrit après le refus :</p>
+      <div className="note">
+        <p>Bonjour,</p>
+        <p>
+          Merci de votre réponse au sujet du logement. Pour améliorer mon dossier, pourriez-vous me
+          dire ce qui a manqué à ma candidature ?
+        </p>
+        <p>Bonne journée,</p>
+      </div>
       <p>
         Si le refus tient à une pièce que vous n&apos;avez pas fournie, vérifiez qu&apos;elle figure
         dans la liste officielle. Le propriétaire ou l&apos;agence ne peut exiger que des

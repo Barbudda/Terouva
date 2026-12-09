@@ -357,7 +357,7 @@ export const GUIDES: Guide[] = [
       { id: "interdits", titre: "Les critères interdits" },
       { id: "legitimes", titre: "Ce qui reste légitime" },
       { id: "cas", titre: "Selon votre situation" },
-      { id: "motif", titre: "Demander le motif" },
+      { id: "motif", titre: "Demander le motif : modèle de message" },
       { id: "preuve", titre: "Prouver une discrimination" },
       { id: "sanctions", titre: "Les sanctions" },
       { id: "recours", titre: "Où signaler" },
@@ -371,7 +371,7 @@ export const GUIDES: Guide[] = [
     description:
       "Pourquoi un dossier de location est refusé, ce que le propriétaire peut retenir ou non, comment demander le motif, et où signaler un refus interdit.",
     publieLe: "2026-10-19",
-    modifieLe: "2026-11-15",
+    modifieLe: "2026-12-09",
     lecture: 11,
     etape: "candidature",
     sources: [
