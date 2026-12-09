@@ -432,3 +432,22 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   modifiées et les quatre pages outil. Jinka était « Détectée, non indexée » ; alerte, automatiser
   et chasseur étaient « Google ne reconnaît pas cette URL », bien qu'au plan du site (lu le 7/12).
 - **Remesure vers le 23/12** : mêmes regex, mêmes pages, état d'indexation des neuf.
+
+## 2026-12-09 (nuit) — Titres de recherche alignés sur les requêtes réelles
+
+- **Méthode** : Search Console, filtre Page, 16 mois ; requêtes visibles par page (Google masque
+  les rares : 394 impressions pour 11 visibles sur louer-sans-avis). On retitre quand la formulation
+  dominante manque au titre.
+- **Six titres de recherche** (`101e2fd`, puis `location-sans-bail-ecrit`) : « Acte de
+  cautionnement : signature électronique » (92 + 32 imp., pos. 27 à 47) ; « Loyer au prorata :
+  calcul du premier mois » et « prorata temporis » en description (une soixantaine, 40 à 70) ;
+  « Louer en couple : bail au nom de deux personnes ? » (32, pos. 51) ; « Combien doit gagner un
+  garant pour une location ? » (6, 15 à 25) ; « Bail non écrit : quelle valeur, quels droits ? »
+  (20, pos. 86). Description de changer-de-garant : répond « Oui » d'abord. IndexNow HTTP 200.
+- Laissé : les pages en position 6 à 9 sans clic (louer sans avis, deux garants, à quel âge…) ;
+  leurs descriptions répondent déjà d'abord, et leurs requêtes sont surtout masquées.
+- **Sujets d'articles repérés** (à passer au registre) : payer plusieurs mois de loyer d'avance
+  (« peut on payer 1 an de loyer d'avance », 6 + 4 imp., servi au hasard par le prorata, pos. 42 à
+  48) ; « garant en ligne » (15, pos. 42) ; « actionner le garant » (13, pos. 41) ; « nouvel acte de
+  cautionnement » (23, pos. 40) ; « modele lettre refus dossier location » (16, pos. 62).
+- **Remesure vers le 23/12**, avec les neuf pages dont l'indexation a été demandée.
