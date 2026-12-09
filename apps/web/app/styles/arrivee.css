@@ -428,3 +428,57 @@
   color: var(--color-action);
   padding-top: 0.3rem;
 }
+
+/* ───────────────────────────── Le tarif ───────────────────────────── */
+
+/* Le prix au-dessus du guichet (Hugo, 9 décembre 2026). Une ligne en
+   Fraunces, les montants à pleine encre, le reste en encre-2 ; dessous, la
+   remise des inscrits en coupon : bordure pointillée, celle du talon du
+   billet. Pas d'orange (réservé au bouton), le bleu clair porte la remise
+   (#5cbcf2 sur nuit, plus de 7:1). */
+.tarif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.tarif-prix {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--color-ink-2);
+  text-wrap: balance;
+}
+.tarif-prix strong {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.tarif-coupon {
+  /* inline-block et non flex : en flex, le texte et le montant deviendraient
+     des blocs séparés et se replieraient chacun sur sa ligne. */
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--color-rule-fort);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-ink-2);
+  text-wrap: balance;
+}
+.tarif-coupon strong {
+  font-weight: 600;
+  color: var(--color-blue-clair);
+  white-space: nowrap;
+}
+@media (min-width: 64rem) {
+  .tarif {
+    margin-bottom: 3rem;
+  }
+  .tarif-prix {
+    font-size: 1.75rem;
+  }
+  .tarif-coupon {
+    font-size: 1rem;
+  }
+}

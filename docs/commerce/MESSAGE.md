@@ -4,7 +4,7 @@
 > (accueil, pages, e-mails, fiches). Il condense quatre études du même jour, à n'ouvrir que pour
 > vérifier une source : `AUDIT-TEXTES.md` (le site tel quel), `REFERENCES.md` (FanClaw, Rushlot),
 > `METHODE.md` (principes, gabarits, grille), `CE-QUI-MARCHE.md` (résultats mesurés, voix du
-> locataire). `OFFRE.md` (prix, licence) est mis de côté par Hugo : ne pas s'en servir.
+> locataire). `OFFRE.md` (prix, licence) est mis de côté par Hugo : ne pas s'en servir. Le prix, lui, est fixé (section « Le prix »).
 
 ## Décision d'Hugo (2026-11-19)
 
@@ -13,7 +13,7 @@ se reprend mot pour mot, et les mots de recherche « automatisation », « autom
 « repérer » ou « détecter les annonces », « être prévenu » sont permis, même là où ce fichier les
 écartait plus bas. Ses mots : « c'est ce que les gens demandent […] il faut se faire connaître ».
 Restent interdits : promettre un envoi automatique, un faux avis ou une fausse mention d'utilisateur,
-un prix. Le texte de l'accueil reste au pôle Commerce, qui décide s'il reprend la définition.
+un prix autre que celui de la section « Le prix ». Le texte de l'accueil reste au pôle Commerce, qui décide s'il reprend la définition.
 
 > Terouva est un outil d'automatisation de la recherche de location immobilière en France. Il aide
 > les locataires à repérer rapidement les annonces correspondant à leurs critères, à évaluer leur
@@ -69,10 +69,13 @@ navigateur (sauf pour dire où ça s'ouvre), IA, algorithme, fonctionnalité.
    d'inscrits, jamais un témoignage inventé.
 8. **Vouvoiement, ton doux**, pas d'accroche agressive (règle Hugo du 2026-06-22).
 
-## L'offre, tant qu'elle n'est pas fixée
+## Le prix (Hugo, 2026-12-09)
 
-« La base sera gratuite. Des options payantes viendront pour aller plus loin ; leur prix sera annoncé
-avant tout paiement. » Plus de « 12 € par mois » nulle part. Forme du produit : **sur ordinateur,
+**7 € le premier mois, puis 14 € par mois.** Les inscrits de la liste d'attente ont **20 % de remise
+sur leurs trois premiers mois** (5,60 € le premier, 11,20 € les deux suivants, puis 14 €). Les montants vivent dans `TARIF`
+(`apps/web/lib/content.ts`) : FAQ, clôture de l'accueil, billet d'inscription, CGU et `llms.txt` les
+lisent là. Le prix se montre à deux endroits seulement, la FAQ et la clôture ; ni le hero ni la
+navigation n'en parlent. Plus de « base gratuite » ni de « 12 € par mois ». Forme du produit : **sur ordinateur,
 dans votre navigateur, sans installation** ; plus de « téléchargeable », « Mac », « Windows ».
 
 ## Les sites d'annonces (Hugo, 2026-11-11)
@@ -103,7 +106,7 @@ Celui qui ne lit que les titres doit avoir toute l'histoire, dans cet ordre :
 6. Un message qui donne envie de vous répondre. *(la preuve : de vrais messages)*
 7. Votre message et votre dossier, gratuitement. *(l'essai, sans attendre)*
 8. Avant de vous inscrire. *(les objections)*
-9. Terouva ouvre par vagues. Prenez place dans la prochaine. *(l'action)*
+9. Terouva ouvre par vagues. Prenez place dans la prochaine. *(le prix, puis l'action)*
 
 Le corps sous chaque titre ne dit qu'une chose nouvelle, en phrases courtes. Les mentions en capitales
 annoncent la section (« En pratique »), elles ne font pas de formule.

@@ -195,6 +195,28 @@ export const PARCOURS = {
 };
 
 /**
+ * Le prix, fixé par Hugo le 9 décembre 2026 : 7 € le premier mois, puis 14 €
+ * par mois ; 20 % de moins sur les trois premiers mois pour qui s'inscrit sur
+ * la liste d'attente. Seule source des montants : la FAQ, la clôture de
+ * l'accueil, le billet d'inscription et llms.txt les lisent ici.
+ * Lecture retenue : la remise s'applique aussi au premier mois (5,60 €).
+ */
+const euros = (n: number) =>
+  `${n.toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })} €`;
+const PREMIER_MOIS = 7;
+const PAR_MOIS = 14;
+const REMISE = 20;
+const avecRemise = (n: number) => Math.round(n * (100 - REMISE)) / 100;
+
+export const TARIF = {
+  premierMois: euros(PREMIER_MOIS),
+  parMois: euros(PAR_MOIS),
+  remise: `${REMISE} %`,
+  premierMoisRemise: euros(avecRemise(PREMIER_MOIS)),
+  parMoisRemise: euros(avecRemise(PAR_MOIS)),
+};
+
+/**
  * Terouva ouvre par vagues (Hugo, 4 novembre) : l'inscription réserve une
  * place, et l'e-mail part quand le tour de la personne arrive. Ni date, ni
  * histoire du fondateur : Hugo n'en veut pas.
@@ -297,7 +319,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Combien ça coûte ?",
-    a: "La base sera gratuite. Des options payantes viendront pour aller plus loin, et leur prix sera annoncé avant tout paiement. Les outils de ce site restent gratuits.",
+    a: `${TARIF.premierMois} le premier mois, puis ${TARIF.parMois} par mois. Inscrit sur la liste d'attente, vous payez ${TARIF.remise} de moins sur vos trois premiers mois : ${TARIF.premierMoisRemise} le premier, ${TARIF.parMoisRemise} les deux suivants, puis ${TARIF.parMois} par mois. Les outils de ce site restent gratuits.`,
   },
   {
     q: "Quand est-ce que ça ouvre, et que se passe-t-il si je m'inscris ?",

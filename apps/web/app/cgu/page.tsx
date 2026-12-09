@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { pageMetadata } from "@/lib/seo";
+import { TARIF } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
   titre: "Conditions générales d'utilisation",
@@ -29,7 +30,7 @@ export default function Cgu() {
           Conditions générales d&apos;utilisation
         </h1>
         <p className="mt-3 text-sm text-ink-3">
-          Mise à jour le 30 octobre 2026. Elles s&apos;appliquent au site terouva.com, à ses outils
+          Mise à jour le 9 décembre 2026. Elles s&apos;appliquent au site terouva.com, à ses outils
           gratuits et à sa liste d&apos;attente.
         </p>
 
@@ -143,9 +144,11 @@ export default function Cgu() {
         <Section title="L'application à venir">
           <p>
             L&apos;application n&apos;est pas encore ouverte au public à la date de ces
-            conditions. Le modèle annoncé, une base gratuite et des options payantes, est une
-            indication : les prix, les modalités de paiement et les conditions de
-            vente seront publiés avant tout paiement et feront l&apos;objet de conditions distinctes.
+            conditions. Le prix annoncé est de {TARIF.premierMois} le premier mois, puis{" "}
+            {TARIF.parMois} par mois ; les personnes inscrites sur la liste d&apos;attente
+            bénéficient de {TARIF.remise} de remise sur leurs trois premiers mois.
+            Les modalités de paiement et les conditions de vente seront publiées avant tout
+            paiement et feront l&apos;objet de conditions distinctes.
           </p>
           <p>
             Aucune inscription à la liste d&apos;attente n&apos;emporte commande, réservation ni

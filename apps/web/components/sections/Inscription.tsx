@@ -1,4 +1,4 @@
-import { FAQ_ITEMS, SIGNUP } from "@/lib/content";
+import { FAQ_ITEMS, SIGNUP, TARIF } from "@/lib/content";
 import { BandeNuit } from "@/components/layout/coquilles/BandeNuit";
 import { Questions } from "@/components/ui/Questions";
 import { TitreSection } from "@/components/ui/TitreSection";
@@ -13,8 +13,9 @@ import { WaitlistForm } from "@/components/ui/WaitlistForm";
  * texte complet des réponses reste dans le DOM (le `<details>` suffit) : le balisage `FAQPage` exige que la réponse
  * affichée soit la réponse balisée.
  *
- * Puis la clôture, seconde et dernière bande nuit : un titre géant, le
- * guichet en grand au centre, une ligne de réassurance. Rien d'autre, pour que
+ * Puis la clôture, seconde et dernière bande nuit : un titre géant, le prix
+ * et la remise des inscrits (9 décembre), le guichet en grand au centre, une
+ * ligne de réassurance. Rien d'autre, pour que
  * le seul geste possible soit de laisser son adresse. Le succès ouvre toujours
  * le billet (`WaitlistForm`, `app/styles/arrivee.css`).
  */
@@ -51,6 +52,19 @@ export function Inscription() {
             className="monte mx-auto mt-12 max-w-[50rem] text-center lg:mt-16"
             style={{ "--decalage": 1 } as React.CSSProperties}
           >
+            {/* Le prix, juste avant le geste : une ligne en Fraunces, et la
+                remise des inscrits en coupon pointillé, le même trait que le
+                talon du billet qui la confirme après l'inscription. */}
+            <div className="tarif">
+              <p className="tarif-prix">
+                <strong>{TARIF.premierMois}</strong> le premier mois, puis{" "}
+                <strong>{TARIF.parMois}</strong> par mois
+              </p>
+              <p className="tarif-coupon">
+                Sur la liste d&apos;attente : <strong>−{TARIF.remise}</strong> sur vos trois
+                premiers mois
+              </p>
+            </div>
             <WaitlistForm dark avant={SIGNUP.platforms[0]?.detail} />
           </div>
         </div>

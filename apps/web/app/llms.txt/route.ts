@@ -8,6 +8,7 @@ import {
   piliersHabites,
 } from "@/lib/blog";
 import { GUIDES, OUTILS } from "@/lib/catalogue";
+import { TARIF } from "@/lib/content";
 import { DEFINITION_TEROUVA, getSiteUrl } from "@/lib/site";
 
 /**
@@ -53,11 +54,12 @@ export function GET() {
 
 ## État du produit
 
-L'application n'est pas encore ouverte au public (novembre 2026). Une liste
+L'application n'est pas encore ouverte au public (décembre 2026). Une liste
 d'attente prévient de l'ouverture.
 
-Modèle prévu : une base gratuite et des options payantes, dont le prix sera
-annoncé avant tout paiement. Les outils de ce site (générateur de
+Prix : ${TARIF.premierMois} le premier mois, puis ${TARIF.parMois} par mois. Les inscrits
+de la liste d'attente paient ${TARIF.remise} de moins sur leurs trois premiers mois
+(${TARIF.premierMoisRemise} le premier, ${TARIF.parMoisRemise} les deux suivants). Les outils de ce site (générateur de
 message, checklist de dossier) restent gratuits et sans inscription.
 
 ## Ce que Terouva ne fait pas

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { TARIF } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { parseWaitlistInput } from "@/lib/waitlist";
 
@@ -175,7 +176,9 @@ export function WaitlistForm({
             </svg>
             <p className="billet-message">
               {/* Trait d'union insécable : « e-mail » ne se coupe pas en fin de ligne. */}
-              C&apos;est noté. Vous recevrez un e‑mail quand votre tour arrivera.
+              {/* La remise promise au-dessus du guichet, confirmée sur le billet. */}
+              C&apos;est noté, et votre remise de {TARIF.remise} est réservée. Vous recevrez un
+              e‑mail quand votre tour arrivera.
             </p>
           </div>
           <div className="billet-talon">
