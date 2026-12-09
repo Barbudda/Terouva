@@ -428,5 +428,7 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   le 4/11, lu le 7/12, 141 adresses.
 - **404 servie** : `/blog/negocier-le-loyer-avant-signature-bail` (absente du dépôt, affichée en
   position 1) redirige vers l'article (`48e6cd8`).
-- **Reste à Hugo** : « Demander une indexation » dans la Search Console pour les pages modifiées et
-  les quatre pages outil non explorées (quota d'une dizaine par jour).
+- **Indexation demandée** (accord d'Hugo, son Chrome, 9/12 au soir) pour neuf pages : les cinq
+  modifiées et les quatre pages outil. Jinka était « Détectée, non indexée » ; alerte, automatiser
+  et chasseur étaient « Google ne reconnaît pas cette URL », bien qu'au plan du site (lu le 7/12).
+- **Remesure vers le 23/12** : mêmes regex, mêmes pages, état d'indexation des neuf.
