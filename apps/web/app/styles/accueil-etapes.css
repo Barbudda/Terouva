@@ -14,6 +14,11 @@
 }
 
 .etapes-corps {
+  /* Les onglets et la scène portent l'orange sur du texte de 14 à 17 px :
+     l'orange brûlé du titre (3,65:1, fait pour 24 px et plus) n'y suffit pas
+     (Lighthouse, 9 décembre). Un cran plus sombre : 5,06:1 sur papier,
+     4,63:1 sur papier-2. */
+  --color-orange-titre: #b54216;
   max-width: 76rem;
   margin: 2.5rem auto 0;
 }
