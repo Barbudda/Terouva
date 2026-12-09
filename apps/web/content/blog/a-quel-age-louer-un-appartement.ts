@@ -14,6 +14,8 @@ export default article({
   chapeau:
     "À 18 ans : c'est l'âge auquel on signe seul un bail. Avant, seul un mineur émancipé, ce qui n'est possible qu'après 16 ans, peut le faire comme un majeur. Un mineur non émancipé est logé par ses parents. À 18 ans, le dossier tient avec vos revenus ou votre bourse, et un garant ou la garantie Visale.",
   publieLe: "2026-11-04",
+  modifieLe: "2026-12-09",
+  misesAJour: [{ le: "2026-12-09", quoi: "question reformulée sur l'âge pour avoir un appartement." }],
   pilier: "B",
   format: "question",
   guidePilier: "/guides/dossier-de-location",
@@ -80,7 +82,7 @@ export default article({
     },
   ],
   corps: `
-## À partir de quel âge peut-on signer un bail ? {#age}
+## À quel âge peut-on avoir un appartement ? {#age}
 À 18 ans. On reste juridiquement mineur jusqu'à ses 18 ans révolus, et un bail est un contrat que l'on signe seul à la majorité. Le jour de votre anniversaire, vous pouvez donc louer à votre nom, comme n'importe quel adulte, avec les mêmes pièces dans votre dossier et les mêmes droits face au propriétaire.
 
 Aucun âge minimum plus élevé n'existe pour louer, et le propriétaire ne peut pas écarter un candidat à cause de son âge : il juge la situation financière, pas la date de naissance. Les pièces qu'il peut demander sont dans le guide du [dossier de location](/guides/dossier-de-location).

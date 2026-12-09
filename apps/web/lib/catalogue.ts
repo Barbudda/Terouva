@@ -126,7 +126,7 @@ export const GUIDES: Guide[] = [
     outilLie: "/outils/message-de-candidature",
     sommaire: [
       { id: "ordre", titre: "Que mettre dans le message" },
-      { id: "modele", titre: "Un modèle complet" },
+      { id: "modele", titre: "Après « Bonjour, je suis intéressé »" },
       { id: "ne-pas-faire", titre: "Se démarquer" },
       { id: "rapidite", titre: "L'heure d'envoi" },
       { id: "apres", titre: "Relancer" },
@@ -150,7 +150,7 @@ export const GUIDES: Guide[] = [
     description:
       "« Bonjour, je suis intéressé par votre annonce » ne suffit pas : les six informations à donner, un modèle à copier et les erreurs à éviter.",
     publieLe: "2026-10-11",
-    modifieLe: "2026-11-04",
+    modifieLe: "2026-12-09",
     lecture: 6,
     etape: "candidature",
     questions: [

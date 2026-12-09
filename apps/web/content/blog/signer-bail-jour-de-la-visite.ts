@@ -9,6 +9,8 @@ export default article({
   chapeau:
     "Rien ne vous oblige à signer le jour de la visite, et une fois signé, un bail ne se rétracte plus. Si le logement vous convient et que le propriétaire veut conclure tout de suite, signer peut être un bon choix, à condition de prendre dix minutes pour vérifier le bail, ses annexes, et de repartir avec votre exemplaire.",
   publieLe: "2026-11-04",
+  modifieLe: "2026-12-09",
+  misesAJour: [{ le: "2026-12-09", quoi: "réponse ajoutée sur le délai entre la visite et la signature." }],
   pilier: "A",
   format: "cas-pratique",
   guidePilier: "/guides/repondre-a-une-annonce-de-location",
@@ -62,6 +64,9 @@ export default article({
 Vous n'y êtes jamais obligé, mais ce peut être le bon choix. Dans une ville où les logements partent en une journée, un propriétaire qui propose de signer tout de suite vous offre la place. Le risque est ailleurs : un bail signé ne se rétracte pas. Signez seulement si le logement vous convient et si le document résiste à dix minutes de lecture.
 
 Si vous attendez la réponse d'un autre logement, dites-le franchement et demandez jusqu'à quand il peut patienter. Un délai court, jusqu'au soir par exemple, est souvent accepté. Pour le reste de la démarche, le guide pour [répondre à une annonce](/guides/repondre-a-une-annonce-de-location) donne l'ordre des étapes.
+
+## Combien de temps entre la visite et la signature du bail ? {#delai}
+Aucune règle ne fixe ce délai : la signature peut avoir lieu le jour de la visite ou plusieurs semaines après. Tout dépend du temps que met le propriétaire à étudier les dossiers et à préparer le bail, et, s'il demande un garant, à recevoir l'acte de cautionnement signé.
 
 ## Que vérifier en dix minutes avant de signer ? {#verifier}
 Cinq points, dans cet ordre : le loyer et les charges, qui doivent être ceux de l'annonce ; le montant du dépôt de garantie ; la date de prise d'effet et la durée ; le nom et l'adresse du propriétaire ; les annexes. Le contenu du bail doit suivre le modèle réglementaire, ce qui facilite la comparaison avec un bail type.

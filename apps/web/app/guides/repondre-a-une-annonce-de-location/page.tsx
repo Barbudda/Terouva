@@ -82,7 +82,14 @@ export default function GuideRepondre() {
         </p>
       </div>
 
-      <h2 id="modele">Un modèle de réponse complet, qui reste court</h2>
+      <h2 id="modele">
+        Après « Bonjour, je suis intéressé par votre annonce de location », que faut-il écrire ?
+      </h2>
+      <p>
+        Une phrase sur ce qui vous plaît dans le logement, puis votre situation en chiffres : emploi,
+        revenu net, garantie, date d&apos;entrée et disponibilités pour la visite. Le modèle ci-dessous
+        tient en six lignes.
+      </p>
       <div className="note">
         <p>Bonjour,</p>
         <p>Je suis intéressée par votre annonce, en particulier pour le balcon.</p>

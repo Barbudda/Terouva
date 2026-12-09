@@ -12,6 +12,8 @@ export default article({
   chapeau:
     "Oui. Le RSA et l'AAH se justifient par une pièce de la liste officielle, et le propriétaire juge votre situation financière comme pour tout candidat. Il ne peut pas fonder un refus sur la vulnérabilité économique ni sur le handicap : le Défenseur des droits a jugé discriminatoire un refus opposé à deux candidats qui touchaient l'AAH.",
   publieLe: "2026-11-04",
+  modifieLe: "2026-12-09",
+  misesAJour: [{ le: "2026-12-09", quoi: "réponse ajoutée sur le garant avec l'AAH ou le RSA." }],
   pilier: "B",
   format: "question",
   guidePilier: "/guides/refus-de-dossier",
@@ -106,8 +108,8 @@ Non, et le Défenseur des droits l'a jugé. Dans sa décision 2017-056, une agen
 
 L'assurance en cause ne retenait l'AAH qu'à hauteur de 30%. Le Défenseur des droits a relevé que ni l'assureur ni le courtier n'expliquaient pourquoi cette prise en compte partielle était nécessaire. Si une agence vous oppose « l'assurance n'accepte pas l'AAH », cette décision est la référence à citer.
 
-## Quelles garanties sont possibles ? {#garanties}
-À 30 ans ou moins, la garantie Visale compte le RSA parmi les ressources prises en compte pour calculer le loyer maximum, sous conditions. À partir de 31 ans, elle vise les salariés et les travailleurs saisonniers. Restent le garant physique et le propriétaire déjà assuré, qui ne peut alors demander de caution qu'à un étudiant ou un apprenti.
+## Avec l'AAH ou le RSA, peut-on avoir un garant ? {#garanties}
+Oui, un proche peut être votre garant. À 30 ans ou moins, la garantie Visale compte le RSA parmi les ressources prises en compte pour calculer le loyer maximum, sous conditions. À partir de 31 ans, elle vise les salariés et les travailleurs saisonniers. Restent le garant physique et le propriétaire déjà assuré, qui ne peut alors demander de caution qu'à un étudiant ou un apprenti.
 
 Le détail est dans le guide de la [garantie Visale](/guides/garantie-visale), et la [checklist de dossier](/outils/dossier-de-location) donne vos pièces selon votre situation.
 `,

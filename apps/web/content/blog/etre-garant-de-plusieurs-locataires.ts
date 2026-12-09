@@ -22,6 +22,8 @@ export default article({
   chapeau:
     "Oui : ni Service-public ni l'ANIL ne fixent de nombre maximal de cautionnements par personne. Chaque acte vous engage pourtant séparément, et le propriétaire juge vos garanties financières pièces en main. Et ne comptez pas sur la règle de proportionnalité : pour un bail d'habitation, la Cour de cassation a écarté en 2022 les protections du Code de la consommation.",
   publieLe: "2026-11-04",
+  modifieLe: "2026-12-09",
+  misesAJour: [{ le: "2026-12-09", quoi: "question reformulée sur le garant de plusieurs personnes." }],
   pilier: "C",
   format: "question",
   guidePilier: "/guides/garant-caution",
@@ -128,7 +130,7 @@ export default article({
     },
   ],
   corps: `
-## Peut-on se porter garant pour plusieurs locataires à la fois ? {#nombre}
+## Peut-on se porter garant pour plusieurs personnes ? {#nombre}
 Oui : ni Service-public ni l'ANIL ne fixent de nombre maximal de cautionnements. Le seul frein est pratique : chaque acte engage vos revenus et vos biens, et chaque propriétaire juge vos garanties financières avec les pièces que vous lui remettez. Le [guide du garant](/guides/garant-caution) détaille le contenu d'un acte.
 
 Un parent qui garantit deux enfants dans deux logements signe donc deux actes, avec deux propriétaires qui ne savent rien l'un de l'autre. C'est à vous de mesurer ce que vous pourriez payer si les deux locataires cessaient de payer en même temps.
