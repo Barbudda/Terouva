@@ -381,3 +381,28 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   l'ancien `docs/plan-backlinks.md` est marqué remplacé.
 - Porte Septune : aucune régression (l'« FAQ perdue » de `/blog` était le changement d'article à la
   une ; aucune des deux versions n'a de schéma FAQ). Production, IndexNow (141 adresses, HTTP 200).
+
+## 2026-12-09 — Les deux vidéos d'Hugo : outils gratuits et filtre regex de la Search Console
+
+- **Vidéo 1, dix outils gratuits.** Appliqués sans compte : parcours du site façon Screaming Frog
+  (`verif-site-en-ligne`, toutes les pages en 200, aucun défaut) ; Lighthouse mobile, le moteur de
+  PageSpeed Insights (l'API sans clé était à court de quota) : accueil 93 / 97 / 100 / 100
+  (LCP 2,5 s), article 98 / 100 / 100 / 100, outil 99 / 100 / 100 / 100 ; test des résultats
+  enrichis de Google : `datePublished` sans fuseau sur articles et guides. Corrigés et en production
+  (`fbd21aa` dates, `c3735fc` contraste des onglets étapes, 3,64 → 5,06:1). Retest Google après mise
+  en ligne : 0 problème. Porte Septune : aucun défaut nouveau.
+- Écartés : Yoast (WordPress), Google Business Profile (réservé aux lieux ou zones de service, pas à
+  un outil en ligne), Planner / Trends / AnswerThePublic / Ubersuggest (le registre a déjà ses
+  sources ; Semrush est à sec).
+- **Vidéo 2, la question longue en H2.** Performance › Résultats de recherche › 16 derniers mois ›
+  filtre Requête › Personnalisé (regex), syntaxe RE2 (filtre regex : avril 2021 ; « ne correspond
+  pas » : juin 2021). Trier par impressions ; pour chaque question, onglet Pages : si la page est
+  entre 8 et 15 avec un CTR bas, ajouter la question mot pour mot en H2 et y répondre en deux
+  phrases. Regex :
+  - huit mots ou plus (celle de la vidéo) : `^(\S+\s+){7,}\S+$`
+  - questions en français : `^(comment|pourquoi|combien|quand|quel|quelle|quels|quelles|qui|que|qu'|quoi|est-ce|peut-on|faut-il|dois-je|puis-je|où)[ '-]`
+- **Filtre « requêtes de marque »** (annoncé par Google le 20/11/2025) : absent des sites à faible
+  volume d'impressions, probablement le cas de terouva.com aujourd'hui.
+- **À faire, accès d'Hugo requis** : connexion à la Search Console dans le navigateur de la session,
+  puis lecture des deux filtres et ajout des H2. Les mesures en retard du 29/11 et du 3/12 se font
+  dans la même séance.
