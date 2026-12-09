@@ -6,7 +6,7 @@ const T_ANIL_BAIL = "ANIL · Le bail de location, un document obligatoire";
 export default article({
   slug: "location-sans-bail-ecrit",
   titre: "Louer sans bail écrit : quels droits, quels risques ?",
-  titreSeo: "Louer sans bail écrit : droits et risques",
+  titreSeo: "Bail non écrit : quelle valeur, quels droits ?",
   description:
     "Le bail doit être écrit, mais une location sans écrit reste valable : comment exiger le bail à tout moment, et quoi garder pour prouver vos paiements.",
   chapeau:
