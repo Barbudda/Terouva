@@ -2,6 +2,10 @@
 
 > À lire par une session neuve qui reprend le pilotage (`/pole-seo-geo`). Écrit le 2026-11-04 au soir,
 > quand la session du chef approchait la limite de son contexte. Remplace la lecture de l'historique.
+>
+> **2026-12-09** : lire d'abord la passation du coffre Obsidian (`ObidianVault/Terouva/02 - État & Roadmap.md`)
+> et sa méthode (`10 - Économie de tokens.md`). Prochaine tâche : les nouvelles fonctions de la Search
+> Console (vidéos d'Hugo), en commençant par les mesures en retard du 29/11 et du 3/12.
 
 ## Où on en est
 

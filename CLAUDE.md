@@ -21,6 +21,15 @@ ce que tu fais et inversement.
 
 ---
 
+## Reprise après un `/clear` (méthode d'économie de tokens, Hugo, 2026-12-09)
+
+La mémoire du projet est le coffre Obsidian `C:\Users\hugo8\OneDrive\Desktop\ObidianVault\Terouva\`.
+Après un `/clear`, lire `00 - Index`, puis `02 - État & Roadmap` (la passation et la prochaine tâche),
+puis `10 - Économie de tokens` (la méthode), pas l'historique. Chaque étape franchie : 5 lignes dans
+`18 - Journal des sessions` et mise à jour de 02. Sonnet par défaut, Opus pour la conception et la
+relecture, deux agents en parallèle au plus, rapports d'agent de 25 lignes au plus, sorties filtrées
+(`| tail -n 15`). Code : Serena (symboles) ; docs de bibliothèque : Context7.
+
 ## Rules
 
 - Do what has been asked; nothing more, nothing less
