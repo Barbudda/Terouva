@@ -282,23 +282,23 @@
 
 /* ───────────────────────────── L'arrivée (accueil) ───────────────────────────── */
 
-/* Vague 2 (15 novembre), à la manière de la clôture FanClaw : le titre en
-   deux lignes sur ordinateur (une par phrase, la tête sort du max-w-5xl du
-   composant), le guichet très grand : bouton de 96 px de haut, comme les
-   boutons de clôture de la référence (environ 240 × 108). */
+/* Vague 3 (11 décembre, maquette validée) : le titre à la taille des autres
+   sections (80 px au plus), une phrase par ligne sur ordinateur (la tête sort
+   du max-w-5xl du composant) ; le guichet en pilule de 35 rem, bouton de
+   60 px : grand sans écraser le titre. */
 .arrivee .titre-section {
-  font-size: clamp(2.75rem, 0.5rem + 5.6vw, 5.5rem);
+  font-size: clamp(2.5rem, 0.75rem + 4.9vw, 5rem);
 }
 .arrivee-tete {
   max-width: none;
 }
 .arrivee .guichet-champ,
 .arrivee .guichet-bouton {
-  height: 4.5rem;
-  font-size: 1.25rem;
+  height: 3.5rem;
+  font-size: 1.0625rem;
 }
 .arrivee .guichet-bouton {
-  font-weight: 700;
+  font-weight: 800;
 }
 /* Pas d'étiquette en capitales au-dessus du champ : elle reste pour les
    lecteurs d'écran, l'exemple dans le champ suffit à l'œil. */
@@ -312,19 +312,20 @@
 }
 @media (min-width: 640px) {
   .arrivee .guichet {
-    padding: 0.625rem;
+    max-width: 35rem;
+    margin-inline: auto;
+    padding: 0.5rem;
   }
   .arrivee .guichet-champ,
   .arrivee .guichet-champ:focus-visible {
-    height: 6rem;
-    padding-inline: 2rem;
-    font-size: 1.375rem;
+    height: 3.75rem;
+    padding-inline: 1.25rem;
+    font-size: 1.125rem;
   }
   .arrivee .guichet-bouton {
-    height: 6rem;
-    min-width: 15rem;
-    padding-inline: 3rem;
-    font-size: 1.5rem;
+    height: 3.75rem;
+    padding-inline: 2rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -339,10 +340,10 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: 2rem;
-  margin-top: 1.25rem;
+  column-gap: 1.25rem;
+  margin-top: 1rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -363,38 +364,50 @@
     center / contain no-repeat;
 }
 
-/* ───────────────────────────── La carte des questions ───────────────────────────── */
+/* Au pouce, la remise ne tient pas sur une ligne : elle prend toute la
+   largeur, sa coche reste en face de la première ligne au lieu de flotter
+   au milieu du bloc. */
+@media (max-width: 639px) {
+  .arrivee .reassurance > span:first-child {
+    flex-basis: 100%;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .arrivee .reassurance > span:first-child::before {
+    flex: none;
+    margin-top: 0.2rem;
+  }
+}
 
-/* FanClaw : une grande carte claire à coins de 24 px, coiffée d'un bandeau
-   sombre. Le bandeau reprend les valeurs du monde nuit pour que le titre
-   commun s'y lise (encre #eef3f8 sur #0d1829 : 16:1). */
-.questions-carte {
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background: var(--color-card);
-  box-shadow: 0 24px 48px -28px rgb(23 24 26 / 0.28);
+/* ───────────────────────────── Les questions de l'accueil ───────────────────────────── */
+
+/* Vague 3 : à même le crème, une liste centrée (51 rem) à filets fins, le
+   filet fort du papier (#c6bdb0) pour qu'il se voie sans peser. Le « + »
+   prend l'orange des titres (#d9531f, 3,65:1 sur crème : repère graphique,
+   au-dessus des 3:1 demandés) et pivote d'un quart de tour à l'ouverture. */
+.accueil-questions {
+  padding-block: 5rem;
 }
-.questions-carte__bandeau {
-  --color-ink: var(--color-night-ink);
-  --color-ink-3: var(--color-night-ink-2);
-  padding: 2.5rem 1.25rem;
-  background: var(--color-night);
-}
-.questions-carte__liste {
-  padding: 0.5rem 1.25rem 1rem;
-}
-.questions-carte__liste .questions {
-  border-block: 0;
-}
-@media (min-width: 1024px) {
-  .questions-carte__bandeau {
-    padding: 2.75rem 3rem;
+@media (min-width: 64rem) {
+  .accueil-questions {
+    padding-block: 5rem;
   }
-  .questions-carte__bandeau .titre-section {
-    font-size: 4rem;
-  }
-  .questions-carte__liste {
-    padding: 0.5rem 4rem 1rem;
+}
+.accueil-questions .questions,
+.accueil-questions .questions > details {
+  border-color: var(--color-rule-fort);
+}
+.questions-plus {
+  color: var(--color-orange-titre);
+  transition: rotate 240ms var(--ease-terouva);
+}
+details[open] .questions-plus {
+  rotate: 45deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .questions-plus {
+    transition: none;
   }
 }
 
@@ -431,21 +444,15 @@
 
 /* ───────────────────────────── Le tarif ───────────────────────────── */
 
-/* Le prix au-dessus du guichet (Hugo, 9 décembre 2026). Une ligne en
-   Fraunces, les montants à pleine encre, le reste en encre-2 ; dessous, la
-   remise des inscrits en coupon : bordure pointillée, celle du talon du
-   billet. Pas d'orange (réservé au bouton), le bleu clair porte la remise
-   (#5cbcf2 sur nuit, plus de 7:1). */
-.tarif {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
+/* Le prix au-dessus du guichet (Hugo, 9 décembre 2026) : une ligne en
+   Fraunces, les montants à pleine encre, le reste en encre-2. La remise des
+   inscrits a quitté son coupon pointillé (vague 3) : elle ouvre la ligne de
+   réassurance sous le guichet, le bleu clair la porte (#5cbcf2 sur nuit, plus
+   de 7:1 ; l'orange reste au bouton). */
 .tarif-prix {
+  margin-bottom: 1.75rem;
   font-family: var(--font-serif);
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   line-height: 1.3;
   color: var(--color-ink-2);
   text-wrap: balance;
@@ -454,31 +461,14 @@
   font-weight: 500;
   color: var(--color-ink);
 }
-.tarif-coupon {
-  /* inline-block et non flex : en flex, le texte et le montant deviendraient
-     des blocs séparés et se replieraient chacun sur sa ligne. */
-  display: inline-block;
-  padding: 0.75rem 1rem;
-  border: 1px dashed var(--color-rule-fort);
-  border-radius: 4px;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: var(--color-ink-2);
-  text-wrap: balance;
-}
-.tarif-coupon strong {
+.arrivee .reassurance strong {
   font-weight: 600;
   color: var(--color-blue-clair);
   white-space: nowrap;
 }
 @media (min-width: 64rem) {
-  .tarif {
-    margin-bottom: 3rem;
-  }
   .tarif-prix {
-    font-size: 1.75rem;
-  }
-  .tarif-coupon {
-    font-size: 1rem;
+    margin-bottom: 2rem;
+    font-size: 1.375rem;
   }
 }

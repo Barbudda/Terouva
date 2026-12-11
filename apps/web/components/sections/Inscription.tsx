@@ -5,39 +5,33 @@ import { TitreSection } from "@/components/ui/TitreSection";
 import { WaitlistForm } from "@/components/ui/WaitlistForm";
 
 /**
- * La fin de l'accueil, en deux temps (vague 2 du pôle Design, à la manière de
- * FanClaw : docs/design/REFERENCE.md).
+ * La fin de l'accueil, en deux temps. Vague 3 du pôle Design (11 décembre,
+ * docs/design/VAGUE-3.md, maquette validée par Hugo).
  *
- * D'abord les questions, sur crème : une grande carte coiffée d'un bandeau
- * nuit qui porte le titre, puis une seule colonne de questions en grand. Le
- * texte complet des réponses reste dans le DOM (le `<details>` suffit) : le balisage `FAQPage` exige que la réponse
+ * D'abord les questions, posées à même le crème : une liste centrée à filets
+ * fins, un « + » orange par question. La boîte sombre de la vague 2 coupait la
+ * page en deux sans rien dire de plus. Le texte complet des réponses reste dans
+ * le DOM (le `<details>` suffit) : le balisage `FAQPage` exige que la réponse
  * affichée soit la réponse balisée.
  *
- * Puis la clôture, seconde et dernière bande nuit : un titre géant, le prix
- * et la remise des inscrits (9 décembre), le guichet en grand au centre, une
- * ligne de réassurance. Rien d'autre, pour que
- * le seul geste possible soit de laisser son adresse. Le succès ouvre toujours
- * le billet (`WaitlistForm`, `app/styles/arrivee.css`).
+ * Puis la clôture, seconde et dernière bande nuit : le titre, le prix en une
+ * ligne, le formulaire en pilule, et une seule ligne dessous (la remise des
+ * inscrits, puis les deux réassurances). Le seul geste possible est de laisser
+ * son adresse ; le succès ouvre toujours le billet (`WaitlistForm`).
  */
 export function Inscription() {
   return (
     <>
-      <section id="questions" className="monde-papier plein-cadre py-20 lg:py-24">
+      <section id="questions" aria-labelledby="questions-titre" className="accueil-questions monde-papier plein-cadre">
         <div className="cadre">
-          {/* La carte de FanClaw : un bandeau nuit porte le titre et casse la
-              longue suite crème, la liste vit dessous sur le fond carte. */}
-          <div className="questions-carte monte mx-auto max-w-[67.5rem]">
-            <div className="questions-carte__bandeau">
-              <TitreSection etiquette="Questions fréquentes" titre="Avant de vous inscrire." />
-            </div>
-            <Questions
-              questions={FAQ_ITEMS}
-              titre={null}
-              ouvrirPremiere
-              grand
-              className="questions-carte__liste"
-            />
-          </div>
+          <TitreSection id="questions-titre" titre="Avant de vous" accent="inscrire." />
+          <Questions
+            questions={FAQ_ITEMS}
+            titre={null}
+            ouvrirPremiere
+            grand
+            className="mx-auto mt-10 max-w-[51.25rem] lg:mt-12"
+          />
         </div>
       </section>
 
@@ -49,23 +43,22 @@ export function Inscription() {
             className="arrivee-tete monte"
           />
           <div
-            className="monte mx-auto mt-12 max-w-[50rem] text-center lg:mt-16"
+            className="monte mx-auto mt-8 max-w-[46rem] text-center lg:mt-10"
             style={{ "--decalage": 1 } as React.CSSProperties}
           >
-            {/* Le prix, juste avant le geste : une ligne en Fraunces, et la
-                remise des inscrits en coupon pointillé, le même trait que le
-                talon du billet qui la confirme après l'inscription. */}
-            <div className="tarif">
-              <p className="tarif-prix">
-                <strong>{TARIF.premierMois}</strong> le premier mois, puis{" "}
-                <strong>{TARIF.parMois}</strong> par mois
-              </p>
-              <p className="tarif-coupon">
-                Sur la liste d&apos;attente : <strong>−{TARIF.remise}</strong> sur vos trois
-                premiers mois
-              </p>
-            </div>
-            <WaitlistForm dark avant={SIGNUP.platforms[0]?.detail} />
+            <p className="tarif-prix">
+              <strong>{TARIF.premierMois}</strong> le premier mois, puis{" "}
+              <strong>{TARIF.parMois}</strong> par mois
+            </p>
+            <WaitlistForm
+              dark
+              avant={
+                <>
+                  Sur la liste d&apos;attente : <strong>−{TARIF.remise}</strong> sur vos trois
+                  premiers mois
+                </>
+              }
+            />
           </div>
         </div>
       </BandeNuit>

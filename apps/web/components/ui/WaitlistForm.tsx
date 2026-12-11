@@ -72,7 +72,7 @@ export function WaitlistForm({
   className?: string;
   dark?: boolean;
   /** Réassurance placée en tête de l'unique ligne sous le guichet (clôture de l'accueil). */
-  avant?: string;
+  avant?: React.ReactNode;
 }) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
@@ -138,7 +138,13 @@ export function WaitlistForm({
   // et la clôture de l'accueil les remplace par des coches (arrivee.css).
   const reassurance = (
     <p className={cn("reassurance champ mt-4", dark ? "text-night-ink-2" : "text-ink-3")}>
-      {avant && <span>{avant}</span>}
+      {/* Un seul enfant dans la puce : elle est en flex à la clôture, et le
+          texte mêlé de <strong> se couperait en morceaux espacés. */}
+      {avant && (
+        <span>
+          <span>{avant}</span>
+        </span>
+      )}
       <span>Pas de publicité</span>
       <span>
         <Link

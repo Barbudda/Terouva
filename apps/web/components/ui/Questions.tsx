@@ -36,7 +36,7 @@ export function Questions({
   className?: string;
   ouvrirPremiere?: boolean;
   nuit?: boolean;
-  /** L'accueil sur crème (vague 2) : les questions en grand, comme FanClaw. */
+  /** L'accueil sur crème (vague 3) : liste centrée à filets fins, « + » orange. */
   grand?: boolean;
 }) {
   if (questions.length === 0) return null;
@@ -51,7 +51,7 @@ export function Questions({
             className={cn(
               "flex cursor-pointer items-start justify-between gap-6 [-webkit-tap-highlight-color:transparent]",
               grand
-                ? "py-5 text-[1.25rem] leading-snug font-semibold tracking-[-0.01em] lg:text-[1.375rem]"
+                ? "min-h-11 py-5 text-[1.125rem] leading-snug font-bold tracking-[-0.01em] lg:text-[1.1875rem]"
                 : "py-5 text-[17px] font-medium",
               nuit ? "text-night-ink" : "text-ink",
             )}
@@ -64,27 +64,42 @@ export function Questions({
               )}
               <span className="text-pretty">{item.q}</span>
             </span>
-            <svg
-              viewBox="0 0 16 16"
-              aria-hidden
-              className={cn(
-                "shrink-0 transition-transform duration-200 group-open:rotate-180",
-                grand ? "mt-1 size-5 lg:mt-1.5" : "mt-1.5 size-4",
-                nuit ? "text-night-ink-2" : "text-ink-3",
-              )}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m3.5 6 4.5 4.5L12.5 6" />
-            </svg>
+            {grand ? (
+              // L'accueil (vague 3) : un « + » orange qui pivote en « × » à
+              // l'ouverture. Décor : l'état ouvert est déjà annoncé par le `<details>`.
+              <svg
+                viewBox="0 0 20 20"
+                aria-hidden
+                className="questions-plus mt-1 size-5 shrink-0 lg:mt-1.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              >
+                <path d="M10 3v14M3 10h14" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 16 16"
+                aria-hidden
+                className={cn(
+                  "mt-1.5 size-4 shrink-0 transition-transform duration-200 group-open:rotate-180",
+                  nuit ? "text-night-ink-2" : "text-ink-3",
+                )}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m3.5 6 4.5 4.5L12.5 6" />
+              </svg>
+            )}
           </summary>
           <p
             className={cn(
               "max-w-2xl leading-relaxed",
-              grand ? "pb-6 text-[17px]" : "pb-6 text-[15px]",
+              grand ? "pr-10 pb-6 text-[16px]" : "pb-6 text-[15px]",
               nuit && "pl-10",
               nuit ? "text-night-ink-2" : "text-ink-2",
             )}

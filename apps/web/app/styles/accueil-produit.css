@@ -142,73 +142,91 @@
   }
 }
 
-/* ─────────────────────────── Messages : la pile de lettres ────────────────────
-   Vague 2 (15 novembre), après les critiques : une lettre au premier plan, les
-   deux autres posées derrière, en partie cachées. Un seul point focal. Carte
-   du monde papier (#fdfbf7), coins de 24 px, une ombre douce vers le bas.
+/* ─────────────────────────── Messages : une lettre qui se lit ──────────────────
+   Vague 3 (11 décembre, maquette validée) : la lettre du milieu, grande et
+   entière ; deux lettres inclinées derrière, dont on ne voit que le début.
+   Carte du monde papier (#fdfbf7), coins de 24 px, une ombre douce vers le bas.
    Encre #17181a sur la carte : 16:1 ; gris #64686b : 5,3:1. */
 .messages {
   padding-block: 5rem;
 }
 @media (min-width: 64rem) {
   .messages {
-    padding-block: 6rem;
+    padding-block: 5rem;
   }
 }
 
-/* La lettre du dessus donne sa hauteur à la pile ; celles de derrière s'y
-   calent (position absolue, texte coupé en bas, on n'en voit que le bord) et
-   se décalent par transformation. */
-.messages-pile {
+.messages-scene {
   position: relative;
   display: grid;
-  max-width: 36rem;
-  margin: 3rem auto 0;
-  padding-inline: var(--marge-cadre);
+  justify-items: center;
+  margin-top: 2.5rem;
 }
 .messages-lettre {
   grid-area: 1 / 1;
-  align-self: start;
-  padding: 1.75rem 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 42rem;
+  padding: 1.5rem 1.25rem;
   border: 1px solid var(--color-rule);
   border-radius: 1.5rem;
   background: var(--color-card);
-  box-shadow: 0 24px 48px -28px rgb(23 24 26 / 0.35);
 }
-.messages-lettre[data-place="0"] {
+.messages-lettre[data-cote="centre"] {
   position: relative;
   z-index: 2;
-  box-shadow: 0 40px 72px -32px rgb(23 24 26 / 0.5);
+  background: var(--color-card);
+  box-shadow: 0 40px 80px -36px rgb(8 17 32 / 0.45);
 }
-/* Téléphone : la lettre du dessus seule. */
-.messages-lettre:not([data-place="0"]) {
+.messages-texte {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+.messages-texte > p + p {
+  margin-top: 0.5rem;
+}
+/* Téléphone et tablette : la lettre du milieu seule, en pleine largeur. */
+.messages-lettre:not([data-cote="centre"]) {
   display: none;
 }
 
 @media (min-width: 64rem) {
-  .messages-pile {
-    max-width: 50rem;
-    margin-top: 1.75rem;
-    padding-inline: 0;
+  .messages-scene {
+    margin-top: 2.5rem;
   }
-  .messages-lettre {
-    padding: 1.5rem 2.5rem;
+  .messages-lettre[data-cote="centre"] {
+    padding: 2rem 2.5rem 2.25rem;
   }
-  /* Derrière, à gauche et à droite : elles dépassent d'un bon tiers, inclinées,
-     un peu plus basses, et s'effacent sous un voile de crème. */
-  .messages-lettre:not([data-place="0"]) {
+  .messages-lettre[data-cote="centre"] .messages-texte {
+    font-size: 1.0625rem;
+  }
+  /* Derrière : 23 rem de large, posées 3 rem plus bas que la lettre du milieu,
+     de part et d'autre ; on n'en voit que le début, le bas s'efface dans le
+     crème au lieu d'être coupé net. */
+  .messages-lettre:not([data-cote="centre"]) {
     display: block;
     position: absolute;
-    inset: 0;
+    top: 3rem;
+    width: 23rem;
+    height: 22rem;
     overflow: hidden;
-    opacity: 0.7;
+    color: var(--color-ink-2);
+    box-shadow: 0 24px 48px -32px rgb(8 17 32 / 0.4);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   }
-  .messages-lettre[data-place="1"] {
-    z-index: 1;
-    transform: translate(-40%, 2rem) rotate(-5deg) scale(0.92);
+  .messages-lettre:not([data-cote="centre"]) .messages-texte {
+    font-size: 0.9375rem;
+    color: var(--color-ink-2);
   }
-  .messages-lettre[data-place="2"] {
-    z-index: 1;
-    transform: translate(40%, 2rem) rotate(5deg) scale(0.92);
+  .messages-lettre[data-cote="gauche"] {
+    left: max(0px, calc(50% - 40rem));
+    rotate: -5deg;
+  }
+  .messages-lettre[data-cote="droite"] {
+    right: max(0px, calc(50% - 40rem));
+    rotate: 5deg;
   }
 }

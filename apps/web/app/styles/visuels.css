@@ -74,15 +74,20 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Accueil, section Outils (vague 2, 15 novembre) : sur crème, trois cartes
-   comme le « 3 steps » de FanClaw. Carte du monde papier, coins de 24 px, une
-   ombre douce vers le bas ; la vignette prend le haut de la carte sur fond
-   cendre (#efe9e0), un cran sous le crème. Au survol, la carte monte de 4 px
-   et la vignette lève son objet (.vg-objet plus haut) : un seul mouvement.
-   Rythme commun : 80 px sur téléphone, 128 px sur ordinateur.
+   Accueil, section Outils (vague 3, 11 décembre, maquette validée) : sur le
+   papier-2 (#efe9e0), trois cartes ; chacune montre ce que l'outil produit
+   dans un encart crème, et son nom dessous. Au survol, la carte monte de
+   4 px : un seul mouvement. Rythme : 80 px sur téléphone, 96 sur ordinateur.
+   Contrastes sur l'encart crème : encre 16:1, gris #4e5154 7,2:1, rouge du
+   papier #c62f33 5,3:1, vert #11785a 5,4:1 (le vert ne porte qu'une coche).
    --------------------------------------------------------------------------- */
 .outils {
   padding-block: 5rem;
+}
+/* Deux classes : globals.css, importé avant ses propres règles, repeint
+   .monde-papier en crème après cette feuille. */
+.outils.monde-papier {
+  background: var(--color-paper-2);
 }
 @media (min-width: 64rem) {
   .outils {
@@ -93,66 +98,107 @@
   display: grid;
   gap: 1.25rem;
   max-width: 76rem;
-  margin: 3rem auto 0;
+  margin: 2.5rem auto 0;
 }
 @media (min-width: 48rem) {
   .outils-cartes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 3.5rem;
   }
 }
 .outils-carte {
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
   height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--color-rule);
+  box-sizing: border-box;
+  padding: 1.5rem;
   border-radius: 1.5rem;
   background: var(--color-card);
-  box-shadow: 0 24px 48px -30px rgb(23 24 26 / 0.35);
+  box-shadow: 0 20px 40px -30px rgb(8 17 32 / 0.4);
   transition:
     translate 240ms var(--ease-terouva),
     box-shadow 240ms var(--ease-terouva);
 }
+@media (min-width: 64rem) {
+  .outils-carte {
+    padding: 1.75rem;
+  }
+}
 .outils-carte:hover {
   translate: 0 -4px;
-  box-shadow: 0 32px 56px -30px rgb(23 24 26 / 0.45);
+  box-shadow: 0 28px 52px -30px rgb(8 17 32 / 0.5);
 }
 .outils-carte:focus-visible {
   outline: 2px solid var(--color-accent-ink);
   outline-offset: 3px;
 }
-.outils-vignette {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-bottom: 1px solid var(--color-rule);
+/* L'encart prend la place restante : les trois noms s'alignent en bas. */
+.outils-apercu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 11.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--color-paper);
 }
-/* Dès deux colonnes, la vignette passe en 2/1 : le dessin (400 × 250) est
-   rogné en haut et en bas, là où il n'y a que du fond. */
-@media (min-width: 48rem) {
-  .outils-vignette { aspect-ratio: 2 / 1; }
+.outils-nom {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
 }
+
+/* La checklist : coche verte, case vide, croix rouge pour la pièce interdite. */
+.outils-piece {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.outils-case {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  border-radius: 0.375rem;
+  background: var(--color-good);
+  color: var(--color-card);
+}
+.outils-case svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.outils-piece[data-etat="non"] .outils-case {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--color-rule-fort);
+}
+.outils-piece[data-etat="interdit"] {
+  font-weight: 600;
+  color: var(--color-bad);
+}
+.outils-piece[data-etat="interdit"] .outils-case {
+  background: var(--color-bad);
+}
+
+/* Les tons du message : le choisi en pastille d'encre, les autres en contour. */
+.outils-ton {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-rule-fort);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+}
+.outils-ton[data-actif] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  font-weight: 700;
+  color: var(--color-paper);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .outils-carte { transition: none; }
   .outils-carte:hover { translate: none; }
-}
-
-/* Critiques du 15 novembre : sur crème, les bâtons du petit rideau se lisent
-   comme une règle graduée. Ils sortent des cartes de l'accueil (premier groupe
-   du SVG, voir Vignette.tsx), et l'objet dessiné grandit pour remplir la place. */
-.outils-vignette .vg > g:first-of-type {
-  display: none;
-}
-.outils-vignette .vg > g:last-of-type {
-  transform: translate(200px, 125px) scale(1.16);
-}
-/* En 2/1 (dès deux colonnes), l'objet agrandi toucherait le bord haut : il
-   revient un peu sous sa taille d'origine. */
-@media (min-width: 48rem) {
-  .outils-vignette .vg > g:last-of-type {
-    transform: translate(200px, 124px) scale(0.96);
-  }
 }
