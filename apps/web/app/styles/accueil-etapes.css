@@ -386,6 +386,8 @@
 }
 @media (min-width: 40rem) {
   .app-detail-vignette {
+    position: relative; /* la photo du séjour la remplit (Etapes.tsx) */
+    overflow: hidden;
     display: grid;
     place-items: center;
     flex: none;

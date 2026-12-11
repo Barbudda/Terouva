@@ -68,9 +68,11 @@ export function MessagesTons({ lettres, depart }: { lettres: MessageExemple[]; d
           </header>
           {/* Un paragraphe par bloc, à 8 px d'écart au lieu d'une ligne blanche. */}
           <div className="messages-texte">
-            {m.texte.split("\n\n").map((bloc) => (
+            {m.texte.split("\n\n").map((bloc, j, blocs) => (
               <p key={bloc} className="whitespace-pre-line">
                 {bloc}
+                {/* Le curseur au bout de la signature : la lettre vient d'être écrite. */}
+                {j === blocs.length - 1 && <span className="curseur" aria-hidden />}
               </p>
             ))}
           </div>

@@ -238,3 +238,22 @@
     transition: none;
   }
 }
+
+/* Le curseur au bout de la lettre : le message vient d'être écrit.
+   Clignement net (steps), coupé sans mouvement. */
+.curseur {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.18em;
+  background: var(--color-action);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .curseur {
+    animation: curseur 1.1s steps(1) infinite;
+  }
+}
+@keyframes curseur {
+  50% { opacity: 0; }
+}

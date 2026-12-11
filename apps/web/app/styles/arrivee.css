@@ -480,3 +480,35 @@ details[open] .questions-plus {
   color: var(--color-blue-clair);
   white-space: nowrap;
 }
+
+/* ── Le fond de la clôture (Hugo, 11 décembre) ──
+   Des toits au couchant derrière « Terouva ouvre par vagues », sous un voile
+   nuit à 76 % : le texte garde son contraste, la photo donne la lumière.
+   Zoom très lent, aller-retour ; immobile sans mouvement, absent à l'impression. */
+.arrivee-fond {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: 0.5;
+}
+.arrivee-fond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-night) 76%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrivee-fond img {
+    animation: arrivee-zoom 28s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+}
+@keyframes arrivee-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1) translate(-1.5%, 1%); }
+}
+@media print {
+  .arrivee-fond {
+    display: none;
+  }
+}

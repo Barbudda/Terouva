@@ -1,4 +1,7 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { PROBLEM } from "@/lib/content";
+import { Mosaique } from "@/components/layout/coquilles/Mosaique";
 
 /** « Vous répondez dès l'alerte. » devient « …, vous répondez dès l'alerte. » */
 const enSuite = (phrase: string) => phrase.charAt(0).toLowerCase() + phrase.slice(1);
@@ -11,12 +14,31 @@ const enSuite = (phrase: string) => phrase.charAt(0).toLowerCase() + phrase.slic
 const CHIFFRE = 64;
 
 /**
+ * Les annonces qui tombent pendant qu'on lit le chiffre : des exemples, comme
+ * la liste de la fenêtre de l'app, sur les photos déjà servies par les guides.
+ * Tailles inégales et un décalage sur deux (signal n°17 : jamais de cartes
+ * identiques en rang).
+ */
+const ANNONCES_RUBAN = [
+  { src: "/guides/etat-des-lieux.jpg", alt: "Séjour vide et lumineux, parquet et grandes fenêtres", site: "Leboncoin", publie: "il y a 1 min", titre: "T2 lumineux avec balcon, Croix-Rousse", prix: "890 €", largeur: "18rem", hauteur: "22rem" },
+  { src: "/guides/facade-2.jpg", alt: "Immeuble haussmannien d'angle, balcons en fer forgé", site: "SeLoger", publie: "il y a 4 min", titre: "T3 haussmannien, Paris 17e", prix: "1 480 €", largeur: "15rem", hauteur: "19rem", decalage: "2rem" },
+  { src: "/guides/facade-4.jpg", alt: "Façade rose aux volets ouverts sur une cour", site: "PAP", publie: "il y a 6 min", titre: "Studio sur cour, Montmartre", prix: "760 €", largeur: "17rem", hauteur: "21rem" },
+  { src: "/guides/facade-3.jpg", alt: "Immeuble en pierre de taille derrière les arbres", site: "Bien'ici", publie: "il y a 9 min", titre: "T2 avec balcon filant, Paris 16e", prix: "1 290 €", largeur: "16rem", hauteur: "20rem", decalage: "1rem" },
+  { src: "/guides/preavis-location.jpg", alt: "Cartons de déménagement et plantes dans un salon", site: "La Carte des Colocs", publie: "il y a 12 min", titre: "Chambre en colocation, Villeurbanne", prix: "480 €", largeur: "18rem", hauteur: "22rem" },
+  { src: "/guides/facade-1.jpg", alt: "Toits en zinc et lucarnes au soleil couchant", site: "Leboncoin", publie: "il y a 15 min", titre: "Studio sous les toits, Paris 8e", prix: "690 €", largeur: "15rem", hauteur: "19rem", decalage: "2rem" },
+];
+
+/**
  * Le temps gagné, en bande nuit. Vague 3 du pôle Design (11 décembre,
  * docs/design/VAGUE-3.md) : un seul chiffre géant, deux lignes, la source,
  * puis le bouton « Être prévenu », le même que sous la fenêtre de l'app.
  * Les deux colonnes de la vague 2 (le texte en cadre, l'exemple en verre)
  * faisaient deux points focaux ; il n'en reste qu'un, comme les « 48 h
  * gagnées » de FanClaw.
+ *
+ * Sous le bouton, le ruban d'annonces (Hugo, 11 décembre) : pendant que
+ * 64 % des candidats écrivent dans l'heure, les annonces continuent de tomber.
+ * Il passe sous le chiffre, jamais à côté, pour ne pas lui voler le focus.
  *
  * Le `h2` porte le chiffre et la phrase : un lecteur d'écran lit « 64 % des
  * candidats écrivent dans l'heure. »
@@ -44,6 +66,33 @@ export function Problem() {
           Être prévenu
         </a>
       </div>
+
+      <Mosaique
+        className="temps-ruban"
+        ariaLabel="Exemples d'annonces reçues"
+        tuiles={ANNONCES_RUBAN.map((a) => (
+          <li
+            key={a.titre}
+            className="ruban-fiche ruban-annonce-fiche"
+            style={{ "--largeur": a.largeur, "--hauteur": a.hauteur, "--decalage": a.decalage ?? "0" } as CSSProperties}
+          >
+            <div className="ruban-annonce-photo">
+              <Image src={a.src} alt={a.alt} fill sizes="18rem" className="object-cover" />
+              <span className="ruban-annonce-publie">
+                <span className="pouls" aria-hidden />
+                {a.publie}
+              </span>
+            </div>
+            <div className="ruban-annonce-corps">
+              <p className="ruban-annonce-site">{a.site}</p>
+              <p className="ruban-annonce-titre">{a.titre}</p>
+              <p className="ruban-annonce-prix">
+                {a.prix} <span>/ mois</span>
+              </p>
+            </div>
+          </li>
+        ))}
+      />
     </section>
   );
 }

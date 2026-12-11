@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PARCOURS } from "@/lib/content";
 import { ANNONCES, DECOMPOSITION, EXEMPLES_ACCUEIL } from "@/lib/exemples";
 import { TitreSection } from "@/components/ui/TitreSection";
@@ -70,7 +71,10 @@ export function Etapes() {
             <div className="app-zones">
               {/* 1. Les annonces arrivées : l'alerte. */}
               <div className="app-zone app-zone--liste">
-                <p className="app-etiquette">Annonces du jour</p>
+                <p className="app-etiquette flex items-center gap-2.5">
+                  <span className="pouls" aria-hidden />
+                  Annonces du jour
+                </p>
                 <ul className="app-liste">
                   {LISTE.map(({ annonce, site, verdict, ton }, i) => (
                     <li key={annonce.titre} data-site={site.id} className="app-annonce" data-ouverte={i === 0 || undefined}>
@@ -93,11 +97,9 @@ export function Etapes() {
               {/* 2. L'annonce ouverte : le verdict et ce qui le fait. */}
               <div className="app-zone app-zone--detail">
                 <div className="app-detail-tete">
+                  {/* La photo de l'annonce, comme dans l'app ; décorative, le titre dit déjà le logement. */}
                   <div className="app-detail-vignette" aria-hidden>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-9">
-                      <rect x="3" y="3" width="18" height="18" rx="2" />
-                      <path d="M3 12h18M12 3v18" />
-                    </svg>
+                    <Image src="/guides/etat-des-lieux.jpg" alt="" fill sizes="8.25rem" className="object-cover" />
                   </div>
                   <div className="min-w-0">
                     <p className="app-detail-source">
