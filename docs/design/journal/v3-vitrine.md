@@ -34,3 +34,11 @@ Sections 4 à 7 de l'accueil, d'après `VAGUE-3.md` et la maquette validée.
 
 - `.monde-papier` est déclaré dans `globals.css` après les `@import` : une feuille de zone qui veut
   un autre fond doit doubler la classe (`.outils.monde-papier`).
+
+## Passe de corrections (critiques, 11 décembre)
+
+- Messages : une seule lettre de 52 rem, trois pastilles de ton (onglets ARIA, flèches) dans `MessagesTons.tsx` ; Yanis par défaut, plus de lettres latérales ; au pouce, fondu après une douzaine de lignes.
+- Outils : aperçus entiers (phrase complète, « 800 € » en 56 px), texte à 15-16 px, coches de 23 px, fond crème mêlé à 10 % d'orange brûlé, pilule encre « Tous les outils ».
+- Clôture : « 7 € » en chiffre héros (184 px à 1440) au-dessus du titre, la suite en 20 px, réassurances en 14 px. Réponses des questions vérifiées à 16 px.
+- 1440 : messages 945, outils 862, questions 871, clôture 800. tsc propre, zéro erreur console, pas de débordement à 375.
+- Reste : Messages dépasse les 900 de 45 px ; à 375 la pastille « Professionnel » de la carte message passe à la ligne.

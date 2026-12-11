@@ -143,38 +143,64 @@
 }
 
 /* ─────────────────────────── Messages : une lettre qui se lit ──────────────────
-   Vague 3 (11 décembre, maquette validée) : la lettre du milieu, grande et
-   entière ; deux lettres inclinées derrière, dont on ne voit que le début.
-   Carte du monde papier (#fdfbf7), coins de 24 px, une ombre douce vers le bas.
+   Vague 3 (11 décembre), après les critiques : trois pastilles de ton, une
+   seule lettre au centre, 52 rem (60 % de la page à 1440). Carte du monde
+   papier (#fdfbf7), coins de 24 px, une ombre douce vers le bas.
    Encre #17181a sur la carte : 16:1 ; gris #64686b : 5,3:1. */
 .messages {
   padding-block: 5rem;
 }
-@media (min-width: 64rem) {
-  .messages {
-    padding-block: 5rem;
-  }
-}
 
 .messages-scene {
-  position: relative;
-  display: grid;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
   margin-top: 2.5rem;
 }
+.messages-tons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+/* Pastille : contour au repos, encre pleine quand elle est choisie. 44 px de
+   haut pour le pouce. */
+.messages-ton {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--color-rule-fort);
+  border-radius: 999px;
+  background: var(--color-card);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-terouva),
+    color 200ms var(--ease-terouva),
+    border-color 200ms var(--ease-terouva);
+}
+.messages-ton:hover {
+  border-color: var(--color-ink);
+}
+.messages-ton:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 3px;
+}
+.messages-ton[aria-selected="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
 .messages-lettre {
-  grid-area: 1 / 1;
   box-sizing: border-box;
   width: 100%;
-  max-width: 42rem;
+  max-width: 52rem;
   padding: 1.5rem 1.25rem;
   border: 1px solid var(--color-rule);
   border-radius: 1.5rem;
-  background: var(--color-card);
-}
-.messages-lettre[data-cote="centre"] {
-  position: relative;
-  z-index: 2;
   background: var(--color-card);
   box-shadow: 0 40px 80px -36px rgb(8 17 32 / 0.45);
 }
@@ -188,45 +214,27 @@
 .messages-texte > p + p {
   margin-top: 0.5rem;
 }
-/* Téléphone et tablette : la lettre du milieu seule, en pleine largeur. */
-.messages-lettre:not([data-cote="centre"]) {
-  display: none;
+/* Téléphone : la lettre tient dans un écran. Après une douzaine de lignes,
+   elle s'efface en fondu ; jamais de défilement interne. */
+@media (max-width: 63.99rem) {
+  .messages-texte {
+    max-height: 22rem;
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
 }
 
 @media (min-width: 64rem) {
-  .messages-scene {
-    margin-top: 2.5rem;
+  .messages-lettre {
+    padding: 2.25rem 3rem 2.5rem;
   }
-  .messages-lettre[data-cote="centre"] {
-    padding: 2rem 2.5rem 2.25rem;
+  .messages-texte {
+    font-size: 1.125rem;
   }
-  .messages-lettre[data-cote="centre"] .messages-texte {
-    font-size: 1.0625rem;
-  }
-  /* Derrière : 23 rem de large, posées 3 rem plus bas que la lettre du milieu,
-     de part et d'autre ; on n'en voit que le début, le bas s'efface dans le
-     crème au lieu d'être coupé net. */
-  .messages-lettre:not([data-cote="centre"]) {
-    display: block;
-    position: absolute;
-    top: 3rem;
-    width: 23rem;
-    height: 22rem;
-    overflow: hidden;
-    color: var(--color-ink-2);
-    box-shadow: 0 24px 48px -32px rgb(8 17 32 / 0.4);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-  }
-  .messages-lettre:not([data-cote="centre"]) .messages-texte {
-    font-size: 0.9375rem;
-    color: var(--color-ink-2);
-  }
-  .messages-lettre[data-cote="gauche"] {
-    left: max(0px, calc(50% - 40rem));
-    rotate: -5deg;
-  }
-  .messages-lettre[data-cote="droite"] {
-    right: max(0px, calc(50% - 40rem));
-    rotate: 5deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages-ton {
+    transition: none;
   }
 }

@@ -343,7 +343,7 @@
   column-gap: 1.25rem;
   margin-top: 1rem;
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -444,20 +444,34 @@ details[open] .questions-plus {
 
 /* ───────────────────────────── Le tarif ───────────────────────────── */
 
-/* Le prix au-dessus du guichet (Hugo, 9 décembre 2026) : une ligne en
-   Fraunces, les montants à pleine encre, le reste en encre-2. La remise des
-   inscrits a quitté son coupon pointillé (vague 3) : elle ouvre la ligne de
-   réassurance sous le guichet, le bleu clair la porte (#5cbcf2 sur nuit, plus
-   de 7:1 ; l'orange reste au bouton). */
-.tarif-prix {
-  margin-bottom: 1.75rem;
+/* Le prix au-dessus du titre (critiques de la vague 3) : « 7 € » en chiffre
+   héros, 120 px au pouce, 184 px à 1440, Archivo 900 à pleine encre (#eef3f8
+   sur nuit : 16:1) ; la suite du tarif en 20 px, encre-2. La remise des
+   inscrits ouvre la ligne de réassurance, en bleu clair (#5cbcf2 sur nuit,
+   plus de 7:1) : l'orange reste au bouton et à la ligne en valeur du titre. */
+.tarif {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.tarif-chiffre {
+  font-size: clamp(7.5rem, 3.5rem + 10.5vw, 11.5rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.tarif-suite {
   font-family: var(--font-serif);
   font-size: 1.25rem;
   line-height: 1.3;
   color: var(--color-ink-2);
   text-wrap: balance;
 }
-.tarif-prix strong {
+.tarif-suite strong {
   font-weight: 500;
   color: var(--color-ink);
 }
@@ -465,10 +479,4 @@ details[open] .questions-plus {
   font-weight: 600;
   color: var(--color-blue-clair);
   white-space: nowrap;
-}
-@media (min-width: 64rem) {
-  .tarif-prix {
-    margin-bottom: 2rem;
-    font-size: 1.375rem;
-  }
 }

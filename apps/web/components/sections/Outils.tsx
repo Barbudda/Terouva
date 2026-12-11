@@ -36,7 +36,7 @@ export function Outils() {
         </ul>
 
         <p className="mt-10 text-center">
-          <Link href="/outils" className="lien text-[16px] font-semibold">
+          <Link href="/outils" className="outils-tous">
             Tous les outils
           </Link>
         </p>
@@ -61,7 +61,7 @@ const PIECES: { libelle: string; etat: "oui" | "non" | "interdit" }[] = [
 
 function ApercuDossier() {
   return (
-    <span className="flex flex-col gap-3 text-[15px] text-ink">
+    <span className="flex flex-col gap-3 text-[16px] text-ink">
       {PIECES.map((p) => (
         <span key={p.libelle} className="outils-piece" data-etat={p.etat}>
           <span className="outils-case">
@@ -83,25 +83,25 @@ function ApercuDossier() {
   );
 }
 
-/** Le brouillon « chaleureux », coupé après sa première phrase. */
+/** Le brouillon « chaleureux » : sa salutation et sa première phrase, entières. */
 const CHALEUREUX = MESSAGES.find((m) => m.ton === "Chaleureux");
 const TONS = ["Chaleureux", "Direct", "Professionnel"] as const;
 
 function ApercuMessage() {
-  // « Bonjour,\n\nJe viens… » devient une seule ligne : « Bonjour, je viens… »,
-  // sans le point final que remplacent les points de suspension.
+  // « Bonjour,\n\nJe viens… » devient une seule phrase entière : « Bonjour, je
+  // viens… le calme. » Pas de points de suspension : l'aperçu ne coupe rien.
   const [salut = "", phrase = ""] = CHALEUREUX?.texte.split("\n\n") ?? [];
-  const debut = `${salut} ${phrase.charAt(0).toLowerCase()}${phrase.slice(1).replace(/\.$/, "")}`;
+  const debut = `${salut} ${phrase.charAt(0).toLowerCase()}${phrase.slice(1)}`;
   return (
     <span className="flex flex-col gap-4">
-      <span className="flex flex-wrap gap-2">
+      <span className="flex flex-wrap gap-1.5">
         {TONS.map((t, i) => (
           <span key={t} className="outils-ton" data-actif={i === 0 || undefined}>
             {t}
           </span>
         ))}
       </span>
-      <span className="font-serif text-[15px] leading-[1.55] text-ink">{debut}…</span>
+      <span className="font-serif text-[16px] leading-[1.55] text-ink">{debut}</span>
     </span>
   );
 }
@@ -112,11 +112,11 @@ const REVENU_EXEMPLE = 2400;
 function ApercuLoyer() {
   return (
     <span className="flex flex-col gap-1.5">
-      <span className="text-[14px] text-ink-2">Avec {formatEuros(REVENU_EXEMPLE)} net par mois</span>
-      <span className="text-[44px] leading-none font-black tracking-[-0.03em] text-ink">
+      <span className="text-[16px] text-ink-2">Avec {formatEuros(REVENU_EXEMPLE)} net par mois</span>
+      <span className="text-[56px] leading-none font-black whitespace-nowrap tracking-[-0.03em] text-ink">
         {formatEuros(REVENU_EXEMPLE / MULTIPLE_USAGE)}
       </span>
-      <span className="text-[14px] text-ink-2">de loyer, le repère des trois fois le loyer</span>
+      <span className="text-[16px] text-ink-2">de loyer, le repère des trois fois le loyer</span>
     </span>
   );
 }

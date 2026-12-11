@@ -14,8 +14,8 @@ import { WaitlistForm } from "@/components/ui/WaitlistForm";
  * le DOM (le `<details>` suffit) : le balisage `FAQPage` exige que la réponse
  * affichée soit la réponse balisée.
  *
- * Puis la clôture, seconde et dernière bande nuit : le titre, le prix en une
- * ligne, le formulaire en pilule, et une seule ligne dessous (la remise des
+ * Puis la clôture, seconde et dernière bande nuit : le prix en chiffre géant,
+ * le titre, le formulaire en pilule, et une seule ligne dessous (la remise des
  * inscrits, puis les deux réassurances). Le seul geste possible est de laisser
  * son adresse ; le succès ouvre toujours le billet (`WaitlistForm`).
  */
@@ -37,19 +37,23 @@ export function Inscription() {
 
       <BandeNuit id="inscription" className="arrivee scroll-mt-20">
         <div className="cadre py-10 lg:py-12">
+          {/* Le prix en chiffre héros, au-dessus du titre, comme les chiffres
+              géants de la référence ; la suite du tarif en une ligne dessous. */}
+          <p className="tarif monte">
+            <span className="tarif-chiffre">{TARIF.premierMois}</span>
+            <span className="tarif-suite">
+              le premier mois, puis <strong>{TARIF.parMois}</strong> par mois
+            </span>
+          </p>
           <TitreSection
             titre={SIGNUP.titleLead}
             accent={SIGNUP.titleTail}
-            className="arrivee-tete monte"
+            className="arrivee-tete monte mt-8 lg:mt-10"
           />
           <div
             className="monte mx-auto mt-8 max-w-[46rem] text-center lg:mt-10"
             style={{ "--decalage": 1 } as React.CSSProperties}
           >
-            <p className="tarif-prix">
-              <strong>{TARIF.premierMois}</strong> le premier mois, puis{" "}
-              <strong>{TARIF.parMois}</strong> par mois
-            </p>
             <WaitlistForm
               dark
               avant={
