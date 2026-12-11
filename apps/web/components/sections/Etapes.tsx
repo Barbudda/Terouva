@@ -1,90 +1,55 @@
-"use client";
-
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { PARCOURS } from "@/lib/content";
-import { DECOMPOSITION, EXEMPLES_ACCUEIL } from "@/lib/exemples";
+import { ANNONCES, DECOMPOSITION, EXEMPLES_ACCUEIL } from "@/lib/exemples";
 import { TitreSection } from "@/components/ui/TitreSection";
+import { EtapesOnglets } from "./EtapesOnglets";
 
-/** L'annonce de la démonstration que suivent les quatre écrans. */
+/** L'annonce de la démonstration, celle qu'on ouvre et à laquelle on répond. */
 const { annonce: A, message: M } = EXEMPLES_ACCUEIL[0];
 
-const ECRANS = [EcranAnnonce, EcranNote, EcranMessage, EcranEnvoi];
+/**
+ * La liste du jour : l'annonce ouverte, puis deux que le tri écarte. Les sites
+ * sont posés ici, les annonces d'exemple n'en ont pas ; les verdicts sont les
+ * libellés d'interface de la maquette du 11 décembre.
+ */
+const LISTE = [
+  { annonce: A, site: { id: "leboncoin", nom: "Leboncoin" }, verdict: "Vaut le coup", ton: "bon" },
+  { annonce: ANNONCES[4], site: { id: "pap", nom: "PAP" }, verdict: "Trop petit", ton: "neutre" },
+  { annonce: ANNONCES[5], site: { id: "seloger", nom: "SeLoger" }, verdict: "Hors budget", ton: "non" },
+] as const;
+
+/** Les trois raisons montrées sous le verdict : budget, quartier, surface. */
+const RAISONS = DECOMPOSITION.lignes.filter((l) =>
+  ["Prix dans le budget", "Ville correspondante", "Surface suffisante"].includes(l.critere),
+);
+
+/** Le brouillon réel, sans le numéro de téléphone de la signature. */
+const LETTRE = M.texte.replace(/\n0\d[\d ]+$/, "").split("\n\n");
+
+const euros = (n: number) => `${n.toLocaleString("fr-FR")} €`;
 
 /**
- * Le récit produit, vague 2 du pôle Design (15 novembre). Il remplace le rail
- * du parcours et la plaque des fonctions.
+ * Le récit produit, vague 3 du pôle Design (11 décembre, docs/design/VAGUE-3.md).
  *
- * Troisième version, après le retour d'Hugo (« c'est moche », page trop
- * longue) : la section tient dans un écran. Quatre onglets côte à côte, à la
- * manière du sélecteur de FanClaw, et une seule grande scène dessous qui
- * montre l'interface de l'étape choisie, avec son détail.
+ * La vague 2 posait une petite carte au milieu d'un grand cadre vide : on ne
+ * voyait jamais le produit. Ici, comme la fenêtre centrale de FanClaw, une
+ * grande fenêtre de l'app en trois zones (les annonces du jour, l'annonce
+ * ouverte avec son verdict, le message prêt). Les quatre onglets ne changent
+ * plus d'écran : ils éclairent la zone de leur étape et atténuent les autres,
+ * si bien que l'app entière reste lisible et que l'œil suit le chemin.
  *
- * Les onglets avancent seuls : la barre de progression de l'onglet actif est
- * une animation CSS de 5 s, et sa fin fait passer au suivant. Survol, focus
- * ou section hors de l'écran la mettent en pause ; un clic arrête la lecture
- * pour de bon. En mouvement réduit, la feuille retire l'animation : sans fin
- * d'animation, rien n'avance.
+ * La section est un composant serveur : la fenêtre est rendue ici, en HTML.
+ * Seule la rangée d'onglets (`EtapesOnglets`) vit dans le navigateur ; elle
+ * reçoit la fenêtre en enfant et pose l'étape active en attribut.
  */
 export function Etapes() {
-  const etapes = PARCOURS.etapes;
-  const [actif, setActif] = useState(0);
-  const [arrete, setArrete] = useState(false);
-  const [survol, setSurvol] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const section = useRef<HTMLElement>(null);
-  const rangee = useRef<HTMLDivElement>(null);
-  const onglets = useRef<(HTMLButtonElement | null)[]>([]);
-
-  // Hors de l'écran, la lecture attend : on ne veut pas arriver sur l'étape 3.
-  useEffect(() => {
-    const el = section.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  // Sur téléphone, la rangée défile pour garder l'onglet actif visible, sans
-  // faire bouger la page (pas de scrollIntoView).
-  useEffect(() => {
-    const r = rangee.current;
-    const o = onglets.current[actif];
-    if (!r || !o || r.scrollWidth <= r.clientWidth) return;
-    const decalage = o.getBoundingClientRect().left - r.getBoundingClientRect().left;
-    r.scrollTo({ left: r.scrollLeft + decalage - 16, behavior: "smooth" });
-  }, [actif]);
-
-  const choisir = (i: number, focus = false) => {
-    setActif(i);
-    setArrete(true);
-    if (focus) onglets.current[i]?.focus();
-  };
-
-  const clavier = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    const n = etapes.length;
-    const cible =
-      e.key === "ArrowRight" ? (i + 1) % n
-      : e.key === "ArrowLeft" ? (i - 1 + n) % n
-      : e.key === "Home" ? 0
-      : e.key === "End" ? n - 1
-      : null;
-    if (cible === null) return;
-    e.preventDefault();
-    choisir(cible, true);
-  };
-
-  const enPause = arrete || survol || !visible;
-  const Ecran = ECRANS[actif];
+  const etapes = PARCOURS.etapes.map((e) => ({
+    nom: e.nom,
+    // Une phrase par étape : la seconde de la dernière est coupée (journal v2-etapes).
+    phrase: e.texte.split(". ")[0].replace(/\.?$/, "."),
+  }));
 
   return (
-    <section
-      ref={section}
-      id="fonctions"
-      aria-labelledby="etapes-titre"
-      className="etapes monde-papier scroll-mt-20"
-      data-pause={enPause || undefined}
-      data-arrete={arrete || undefined}
-    >
+    <section id="fonctions" aria-labelledby="etapes-titre" className="etapes monde-papier scroll-mt-20">
       <div className="cadre">
         <TitreSection
           id="etapes-titre"
@@ -93,177 +58,98 @@ export function Etapes() {
           accent="sans y passer la soirée."
         />
 
-        <div
-          className="etapes-corps"
-          onMouseEnter={() => setSurvol(true)}
-          onMouseLeave={() => setSurvol(false)}
-          onFocus={() => setSurvol(true)}
-          onBlur={() => setSurvol(false)}
-        >
-          <div ref={rangee} role="tablist" aria-label="Les quatre étapes" className="etapes-onglets">
-            {etapes.map((etape, i) => (
-              <button
-                key={etape.nom}
-                ref={(el) => {
-                  onglets.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`etape-onglet-${i}`}
-                aria-selected={i === actif}
-                aria-controls="etape-scene"
-                tabIndex={i === actif ? 0 : -1}
-                className="etape-onglet"
-                onClick={() => choisir(i)}
-                onKeyDown={(e) => clavier(e, i)}
-              >
-                <span className="etape-onglet-num" aria-hidden>
-                  {i + 1}
-                </span>
-                <span className="etape-onglet-titre">{etape.nom}</span>
-                {/* Une phrase par étape : la seconde de la dernière est coupée (journal v2-etapes). */}
-                <span className="etape-onglet-phrase">{etape.texte.split(". ")[0].replace(/\.?$/, ".")}</span>
-                <span className="etape-onglet-piste" aria-hidden>
-                  {i === actif && (
-                    <span
-                      key={actif}
-                      className="etape-onglet-barre"
-                      onAnimationEnd={() => setActif((actif + 1) % etapes.length)}
-                    />
-                  )}
-                </span>
-              </button>
-            ))}
-          </div>
+        <EtapesOnglets etapes={etapes}>
+          <div className="app-fenetre">
+            <div className="app-barre" aria-hidden>
+              <span className="app-barre-point" />
+              <span className="app-barre-point" />
+              <span className="app-barre-point" />
+              <span className="app-barre-adresse">terouva.com/app</span>
+            </div>
 
-          <div
-            id="etape-scene"
-            role="tabpanel"
-            aria-labelledby={`etape-onglet-${actif}`}
-            className="etape-scene"
-            data-etape={actif}
-          >
-            <div key={actif} className="etape-scene-entree">
-              <Ecran />
+            <div className="app-zones">
+              {/* 1. Les annonces arrivées : l'alerte. */}
+              <div className="app-zone app-zone--liste">
+                <p className="app-etiquette">Annonces du jour</p>
+                <ul className="app-liste">
+                  {LISTE.map(({ annonce, site, verdict, ton }, i) => (
+                    <li key={annonce.titre} data-site={site.id} className="app-annonce" data-ouverte={i === 0 || undefined}>
+                      <p className="app-annonce-tete">
+                        <span className="app-annonce-site">{site.nom}</span>
+                        <span>{annonce.publie}</span>
+                      </p>
+                      <p className="app-annonce-titre">{annonce.titre}</p>
+                      <p className="app-annonce-pied">
+                        <span className="app-annonce-prix">{euros(annonce.prix)}</span>
+                        <span className="app-verdict" data-ton={ton}>
+                          {verdict}
+                        </span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 2. L'annonce ouverte : le verdict et ce qui le fait. */}
+              <div className="app-zone app-zone--detail">
+                <div className="app-detail-tete">
+                  <div className="app-detail-vignette" aria-hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-9">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M3 12h18M12 3v18" />
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="app-detail-source">
+                      Leboncoin · {A.publie} · {A.auteur}
+                    </p>
+                    <p className="app-detail-titre">{A.titre}</p>
+                    <p className="app-detail-prix">
+                      {euros(A.prix)}
+                      <span> / mois</span>
+                    </p>
+                  </div>
+                </div>
+                <p className="app-detail-verdict">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="size-5.5" aria-hidden>
+                    <path d="M4 12.5l5 5L20 6.5" />
+                  </svg>
+                  Vaut le coup
+                </p>
+                <ul className="app-raisons">
+                  {RAISONS.map((r) => (
+                    <li key={r.critere}>
+                      <span>{r.critere}</span>
+                      <span className="app-raison-detail">{r.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 3. Le message prêt, puis l'envoi qui reste le vôtre. */}
+              <div className="app-zone app-zone--message">
+                <p className="app-etiquette">Votre message · ton {M.ton.toLowerCase()}</p>
+                <div className="app-lettre">
+                  {LETTRE.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                {/* Des boutons dessinés : la démonstration ne copie ni n'ouvre rien. */}
+                <div className="app-actions" aria-hidden>
+                  <span className="app-action app-action--plein">Copier le message</span>
+                  <span className="app-action">Ouvrir l&apos;annonce</span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </EtapesOnglets>
+
+        <p className="etapes-suite">
+          <a href="#inscription" className="bouton bouton--accent etapes-bouton">
+            Être prévenu
+          </a>
+        </p>
       </div>
     </section>
-  );
-}
-
-/** L'annonce telle que le site la publie : vignette dessinée, titre, loyer, vendeur. */
-function EcranAnnonce() {
-  return (
-    <article data-site="leboncoin" className="annonce-site etape-ecran ecran-annonce">
-      <p className="annonce-site-tete">
-        <span className="annonce-site-nom">Leboncoin</span>
-        <span>{A.publie}</span>
-      </p>
-      <div className="ecran-annonce-corps">
-        <div className="annonce-site-vignette ecran-annonce-vignette" aria-hidden>
-          <svg viewBox="0 0 48 48" fill="none" className="size-14">
-            <rect x="10" y="8" width="28" height="32" rx="2" stroke="currentColor" strokeWidth="2" />
-            <path d="M24 8v32M10 22h28" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </div>
-        <div className="min-w-0">
-          <p className="ecran-annonce-titre">{A.titre}</p>
-          <p className="ecran-annonce-prix">
-            {A.prix} €<span className="annonce-site-mois"> / mois</span>
-          </p>
-          <p className="annonce-site-lieu ecran-annonce-lieu">
-            {A.surface} m² · {A.ville}
-          </p>
-          <p className="annonce-site-badge">{A.auteur}</p>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** La note et ce qui la fait : l'anneau, puis les règles qui ont compté. */
-function EcranNote() {
-  const rayon = 26;
-  const perimetre = 2 * Math.PI * rayon;
-  return (
-    <article className="etape-ecran ecran-note">
-      <div className="ecran-note-tete">
-        <div className="ecran-note-anneau">
-          <svg viewBox="0 0 64 64" className="size-full -rotate-90" aria-hidden>
-            <circle cx="32" cy="32" r={rayon} fill="none" stroke="var(--color-rule)" strokeWidth="4" />
-            <circle
-              cx="32"
-              cy="32"
-              r={rayon}
-              fill="none"
-              stroke="var(--color-action)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeDasharray={perimetre}
-              strokeDashoffset={perimetre * (1 - A.note / 100)}
-            />
-          </svg>
-          <p className="ecran-note-chiffre">
-            {A.note}
-            <span className="sr-only"> sur 100</span>
-          </p>
-        </div>
-        <div className="min-w-0">
-          <p className="ecran-note-titre">{A.titre}</p>
-          <p className="ecran-note-pour">{A.pour}</p>
-        </div>
-      </div>
-      <ul className="ecran-note-lignes">
-        {DECOMPOSITION.lignes.map((l) => (
-          <li key={l.critere}>
-            <span className="ecran-note-critere">{l.critere}</span>
-            <span className="ecran-note-detail">{l.detail}</span>
-            <span className="ecran-note-delta">+{l.delta}</span>
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
-/** Le message prêt : le brouillon réel, en entier. */
-function EcranMessage() {
-  const paragraphes = M.texte.split("\n\n");
-  return (
-    <article className="etape-ecran ecran-message">
-      <p className="ecran-message-ton">Ton {M.ton.toLowerCase()}</p>
-      <div className="ecran-message-texte">
-        {paragraphes.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
-    </article>
-  );
-}
-
-/** L'envoi : une coche, une phrase, l'annonce à laquelle on a répondu. */
-function EcranEnvoi() {
-  return (
-    <article className="etape-ecran ecran-envoi">
-      <span className="ecran-envoi-coche" aria-hidden>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-8">
-          <path d="M3 8.5l3 3 7-7" />
-        </svg>
-      </span>
-      <p className="ecran-envoi-titre">Candidature envoyée</p>
-      <div data-site="leboncoin" className="annonce-site ecran-envoi-annonce">
-        <p className="annonce-site-tete">
-          <span className="annonce-site-nom">Leboncoin</span>
-          <span>{A.publie}</span>
-        </p>
-        <p className="ecran-envoi-annonce-titre">{A.titre}</p>
-        <p className="ecran-envoi-annonce-prix">
-          {A.prix} €<span className="annonce-site-mois"> / mois</span>
-          <span className="ecran-envoi-annonce-ville"> · {A.ville}</span>
-        </p>
-      </div>
-    </article>
   );
 }

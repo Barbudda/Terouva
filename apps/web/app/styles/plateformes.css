@@ -45,48 +45,41 @@
   --site-mot: #1c362b; /* son vert profond : 6,1:1 */
 }
 
-/* ── Vague 2 (15 novembre) : sur crème, comme le « Grow everywhere » de
-   FanClaw. Titre géant, huit icônes nommées, et sous la rangée une grande
-   carte qui montre les deux gains du site choisi. Rythme : 80 px puis 96 px
-   (retour d'Hugo du 15 novembre : la page défilait trop, un écran par section). */
+/* ── Vague 3 (11 décembre) : sur crème, comme le « Grow everywhere » de
+   FanClaw. Un titre géant et huit icônes nommées, sans carte dessous : la
+   section suivante montre le produit en grand. Rythme : 80 px puis 128 px en
+   haut, 96 px en bas (la fenêtre de l'app suit de près, comme la maquette). */
 .plateformes {
   padding-block: 5rem;
 }
 @media (min-width: 64rem) {
   .plateformes {
-    padding-block: 6rem;
+    padding-block: 8rem 6rem;
   }
 }
 
-/* Quatre par ligne sur téléphone (deux lignes), huit d'un trait dès 1024 px. */
+/* Quatre par ligne sur téléphone (deux lignes), huit d'un trait dès 1024 px.
+   À 1440, les tuiles font 88 px, la taille de la maquette. */
 .plateformes-icones {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem clamp(0.5rem, 0.2rem + 1.6vw, 1.75rem);
-  max-width: 76rem;
-  margin: 3rem auto 0;
+  gap: 1.5rem clamp(0.75rem, 0.2rem + 1.6vw, 1.5rem);
+  max-width: 54rem;
+  margin: 2.5rem auto 0;
 }
 @media (min-width: 64rem) {
   .plateformes-icones {
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    margin-top: 3rem;
   }
 }
 
-/* L'onglet : la tuile, puis le nom du site. */
-.plateformes-onglet {
+/* Le site : la tuile, puis son nom. */
+.plateformes-site {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
   min-width: 0;
-  border-radius: 1.25rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.plateformes-onglet:focus-visible {
-  outline: 2px solid var(--color-accent-ink);
-  outline-offset: 6px;
 }
 
 /* La tuile : une icône d'app. Le rayon suit celui des icônes de téléphone
@@ -95,14 +88,11 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 8.5rem;
+  max-width: 5.5rem;
   aspect-ratio: 1;
   border-radius: 22%;
   background: var(--site);
-  box-shadow: 0 18px 32px -18px rgb(23 24 26 / 0.45);
-  transition:
-    translate 220ms var(--ease-terouva),
-    box-shadow 220ms var(--ease-terouva);
+  box-shadow: 0 10px 24px -14px rgb(23 24 26 / 0.45);
 }
 .plateformes-icone {
   position: absolute;
@@ -114,87 +104,11 @@
 .plateformes-nom {
   max-width: 100%;
   color: var(--color-ink-2);
-  font-size: clamp(0.75rem, 0.65rem + 0.4vw, 1rem);
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
-}
-@media (hover: hover) {
-  .plateformes-onglet:hover .plateformes-tuile {
-    translate: 0 -3px;
-  }
-}
-/* Le site choisi se lève et prend un anneau bleu, séparé de la tuile par un
-   liseré crème ; son nom passe à l'encre. */
-.plateformes-onglet[aria-selected="true"] .plateformes-tuile {
-  translate: 0 -4px;
-  box-shadow:
-    0 0 0 3px var(--color-paper),
-    0 0 0 6px var(--color-accent-ink),
-    0 22px 36px -18px rgb(23 24 26 / 0.55);
-}
-.plateformes-onglet[aria-selected="true"] .plateformes-nom {
-  color: var(--color-ink);
-}
-
-/* La grande carte : carte du monde papier, coins de 24 px, ombre douce vers
-   le bas, un filet à la couleur du site en haut. Les deux gains en grand. */
-.plateformes-carte {
-  max-width: 64rem;
-  margin: 3rem auto 0;
-  padding: 2rem 1.5rem;
-  border: 1px solid var(--color-rule);
-  border-top: 4px solid var(--site);
-  border-radius: 1.5rem;
-  background: var(--color-card);
-  box-shadow: 0 30px 60px -36px rgb(23 24 26 / 0.4);
-  transition: border-color 220ms var(--ease-terouva);
-}
-@media (min-width: 64rem) {
-  .plateformes-carte {
-    margin-top: 2rem;
-    padding: 2.25rem 3.5rem;
-  }
-}
-.plateformes-carte-site {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: var(--color-ink);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.plateformes-gains {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
-}
-@media (min-width: 48rem) {
-  .plateformes-gains {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem;
-  }
-}
-.plateformes-gains li {
-  color: var(--color-ink);
-  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  text-wrap: pretty;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plateformes-tuile,
-  .plateformes-carte {
-    transition: none;
-  }
-  .plateformes-onglet:hover .plateformes-tuile,
-  .plateformes-onglet[aria-selected="true"] .plateformes-tuile {
-    translate: none;
-  }
 }
 
 /* ───────── L'annonce du parcours (HeroExemples, panneau « L'alerte arrive ») ─────────

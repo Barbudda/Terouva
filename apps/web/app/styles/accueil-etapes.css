@@ -1,29 +1,35 @@
-/* ── Le récit produit en quatre étapes (vague 2 du pôle Design, 15 novembre).
-   Composant : components/sections/Etapes.tsx. Troisième version : tout tient
-   dans un écran (900 px au plus à 1440). Quatre onglets côte à côte, une
-   seule grande scène crème dessous, comme le sélecteur de FanClaw. */
+/* ── Le récit produit (vague 3 du pôle Design, 11 décembre).
+   Composants : components/sections/Etapes.tsx (serveur, la fenêtre de l'app)
+   et EtapesOnglets.tsx (client, les onglets). Quatre onglets côte à côte, puis
+   une grande fenêtre de l'app en trois zones ; l'onglet actif éclaire sa zone,
+   les autres s'atténuent. Maquette : docs/design/VAGUE-3-maquette.dc.html. */
 
 .etapes {
   background: var(--color-paper);
-  padding-block: 4rem;
+  padding-block: 3rem 5rem;
 }
 @media (min-width: 64rem) {
   .etapes {
-    padding-block: 3rem;
+    padding-block: 4rem 8rem;
   }
 }
 
 .etapes-corps {
-  /* Les onglets et la scène portent l'orange sur du texte de 14 à 17 px :
+  /* Les onglets et la fenêtre portent l'orange sur du texte de 13 à 17 px :
      l'orange brûlé du titre (3,65:1, fait pour 24 px et plus) n'y suffit pas
-     (Lighthouse, 9 décembre). Un cran plus sombre : 5,06:1 sur papier,
-     4,63:1 sur papier-2. */
+     (Lighthouse, 9 décembre). Un cran plus sombre : 5,06:1 sur papier. */
   --color-orange-titre: #b54216;
+  --rythme: 260ms var(--ease-terouva);
   max-width: 76rem;
   margin: 2.5rem auto 0;
 }
+@media (min-width: 64rem) {
+  .etapes-corps {
+    margin-top: 3rem;
+  }
+}
 
-/* ── Les onglets ── */
+/* ── Les onglets : des cartes basses, la carte active se lève ── */
 .etapes-onglets {
   display: grid;
   grid-auto-flow: column;
@@ -35,7 +41,7 @@
   scroll-padding-inline: 1rem;
   scrollbar-width: none;
   margin-inline: -1rem;
-  padding: 0.25rem 1rem;
+  padding: 0.25rem 1rem 1.25rem;
 }
 .etapes-onglets::-webkit-scrollbar {
   display: none;
@@ -43,10 +49,9 @@
 @media (min-width: 48rem) {
   .etapes-onglets {
     grid-auto-columns: minmax(0, 1fr);
-    gap: 1.5rem;
     overflow: visible;
     margin-inline: 0;
-    padding: 0;
+    padding: 0 0 1.5rem;
   }
 }
 
@@ -55,84 +60,85 @@
   grid-template-columns: auto minmax(0, 1fr);
   /* La piste en dernière rangée : les quatre barres restent alignées. */
   grid-template-rows: auto 1fr auto;
-  column-gap: 0.75rem;
+  column-gap: 0.625rem;
   min-height: 44px;
-  padding: 0.75rem 0.25rem 0;
+  padding: 1rem 1.125rem 0;
   scroll-snap-align: start;
   text-align: left;
-  color: var(--color-ink-3);
-  border-radius: 0.5rem;
+  color: var(--color-ink);
+  border-radius: 1.125rem;
+  overflow: hidden;
   cursor: pointer;
-  transition: color 200ms cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    background-color var(--rythme),
+    box-shadow var(--rythme);
 }
 .etape-onglet:hover {
-  color: var(--color-ink);
+  background: color-mix(in oklch, var(--color-card) 60%, transparent);
 }
 .etape-onglet:focus-visible {
   outline: 2px solid var(--color-orange-titre);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 .etape-onglet-num {
   display: grid;
   place-items: center;
-  width: 1.75rem;
+  width: 1.625rem;
   aspect-ratio: 1;
   border-radius: 999px;
-  border: 1.5px solid currentColor;
-  font-size: 0.875rem;
-  font-weight: 700;
+  background: var(--color-muted);
+  color: var(--color-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  transition: background-color 200ms cubic-bezier(0.2, 0, 0, 1), color 200ms cubic-bezier(0.2, 0, 0, 1);
+  transition:
+    background-color var(--rythme),
+    color var(--rythme);
 }
 .etape-onglet-titre {
   align-self: center;
-  font-size: 1.0625rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
 .etape-onglet-phrase {
-  grid-column: 2;
-  margin-top: 0.25rem;
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
   font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--color-ink-3);
+  line-height: 1.45;
+  color: var(--color-ink-2);
 }
+/* La piste au pied de la carte : un filet, puis l'orange qui se remplit. */
 .etape-onglet-piste {
   grid-column: 1 / -1;
   display: block;
   height: 3px;
-  margin-top: 0.875rem;
-  border-radius: 999px;
-  background: var(--color-rule);
-  overflow: hidden;
+  margin: 1.125rem -1.125rem 0;
+  background: var(--color-rule-fort);
 }
 
-/* L'onglet actif : numéro plein, titre orange, la barre qui se remplit. */
 .etape-onglet[aria-selected="true"] {
-  color: var(--color-orange-titre);
+  background: var(--color-card);
+  box-shadow: 0 16px 32px -24px rgb(8 17 32 / 0.45);
 }
 .etape-onglet[aria-selected="true"] .etape-onglet-num {
-  background: var(--color-orange-titre);
-  border-color: var(--color-orange-titre);
-  color: var(--color-paper);
-}
-.etape-onglet[aria-selected="true"] .etape-onglet-phrase {
-  color: var(--color-ink-2);
+  background: var(--color-action);
+  color: var(--color-action-ink);
 }
 .etape-onglet-barre {
   display: block;
   height: 100%;
   width: 100%;
-  background: var(--color-orange-titre);
+  background: var(--color-action);
   transform-origin: left;
   /* Un minuteur : la vitesse constante dit le temps qui reste. */
   animation: etape-minuteur 5s linear forwards;
 }
-.etapes[data-pause] .etape-onglet-barre {
+.etapes-corps[data-pause] .etape-onglet-barre {
   animation-play-state: paused;
 }
-.etapes[data-arrete] .etape-onglet-barre {
+.etapes-corps[data-arrete] .etape-onglet-barre {
   animation: none;
 }
 @keyframes etape-minuteur {
@@ -144,265 +150,320 @@
   }
 }
 
-/* ── La scène : une grande carte crème, l'écran de l'étape au centre. ── */
-.etape-scene {
+/* ── La fenêtre de l'app ──
+   Sur téléphone, pas de fenêtre : trois cartes empilées. La fenêtre (barre,
+   bordure, ombre) n'apparaît qu'à partir de 64 rem, quand les trois zones
+   tiennent côte à côte. */
+.app-zones {
   display: grid;
-  place-items: center;
-  margin-top: 1.25rem;
-  padding: 1.5rem 1rem;
-  border-radius: 1.5rem;
-  border: 1px solid var(--color-rule);
-  background:
-    radial-gradient(70% 90% at 80% 0%, color-mix(in oklch, var(--color-action) 16%, transparent), transparent 70%),
-    var(--color-card);
-  box-shadow: 0 24px 48px -32px color-mix(in oklch, var(--color-ink) 28%, transparent);
+  gap: 1rem;
 }
-/* Bleu pour ce que Terouva trouve et trie, orange pour ce que vous faites. */
-.etape-scene[data-etape="0"],
-.etape-scene[data-etape="1"] {
-  background:
-    radial-gradient(70% 90% at 80% 0%, color-mix(in oklch, var(--color-blue-clair) 22%, transparent), transparent 70%),
-    var(--color-card);
+.app-barre {
+  display: none;
 }
 @media (min-width: 64rem) {
-  .etape-scene {
-    /* Hauteur fixe : changer d'onglet ne fait pas sauter la page. */
-    height: 26.5rem;
-    margin-top: 1.5rem;
-    padding: 1.25rem 3rem;
+  .app-fenetre {
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-radius: 1.75rem;
+    background: var(--color-card);
+    box-shadow: 0 40px 80px -40px rgb(8 17 32 / 0.35);
   }
-}
-.etape-scene-entree {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  animation: etape-entree 320ms cubic-bezier(0.2, 0, 0, 1);
-}
-@keyframes etape-entree {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+  .app-barre {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .etape-onglet-barre,
-  .etape-scene-entree {
-    animation: none;
+  .app-barre-point {
+    width: 0.6875rem;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: var(--color-rule-fort);
   }
-}
-
-/* ── Les écrans ── */
-.etape-ecran {
-  width: 100%;
-  max-width: 50rem;
-  border-radius: 1.25rem;
-  padding: 1.25rem;
-  box-shadow: 0 30px 60px -30px color-mix(in oklch, var(--color-ink) 45%, transparent);
-}
-@media (min-width: 64rem) {
-  .etape-ecran {
-    padding: 1.75rem 2.25rem;
+  .app-barre-adresse {
+    margin-left: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-ink-2);
+  }
+  .app-zones {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr);
+    gap: 0;
   }
 }
 
-/* 1. L'annonce */
-.ecran-annonce-corps {
+.app-zone {
   display: flex;
-  gap: 1.25rem;
-  margin-top: 1.25rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 1.25rem;
+  background: var(--color-card);
+  /* L'atténuation passe par l'opacité : le texte de la zone active garde
+     tout son contraste. L'anneau orange est intérieur, il ne pousse rien. */
+  opacity: 0.42;
+  transition:
+    opacity var(--rythme),
+    box-shadow var(--rythme);
 }
-.ecran-annonce-vignette {
-  width: 5rem;
-  align-self: flex-start;
+@media (min-width: 64rem) {
+  .app-zone {
+    padding: 2rem;
+    border: 0;
+    border-radius: 0;
+  }
+  .app-zone + .app-zone {
+    border-left: 1px solid var(--color-rule);
+  }
+  .app-zone--liste {
+    padding: 1.5rem;
+    gap: 0.75rem;
+  }
+  .app-zone--message {
+    background: var(--color-paper);
+  }
 }
-.ecran-annonce .annonce-site-mois {
-  font-size: 1rem;
+.etape-scene[data-etape="0"] .app-zone--liste,
+.etape-scene[data-etape="1"] .app-zone--detail,
+.etape-scene[data-etape="2"] .app-zone--message,
+.etape-scene[data-etape="3"] .app-zone--message {
+  opacity: 1;
+  box-shadow: inset 0 0 0 3px var(--color-action);
 }
-.ecran-annonce .annonce-site-badge {
-  margin-top: 1rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
+
+.app-etiquette {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
 }
-.ecran-annonce-titre {
-  font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem);
-  font-weight: 600;
-  line-height: 1.2;
+
+/* 1. Les annonces du jour */
+.app-liste {
+  display: grid;
+  gap: 0.75rem;
 }
-.ecran-annonce-prix {
-  margin-top: 0.5rem;
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+.app-annonce {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 1rem;
+  background: #fff;
+}
+/* L'annonce ouverte : liserée d'orange quand l'alerte est l'étape montrée. */
+.etape-scene[data-etape="0"] .app-annonce[data-ouverte] {
+  border-color: var(--color-action);
+  background: color-mix(in oklch, var(--color-action) 7%, #fff);
+}
+.app-annonce-tete {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+/* Le nom du site à l'encre, précédé d'une pastille à sa couleur : l'orange
+   de Leboncoin ne tient pas 4,5:1 en petit texte. */
+.app-annonce-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.app-annonce-site::before {
+  content: "";
+  width: 0.5rem;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--site);
+}
+.app-annonce-titre {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.app-annonce-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.app-annonce-prix {
+  font-size: 0.9375rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.app-verdict {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.app-verdict[data-ton="bon"] {
+  background: var(--color-good-wash);
+  color: var(--color-good);
+}
+.app-verdict[data-ton="neutre"] {
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+}
+.app-verdict[data-ton="non"] {
+  background: var(--color-bad-wash);
+  color: var(--color-bad);
+}
+
+/* 2. L'annonce ouverte */
+.app-detail-tete {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.app-detail-vignette {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .app-detail-vignette {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 8.25rem;
+    height: 7rem;
+    border-radius: 1rem;
+    background: color-mix(in oklch, var(--color-action) 22%, var(--color-card));
+    color: var(--color-orange-titre);
+  }
+}
+.app-detail-source {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-orange-titre);
+}
+.app-detail-titre {
+  margin-top: 0.375rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.app-detail-prix {
+  margin-top: 0.375rem;
+  font-size: 1.875rem;
+  font-weight: 900;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
-.ecran-annonce-lieu {
-  margin-top: 0.25rem;
-  font-size: 1rem;
-}
-@media (min-width: 64rem) {
-  .ecran-annonce-vignette {
-    width: 13rem;
-  }
-  .ecran-annonce-corps {
-    gap: 2rem;
-    margin-top: 1.5rem;
-  }
-  .ecran-annonce .annonce-site-tete,
-  .ecran-annonce .annonce-site-nom {
-    font-size: 1.125rem;
-  }
-}
-
-/* 2. La note et ce qui la fait */
-.ecran-note,
-.ecran-envoi {
-  background: var(--color-paper);
-  color: var(--color-ink);
-}
-.ecran-note-tete {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-.ecran-note-anneau {
-  position: relative;
-  flex: none;
-  width: 5.5rem;
-  aspect-ratio: 1;
-}
-.ecran-note-chiffre {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.ecran-note-titre,
-.ecran-envoi-titre {
-  font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.ecran-note-pour {
-  margin-top: 0.375rem;
-  font-size: 1rem;
-  line-height: 1.45;
+.app-detail-prix span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--color-ink-2);
 }
-.ecran-note-lignes {
-  display: grid;
-  margin-top: 1.25rem;
-  border-top: 1px solid var(--color-rule);
+.app-detail-verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border-radius: 1rem;
+  background: var(--color-good-wash);
+  color: var(--color-good);
+  font-size: 1.0625rem;
+  font-weight: 800;
 }
-.ecran-note-lignes li {
+.app-raisons {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1rem;
-  padding-block: 0.375rem;
-  border-bottom: 1px solid var(--color-rule);
+  gap: 0.625rem;
   font-size: 0.9375rem;
 }
-.ecran-note-critere {
-  font-weight: 600;
+.app-raisons li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--color-rule);
 }
-.ecran-note-detail {
-  grid-row: 2;
-  color: var(--color-ink-3);
-  font-size: 0.875rem;
+.app-raisons li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
-.ecran-note-delta {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  align-self: center;
-  color: var(--color-orange-titre);
-  font-weight: 800;
+.app-raison-detail {
+  color: var(--color-ink-2);
   font-variant-numeric: tabular-nums;
-}
-@media (min-width: 40rem) {
-  .ecran-note-lignes {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2rem;
-  }
-}
-@media (min-width: 64rem) {
-  .ecran-note-anneau {
-    width: 7rem;
-  }
-  .ecran-note-chiffre {
-    font-size: 2.5rem;
-  }
+  text-align: right;
 }
 
-/* 3. Le message */
-.ecran-message {
-  background: var(--color-night);
-  color: var(--color-night-ink);
-}
-.ecran-message-ton {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-blue-clair);
-}
-.ecran-message-texte {
+/* 3. Le message prêt */
+.app-lettre {
   display: grid;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 0.625rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 1rem;
+  background: var(--color-card);
+  font-family: var(--font-serif);
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: var(--color-night-ink-2);
   white-space: pre-line;
 }
-@media (min-width: 64rem) {
-  .ecran-message-texte {
-    font-size: 1rem;
-  }
-}
-
-/* 4. L'envoi */
-.ecran-envoi {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  text-align: center;
-}
-.ecran-envoi-coche {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  aspect-ratio: 1;
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
   border-radius: 999px;
+  transition: outline-color var(--rythme);
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+}
+/* L'envoi reste le vôtre : à la dernière étape, l'anneau passe sur les deux
+   gestes qu'il vous reste à faire. */
+.etape-scene[data-etape="3"] .app-actions {
+  outline-color: var(--color-action);
+}
+.app-action {
+  flex: 1 1 auto;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.app-action--plein {
+  border-color: var(--color-action);
   background: var(--color-action);
   color: var(--color-action-ink);
-}
-.ecran-envoi-annonce {
-  width: 100%;
-  max-width: 26rem;
-  margin-top: 0.5rem;
-  padding: 1rem 1.25rem;
-  border-radius: 1rem;
-  text-align: left;
-}
-.ecran-envoi-annonce-titre {
-  margin-top: 0.5rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.ecran-envoi-annonce-ville {
-  color: var(--annonce-gris);
-  font-weight: 500;
-}
-.ecran-envoi-annonce-prix {
-  margin-top: 0.25rem;
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
 }
-@media (min-width: 64rem) {
-  .ecran-envoi-coche {
-    width: 6rem;
+
+/* ── Le bouton sous la fenêtre ── */
+.etapes-suite {
+  margin-top: 3rem;
+  text-align: center;
+}
+.etapes-bouton {
+  height: 3.5rem;
+  padding-inline: 2.125rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etape-onglet-barre {
+    animation: none;
+  }
+  .etape-onglet,
+  .etape-onglet-num,
+  .app-zone,
+  .app-actions {
+    transition: none;
   }
 }
