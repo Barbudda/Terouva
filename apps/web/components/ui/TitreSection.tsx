@@ -23,7 +23,7 @@ export function TitreSection({
   className?: string;
 }) {
   return (
-    <div className={cn(aligne === "centre" && "mx-auto text-center", "max-w-5xl", className)}>
+    <div className={cn(aligne === "centre" && "mx-auto text-center", "max-w-6xl", className)}>
       {etiquette && <p className="etiquette-section">{etiquette}</p>}
       <h2 id={id} className={cn("titre-section text-ink", etiquette && "mt-4")}>
         {titre}
