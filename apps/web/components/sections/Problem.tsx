@@ -77,7 +77,7 @@ export function Problem() {
             style={{ "--largeur": a.largeur, "--hauteur": a.hauteur, "--decalage": a.decalage ?? "0" } as CSSProperties}
           >
             <div className="ruban-annonce-photo">
-              <Image src={a.src} alt={a.alt} fill sizes="18rem" className="object-cover" />
+              <Image src={a.src} alt={a.alt} width={1600} height={1000} sizes="18rem" className="absolute inset-0 size-full object-cover" />
               <span className="ruban-annonce-publie">
                 <span className="pouls" aria-hidden />
                 {a.publie}

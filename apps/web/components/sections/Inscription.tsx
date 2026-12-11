@@ -39,7 +39,7 @@ export function Inscription() {
       {/* `isolate` : le fond photo (z-index -1) reste au-dessus du bleu nuit de la bande. */}
       <BandeNuit id="inscription" className="arrivee relative isolate overflow-hidden scroll-mt-20">
         <div className="arrivee-fond" aria-hidden>
-          <Image src="/guides/facade-1.jpg" alt="" fill sizes="100vw" className="object-cover" />
+          <Image src="/guides/facade-1.jpg" alt="" width={1600} height={1000} sizes="100vw" className="absolute inset-0 size-full object-cover" />
         </div>
         <div className="cadre py-10 lg:py-12">
           {/* Le prix en chiffre héros, au-dessus du titre, comme les chiffres

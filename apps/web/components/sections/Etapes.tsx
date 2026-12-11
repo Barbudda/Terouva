@@ -99,7 +99,7 @@ export function Etapes() {
                 <div className="app-detail-tete">
                   {/* La photo de l'annonce, comme dans l'app ; décorative, le titre dit déjà le logement. */}
                   <div className="app-detail-vignette" aria-hidden>
-                    <Image src="/guides/etat-des-lieux.jpg" alt="" fill sizes="8.25rem" className="object-cover" />
+                    <Image src="/guides/etat-des-lieux.jpg" alt="" width={1600} height={1000} sizes="8.25rem" className="absolute inset-0 size-full object-cover" />
                   </div>
                   <div className="min-w-0">
                     <p className="app-detail-source">
