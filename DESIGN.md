@@ -243,3 +243,19 @@ chevauchant, index à filets, logotype géant), une maquette de complément
 alimentaire (bande instrumentée, module circulaire, monospace ; refusés : le halo
 violet et les panneaux vitrés), un reel sur la couleur (deux bases sages, un
 accent inattendu sur petite surface).
+
+## Révision du 11 décembre : montrer le produit (vague 3)
+
+Hugo : le hero tient, le reste ne présente pas bien les choses. Maquette Claude Design validée
+(https://claude.ai/artifact/DFUERPmCsjW2UFgJTJEVzQ, source `docs/design/VAGUE-3-maquette.dc.html`),
+brief `docs/design/VAGUE-3.md`, journaux `docs/design/journal/v3-*.md`.
+
+- Le point focal de la page est une **fenêtre de l'app** en trois zones (annonces du jour, annonce
+  ouverte et son verdict, message prêt) que quatre onglets éclairent zone par zone ; sur téléphone,
+  une étape à la fois. On garde onglets plus scène, jamais N cartes empilées.
+- Une idée par section, un visuel par section : icônes seules, un chiffre géant (64 %), une lettre
+  lisible en entier avec trois tons, des outils qui montrent ce qu'ils produisent, un prix géant en
+  clôture (7 €).
+- Rythme : crème, nuit (64 %), crème, bande chaude (outils, crème mêlé à 10 % d'orange), crème, nuit.
+- « Être prévenu » revient sous la fenêtre, sous le 64 % et à la clôture.
+- Aucun texte sous 14 px dans les visuels du produit ; zones atténuées à 0,6 au plus bas.
