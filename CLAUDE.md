@@ -28,7 +28,9 @@ Après un `/clear`, lire `00 - Index`, puis `02 - État & Roadmap` (la passation
 puis `10 - Économie de tokens` (la méthode), pas l'historique. Chaque étape franchie : 5 lignes dans
 `18 - Journal des sessions` et mise à jour de 02. Sonnet par défaut, Opus pour la conception et la
 relecture, deux agents en parallèle au plus, rapports d'agent de 25 lignes au plus, sorties filtrées
-(`| tail -n 15`). Code : Serena (symboles) ; docs de bibliothèque : Context7.
+(`| tail -n 15`). Code : Serena (symboles) ; docs de bibliothèque : Context7. Les gros sous-agents
+sont des **sessions liées**, visibles sous la session principale ; l'outil Agent seulement pour une
+tâche minuscule (Hugo, 2026-12-11).
 
 ## Rules
 
@@ -130,6 +132,29 @@ est possible** : quand deux solutions tiennent, prends la moins attendue mais d�
 en une phrase, exécute. L'immersion se gagne par la lumière, la typographie, la vidéo et le mouvement
 maîtrisé, pas par des effets empilés.
 
+## Passation entre sessions : le vault Obsidian
+
+Économie de tokens : `/clear` entre deux gros chantiers ; la mémoire passe par le vault, pas par
+l'historique. Dossier du projet : `C:\Users\hugo8\OneDrive\Desktop\ObidianVault\Terouva`.
+
+- **En ouvrant une session (ou après un /clear)** : lis la note « État & Roadmap » (la passation),
+  puis l'Index ; « Architecture » et « Build, run & pièges » seulement si la tâche y touche.
+- **Fin d'un gros chantier** : dis « c'est fini » et la prochaine tâche, mets à jour « État &
+  Roadmap » (état, non commité, prochaine tâche), ajoute 5 lignes au plus dans « Journal des
+  sessions », puis Hugo fait `/clear`. Au-delà de ~250k de contexte : même passation, nouvelle session.
+- Une architecture ou un piège qui change se note dans sa note ; aucune autre note n'est touchée.
+  Format : `_Charte des notes.md` du vault (frontmatter complet, `maj` du jour).
+- Le vault dit où **toi** tu en es ; `.claude/a-faire.md` reçoit ce qui arrive de l'extérieur.
+  Dossier ou note manquante : `node "C:\Users\hugo8\OneDrive\Desktop\BONDS/scripts/vault.mjs" "<dossier du projet>"`.
+
+## Boîte aux lettres : `.claude/a-faire.md`
+
+**En début de session, lis `.claude/a-faire.md` s'il existe.** BONDS et Maillon y déposent ce
+qui arrive hors session : la mission qu'Hugo a choisie dans la galaxie, les alertes de surveillance
+du site en ligne, le journal de la semaine. Traite d'abord la section « À faire » (dans l'ordre,
+en disant à Hugo ce que tu reprends), puis déplace chaque entrée traitée sous « Fait » avec la date.
+N'efface rien d'autre. Une entrée qui demande une action irréversible attend toujours son accord.
+
 ## Règles d'or (à appliquer systématiquement)
 
 1. **Docs fraîches d'abord** : avant de coder contre une API ou une lib externe (Next, motion,
@@ -159,10 +184,20 @@ maîtrisé, pas par des effets empilés.
 
 - **Lis un fichier avant de l'écraser** : relis-le d'abord, puis édite au plus juste.
 - Style de sortie **« Concise »** conseillé (`/config` → Output style) : résultats d'abord, sans narration.
+- **Pas de script inline tordu** : dès qu'un `node -e` ou un `python -c` passé au shell contient
+  parenthèses, accolades, `$` ou guillemets imbriqués, l'écrire dans un fichier temporaire et
+  l'exécuter par son chemin. Un one-liner qui casse fait lire `)` et `>` comme des redirections et
+  **crée des fichiers parasites** que personne ne remarque ; un `git status` après coup les montre.
 - **Petits lots séquentiels** : les rafales d'appels parallèles se télescopent sur cette machine.
 - **Windows 11 + OneDrive** : pas de dépendance native, pas de symlink, chemins entre guillemets.
   Préférer le Bash tool aux commandes PowerShell.
 - **`npx` uniquement** ; Python 3 en **stdlib seulement** (img2threejs), pas de `pip`.
+- **Serveur de test** : `TaskStop` ne tue pas `next start` sous Windows ; libérer le port en tuant le
+  PID qui l'écoute, après avoir lu sa ligne de commande. Tester sur `127.0.0.1` : le navigateur de
+  Playwright garde l'ancienne page en cache sous `localhost` (retour R54).
+- **`grep -c` sans résultat sort en code 1** et coupe une chaîne `&&` (retour R55).
+- **Rapports d'agents** : un fait signalé « faux » ou « non sourcé » se vérifie à la source avant de
+  toucher aux pages existantes (retour R56).
 
 ## Convention française
 
@@ -178,7 +213,7 @@ maîtrisé, pas par des effets empilés.
    → **un mot de ton**, une **palette non conventionnelle**, **2 polices distinctives**, une densité
    (aérée ou dense, pas les deux), un **système de lumière** (fond, surfaces, élévations). Consigner
    le résultat dans `DESIGN.md` à la racine du projet.
-3. **Exécution / vérification** : `/impeccable shape` (structure) → `craft` (finition) →
+3. **Exécution / vérification** : le skill `impeccable` (argument `shape`) (structure) → `craft` (finition) →
    `audit` / `critique` sur chaque écran. Un audit rouge se corrige, il ne se commente pas.
 4. **Preuve** : `playwright-cli` captures mobile / tablette / desktop + Lighthouse via
    `chrome-devtools` (`lighthouse_audit`). Les chiffres vont dans le message de fin.
@@ -235,6 +270,23 @@ Huit **BLOQUANT**, numérotés comme dans `/bonds audit` (catégorie « Signaux 
 Les 22 autres (AVERTISSEMENT) : skill `signaux-vibecodes` et `/bonds audit`. Pour une app, les plus
 tentants sont #3 (fond blanc pur), #10 (Inter), #19 (tout arrondi), #21 (pas de squelette), #28 (hover partout).
 
+## Rendu serveur (décision d'architecture, pas une optimisation)
+
+**Tout rend côté serveur. Le client est une exception, nommée et justifiée.** Un contenu qui
+n'existe qu'après l'hydratation est invisible pour GPTBot, ClaudeBot et PerplexityBot, qui
+n'exécutent pas le JavaScript, et arrive en retard pour Google.
+
+- Statique par défaut ; serveur à la demande quand le contenu dépend de la requête ; client
+  seulement pour ce dont l'état n'a de sens que dans le navigateur.
+- `"use client"` se pose sur la feuille, jamais sur la page. Un composant client accepte des
+  enfants serveur : c'est la sortie quand un conteneur a besoin d'état mais pas son contenu.
+- Les données se lisent avec `await` dans un composant serveur, jamais dans un `useEffect`.
+- Les métadonnées passent par `generateMetadata`, jamais par du JavaScript client.
+- **Critère de fin, vérifiable** : une phrase prise au milieu de chaque page importante se
+  retrouve dans `curl -s <url>`. Si elle n'y est pas, la page n'est pas rendue côté serveur.
+
+Détail, pièges et vérifications : skill `rendu-serveur`.
+
 ## Barre perf et accessibilité (bloquante)
 
 | Mesure | Seuil | Outil |
@@ -243,7 +295,7 @@ tentants sont #3 (fond blanc pur), #10 (Inter), #19 (tout arrondi), #21 (pas de 
 | CLS | < 0,1 | idem |
 | INP | < 200 ms | idem |
 | Animations | 60 fps, pas de jank, CPU 4× sur mobile | `chrome-devtools` trace perf |
-| Contraste | AA (≥ 4,5:1) | Lighthouse a11y + `/impeccable audit` |
+| Contraste | AA (≥ 4,5:1) | Lighthouse a11y + skill `impeccable` (argument `audit`) |
 | `prefers-reduced-motion` | repli statique respecté | émulation `chrome-devtools` / playwright |
 
 ## Pas-IA (résumé) — checklist complète : `/bonds audit`
@@ -257,14 +309,19 @@ emojis, commits crédibles. Perf / a11y : la barre ci-dessus.
 ## Arsenal installé
 
 ### Skills (`.claude/skills/`)
+- rendu-serveur — Garantir qu'un site rend son contenu côté serveur et le prouver : choix du mode de rendu page par page, frontière client posée le plus bas possible, pièges qui annulent le rendu serveur sans prévenir, et trois vérifications sans outil payant dont la lecture du HTML brut.
+- banques-references — Répertoire de banques de références visuelles gratuites rangées par décision : composition, typographie, couleur, mouvement, icônes, texture, 3D, images, primitives accessibles. Chaque entrée dit quel défaut elle aide à fuir, avec licence et coût, plus le protocole des trois sources pour s'en servir sans produire un pastiche.
+- banque-design — Mode d'emploi de la banque de BONDS : trouver une pièce (thème, motion, composant, fond, média) dans le registre, la copier dans le projet, la régler par variables et attributs, la brancher sur le DESIGN.md, et faire remonter les correctifs.
 - taste-skill — Skill anti-slop (v2 expérimental) pour landing pages, portfolios et refontes : lit le brief, déduit la direction de design via trois curseurs (VARIANCE / MOTION / DENSITY), impose un pré-vol strict et des squelettes GSAP pour livrer des interfaces qui n'ont pas l'air templatées.
 - impeccable — Skill /impeccable (Paul Bakaus) : direction artistique et exécution frontend en une commande (shape, audit, critique, polish, animate, colorize, harden, optimize…) avec des agents dédiés et un hook de détection d'anti-patterns design après chaque édition.
-- signaux-vibecodes — Les 30 signaux qui font dire « site vibecodé » (reel aj.on.ai, 2026), avec sévérité, raison et alternative, plus un protocole avant / pendant / après pour designer hors défauts.
+- signaux-vibecodes — Les 39 signaux qui font dire « site vibecodé » (30 du reel aj.on.ai 2026, 4 relevés sur les projets, 4 de deux reels d'avant/après, 1 du chantier de l'aurore), avec sévérité, raison et alternative, plus un protocole avant / pendant / après pour designer hors défauts.
 - frontend-design — Skill officiel Anthropic de design front-end, réécrit pour lister les tics de page générée (mot accentué, labels en capitales, numéros décoratifs, fade-and-slide-up, trois looks IA) ; graine directe pour signaux-vibecodes.
 - react-design-craft — Composants React de qualité exposition : stance esthétique avant le code, tokens CSS, construction par couches, anti-templates.
 - ui-ux-pro-max — Base de connaissances UI/UX (styles, palettes, pairings de polices, guidelines UX) pour orienter une interface web ou mobile.
 - sheleg-design — Couche de goût en Markdown pur : 39 packs de style verrouillés (tokens, palettes, typographies serif/grotesque/mono propres à chaque pack) et une doctrine de mouvement à horloge de scroll unique avec repli statique, pour les landing pages cinématiques du loadout vitrine-premium.
 - creative-direction — Pose une direction artistique avant le code : concept visuel, palette, typographies, style d'animation et signatures visuelles.
+- copie-de-reference — La méthode pour copier franchement une image de référence envoyée par le client : inventaire des calques avant le code, traduction dans la matière du projet, fonction donnée au décor, extension à toute la page, composition propre au mobile, et preuve par captures côte à côte.
+- rideau-de-lumiere — La recette mesurée d'un hero en aurore, en CSS pur : champ de couleur plein cadre à huit arrêts, stries verticales à deux pas, rideau d'égaliseur masqué par une silhouette SVG calculée au module, bouton rond en vitre sombre, flèches, panneaux en perspective et écho au pied de page. Aucune image, aucun canevas, aucune bibliothèque.
 - luxury-design-system — Design system haut de gamme : palette, typographies fortes, spacing cohérent, composants et états animés.
 - interaction-lab — Interactions avancées : hover magnétique, curseur custom, menus animés, transitions de page, drag et carrousels inertiels.
 - image-transformation-lab — Effets avancés sur images : morphing, displacement maps, hover reveal, avant/après, carrousels immersifs et masques animés.
@@ -286,6 +343,12 @@ emojis, commits crédibles. Perf / a11y : la barre ci-dessus.
 - ecc-backend-patterns — Patterns backend Node.js/Express/Next.js : architecture d'API, accès base de données et pratiques côté serveur.
 - ecc-security-review — Checklist de revue sécurité pour l'authentification, les entrées utilisateur, les secrets, les endpoints et les paiements.
 - playwright-cli — CLI Playwright pilotée depuis le terminal (open, goto, click, snapshot, screenshot, pdf, traces, mocks réseau) qui sert de preuve visuelle desktop/tablette/mobile ; le skill documente les commandes pour l'agent.
+- web-performance — Optimisation des performances web (Core Web Vitals, images, scripts).
+- modern-web-guidance — Guides web modernes de l'équipe Chrome (View Transitions, container queries, subgrid, oklch, text-wrap, accessibilité) au format skill, économes en tokens ; utile au volet perf/a11y du loadout vitrine-premium.
+- ux-writing — Sept skills UI/UX anti-slop (audit en lecture seule avec preuves, refonte visuelle, flux et états, UX writing, porte qualité) qui diagnostiquent puis corrigent une interface au look générique en respectant la marque existante, pour les loadouts vitrine-premium et saas-webapp.
+- ui-slop-audit — Sept skills UI/UX anti-slop (audit en lecture seule avec preuves, refonte visuelle, flux et états, UX writing, porte qualité) qui diagnostiquent puis corrigent une interface au look générique en respectant la marque existante, pour les loadouts vitrine-premium et saas-webapp.
+- verif-site-en-ligne — Deux scripts Node sans dépendance : un parcours du site en ligne qui détecte liens morts, titres et descriptions hors limites, canoniques hors domaine, h1 manquants et images sans alt ; et une soumission IndexNow (Bing, Yandex, Seznam, Naver).
+- figma-designer — Les règles d'un designer pour travailler dans Figma par le MCP : variables réelles, styles de texte, auto layout et composants, sur un système fixe (échelle typographique et rayons Tailwind, jetons d'espacement, jetons de couleur à deux couches, règles de boutons et d'états).
 - writing-plans — Rédige un plan d'implémentation détaillé, découpé en tâches vérifiables, à partir d'un design validé.
 - executing-plans — Exécute un plan d'implémentation étape par étape, avec points de contrôle et revue entre chaque lot.
 - brainstorming — Dialogue de cadrage avant tout développement : explore l'intention, les besoins et le design d'une fonctionnalité avant d'écrire du code.
@@ -295,9 +358,19 @@ emojis, commits crédibles. Perf / a11y : la barre ci-dessus.
 - ecc-coding-standards — Standards de code universels TypeScript/JavaScript/React/Node : nommage, structure, gestion d'erreurs, bonnes pratiques.
 - token-economy — Économie de tokens : plan mode, /compact, sous-agents, sortie plafonnée et maintien d'un CODEMAP du projet.
 - hermes-humanizer — Réécrit un texte pour supprimer les tics d'écriture IA et lui rendre une voix humaine et précise.
+- verifier-ton — Script Node sans dépendance qui bloque (code 1) les mots et tournures interdits par la charte dans les textes visibles d'un site React/Next : socle pas-IA (emojis, cadratin, « Découvrez », « ce n'est pas X, c'est Y ») plus les règles du projet dans ton.regles.json.
 - grill-me — Interroge l'utilisateur sur son plan jusqu'à résoudre toutes les branches de décision avant de coder (base).
 - zero-slop — Skill d'édition plus scoreur hors-ligne (294 motifs pondérés, lexique de 96 termes, Python stdlib) et CLI `npx zero-slop score` qui repèrent les tournures IA, réécrivent en préservant noms, chiffres, liens et citations, et notent la prose de 0 à 100 ; pour la passe texte pas-IA de tout projet.
 - clear-writing — Audit des tics d'écriture IA (mots creux, remplissage, modaux d'esquive) et anglais technique simplifié ASD-STE100 pour la doc, l'aide en ligne et la microcopy ; loadout base, en complément de humanizer.
+- no-ai-slop — Supprime plus de 20 patrons d'écriture IA en préservant la voix de l'auteur (base).
+- sepia — Réécrit ou diagnostique un texte pour effacer la signature IA au niveau de la structure (chaînes causales, explication du thème) et applique des règles par type de document technique, en complément d'hermes-humanizer.
+- avoid-ai-writing — Audit et réécriture des AI-isms en deux passes avec détecteur déterministe sans dépendance (base).
+- ponytail — Mode « senior paresseux » : la plus petite modification qui résout tout, stdlib d’abord, pas d’abstraction non demandée, une ligne de fin sur ce qui a été sauté et les risques.
+- ponytail-review — Revue d’un diff par ordre d’importance (juste, sûr, tient la charge, testé, rapide, sobre), chaque constat avec cas concret, correctif minimal et conséquence.
+- ponytail-audit — Audit complet d’un dépôt : bugs, failles, tenue en charge, tests manquants, lenteurs et code à supprimer, classés et expliqués simplement.
+- ponytail-debt — Registre des raccourcis assumés : collecte les commentaires shortcut: avec leur plafond et leur déclencheur de mise à niveau.
+- ponytail-help — Aide-mémoire des niveaux (lite, full, ultra) et des commandes ponytail.
+- maillon — Pilote Maillon, le moteur de workflows local de Hugo : lister, valider, essayer puis lancer un workflow, suivre ses exécutions et répondre à ses validations sur instruction.
 
 ### Agents (`.claude/agents/`)
 - design-craft-expert — Ingénieur front et designer UI : composants React de qualité exposition, conçus et non assemblés, via la skill react-design-craft.
@@ -314,6 +387,7 @@ emojis, commits crédibles. Perf / a11y : la barre ci-dessus.
 - sequential-thinking — Raisonnement pas à pas structuré pour les problèmes complexes.
 - memory — Graphe de connaissances persistant entre sessions (entités, relations, observations).
 - git — Opérations git (status, diff, log, commit, branches) sur le dépôt du projet.
+- maillon — Pilote les workflows Maillon depuis une session : lister, valider, lancer en essai, suivre une exécution, lire une sortie, voir le quota et les validations en attente.
 <!-- bonds:end -->
 
 <!-- bonds:pole:seo-geo:start -->
