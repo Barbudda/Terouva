@@ -78,6 +78,12 @@
 .temps-ruban {
   margin-top: 4rem;
 }
+/* Pas de pause au survol ici (Hugo, 11 décembre) : le ruban passe sans
+   s'arrêter. `.temps` en tête pour l'emporter sur `.ruban:hover` de globals. */
+.temps .temps-ruban:hover .ruban-piste,
+.temps .temps-ruban:focus-within .ruban-piste {
+  animation-play-state: running;
+}
 @media (width >= 64rem) {
   .temps-ruban {
     margin-top: 5rem;
