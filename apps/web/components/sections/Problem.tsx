@@ -12,7 +12,8 @@ const CHIFFRE = 64;
 
 /**
  * Le temps gagné, en bande nuit. Vague 3 du pôle Design (11 décembre,
- * docs/design/VAGUE-3.md) : un seul chiffre géant, deux lignes, la source.
+ * docs/design/VAGUE-3.md) : un seul chiffre géant, deux lignes, la source,
+ * puis le bouton « Être prévenu », le même que sous la fenêtre de l'app.
  * Les deux colonnes de la vague 2 (le texte en cadre, l'exemple en verre)
  * faisaient deux points focaux ; il n'en reste qu'un, comme les « 48 h
  * gagnées » de FanClaw.
@@ -38,6 +39,9 @@ export function Problem() {
         {/* Le chiffre se vérifie en un clic : c'est ce qui le distingue d'une accroche. */}
         <a href={PROBLEM.source.href} target="_blank" rel="noopener noreferrer" className="lien temps-source">
           Source : {PROBLEM.source.label}
+        </a>
+        <a href="#inscription" className="bouton bouton--accent etapes-bouton temps-bouton">
+          Être prévenu
         </a>
       </div>
     </section>

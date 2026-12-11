@@ -26,7 +26,6 @@ export function EtapesOnglets({
   const [survol, setSurvol] = useState(false);
   const [visible, setVisible] = useState(false);
   const corps = useRef<HTMLDivElement>(null);
-  const rangee = useRef<HTMLDivElement>(null);
   const onglets = useRef<(HTMLButtonElement | null)[]>([]);
 
   // Hors de l'écran, la lecture attend : on ne veut pas arriver sur l'étape 3.
@@ -37,16 +36,6 @@ export function EtapesOnglets({
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
-
-  // Sur téléphone, la rangée défile pour garder l'onglet actif visible, sans
-  // faire bouger la page (pas de scrollIntoView).
-  useEffect(() => {
-    const r = rangee.current;
-    const o = onglets.current[actif];
-    if (!r || !o || r.scrollWidth <= r.clientWidth) return;
-    const decalage = o.getBoundingClientRect().left - r.getBoundingClientRect().left;
-    r.scrollTo({ left: r.scrollLeft + decalage - 16, behavior: "smooth" });
-  }, [actif]);
 
   const choisir = (i: number, focus = false) => {
     setActif(i);
@@ -78,7 +67,7 @@ export function EtapesOnglets({
       onFocus={() => setSurvol(true)}
       onBlur={() => setSurvol(false)}
     >
-      <div ref={rangee} role="tablist" aria-label="Les quatre étapes" className="etapes-onglets">
+      <div role="tablist" aria-label="Les quatre étapes" className="etapes-onglets">
         {etapes.map((etape, i) => (
           <button
             key={etape.nom}
@@ -112,6 +101,13 @@ export function EtapesOnglets({
           </button>
         ))}
       </div>
+
+      {/* Sur téléphone, les onglets ne montrent que leur numéro : le titre de
+          l'étape active s'écrit dessous. Le titre de chaque onglet reste son nom
+          accessible, ce doublon visuel est donc masqué aux lecteurs d'écran. */}
+      <p className="etapes-titre-actif" aria-hidden>
+        {etapes[actif].nom}
+      </p>
 
       <div
         id="etape-scene"

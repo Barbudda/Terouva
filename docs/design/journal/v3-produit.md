@@ -30,3 +30,9 @@
 ## Leçon
 - Une fenêtre en trois zones atténuées dit mieux le parcours que quatre écrans qui se remplacent :
   on voit l'app entière et l'œil suit l'orange.
+
+## Passe de corrections (11 décembre, après les deux critiques)
+- Fenêtre : rien sous 14 px (vérifié par script), titres d'annonce et lettre à 16 px, étiquettes en `ink-2` ; zones inactives à 0,6 par leurs enfants, boutons du message toujours en pleine couleur.
+- 375 : quatre pastilles numérotées, titre de l'étape active dessous, seule la zone active affichée ; section de 921 à 1 230 px selon l'étape (était 2 119).
+- Plateformes : tuiles 104 px, légendes 14 px ; vide entre plateformes et étapes réduit de 96 + 64 px à 32 + 0 px à 1440.
+- Bande 64 % : bouton « Être prévenu » sous la source (même classe que sous la fenêtre). À 1440 : 802 px ; Étapes 1 306 px.

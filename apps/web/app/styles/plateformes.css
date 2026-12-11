@@ -48,23 +48,23 @@
 /* ── Vague 3 (11 décembre) : sur crème, comme le « Grow everywhere » de
    FanClaw. Un titre géant et huit icônes nommées, sans carte dessous : la
    section suivante montre le produit en grand. Rythme : 80 px puis 128 px en
-   haut, 96 px en bas (la fenêtre de l'app suit de près, comme la maquette). */
+   haut ; en bas, peu de vide, les étapes suivent sur le même crème. */
 .plateformes {
-  padding-block: 5rem;
+  padding-block: 5rem 2rem;
 }
 @media (min-width: 64rem) {
   .plateformes {
-    padding-block: 8rem 6rem;
+    padding-block: 8rem 2rem;
   }
 }
 
 /* Quatre par ligne sur téléphone (deux lignes), huit d'un trait dès 1024 px.
-   À 1440, les tuiles font 88 px, la taille de la maquette. */
+   À 1440, les tuiles font 104 px (passe de corrections du 11 décembre). */
 .plateformes-icones {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem clamp(0.75rem, 0.2rem + 1.6vw, 1.5rem);
-  max-width: 54rem;
+  max-width: 64rem;
   margin: 2.5rem auto 0;
 }
 @media (min-width: 64rem) {
@@ -88,7 +88,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 5.5rem;
+  max-width: 6.5rem;
   aspect-ratio: 1;
   border-radius: 22%;
   background: var(--site);
@@ -104,7 +104,7 @@
 .plateformes-nom {
   max-width: 100%;
   color: var(--color-ink-2);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;

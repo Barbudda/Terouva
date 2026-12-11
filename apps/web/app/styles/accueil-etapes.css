@@ -4,13 +4,15 @@
    une grande fenêtre de l'app en trois zones ; l'onglet actif éclaire sa zone,
    les autres s'atténuent. Maquette : docs/design/VAGUE-3-maquette.dc.html. */
 
+/* Collée aux plateformes, qui la précèdent sur le même crème : peu de vide
+   au-dessus (passe de corrections du 11 décembre). */
 .etapes {
   background: var(--color-paper);
-  padding-block: 3rem 5rem;
+  padding-block: 1rem 5rem;
 }
 @media (min-width: 64rem) {
   .etapes {
-    padding-block: 4rem 8rem;
+    padding-block: 0 8rem;
   }
 }
 
@@ -32,26 +34,13 @@
 /* ── Les onglets : des cartes basses, la carte active se lève ── */
 .etapes-onglets {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 78%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
-  /* Sur téléphone, la rangée défile au doigt et s'aimante sur un onglet. */
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1rem;
-  scrollbar-width: none;
-  margin-inline: -1rem;
-  padding: 0.25rem 1rem 1.25rem;
-}
-.etapes-onglets::-webkit-scrollbar {
-  display: none;
+  padding-bottom: 0.75rem;
 }
 @media (min-width: 48rem) {
   .etapes-onglets {
-    grid-auto-columns: minmax(0, 1fr);
-    overflow: visible;
-    margin-inline: 0;
-    padding: 0 0 1.5rem;
+    padding-bottom: 1.5rem;
   }
 }
 
@@ -63,7 +52,6 @@
   column-gap: 0.625rem;
   min-height: 44px;
   padding: 1rem 1.125rem 0;
-  scroll-snap-align: start;
   text-align: left;
   color: var(--color-ink);
   border-radius: 1.125rem;
@@ -105,10 +93,52 @@
 .etape-onglet-phrase {
   grid-column: 1 / -1;
   margin-top: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--color-ink-2);
 }
+@media (max-width: 47.99rem) {
+  .etape-onglet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.625rem 0 0;
+    border-radius: 0.875rem;
+  }
+  .etape-onglet-num {
+    width: 2.25rem;
+    font-size: 0.9375rem;
+  }
+  .etape-onglet-titre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .etape-onglet-phrase {
+    display: none;
+  }
+  .etape-onglet .etape-onglet-piste {
+    align-self: stretch;
+    margin: 0.625rem 0 0;
+  }
+}
+/* Le titre de l'étape active, sous les pastilles, sur téléphone seulement. */
+.etapes-titre-actif {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+@media (min-width: 48rem) {
+  .etapes-titre-actif {
+    display: none;
+  }
+}
+
 /* La piste au pied de la carte : un filet, puis l'orange qui se remplit. */
 .etape-onglet-piste {
   grid-column: 1 / -1;
@@ -186,7 +216,7 @@
   .app-barre-adresse {
     margin-left: 1rem;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--color-ink-2);
   }
   .app-zones {
@@ -203,12 +233,24 @@
   border: 1px solid var(--color-rule);
   border-radius: 1.25rem;
   background: var(--color-card);
-  /* L'atténuation passe par l'opacité : le texte de la zone active garde
-     tout son contraste. L'anneau orange est intérieur, il ne pousse rien. */
-  opacity: 0.42;
-  transition:
-    opacity var(--rythme),
-    box-shadow var(--rythme);
+  transition: box-shadow var(--rythme);
+}
+/* L'atténuation passe par l'opacité des enfants (0,6) : le texte de la zone
+   active garde tout son contraste, et les deux boutons du message ne passent
+   jamais pour désactivés. L'anneau orange est intérieur, il ne pousse rien. */
+.app-zone > * {
+  opacity: 0.6;
+  transition: opacity var(--rythme);
+}
+.app-zone > .app-actions {
+  opacity: 1;
+}
+/* Sur téléphone et tablette, une étape à la fois : seule sa zone s'affiche,
+   en pleine couleur, sans anneau. */
+@media (max-width: 63.99rem) {
+  .app-zone {
+    display: none;
+  }
 }
 @media (min-width: 64rem) {
   .app-zone {
@@ -227,20 +269,33 @@
     background: var(--color-paper);
   }
 }
+.etape-scene[data-etape="0"] .app-zone--liste > *,
+.etape-scene[data-etape="1"] .app-zone--detail > *,
+.etape-scene[data-etape="2"] .app-zone--message > *,
+.etape-scene[data-etape="3"] .app-zone--message > * {
+  opacity: 1;
+}
 .etape-scene[data-etape="0"] .app-zone--liste,
 .etape-scene[data-etape="1"] .app-zone--detail,
 .etape-scene[data-etape="2"] .app-zone--message,
 .etape-scene[data-etape="3"] .app-zone--message {
-  opacity: 1;
-  box-shadow: inset 0 0 0 3px var(--color-action);
+  display: flex;
+}
+@media (min-width: 64rem) {
+  .etape-scene[data-etape="0"] .app-zone--liste,
+  .etape-scene[data-etape="1"] .app-zone--detail,
+  .etape-scene[data-etape="2"] .app-zone--message,
+  .etape-scene[data-etape="3"] .app-zone--message {
+    box-shadow: inset 0 0 0 3px var(--color-action);
+  }
 }
 
 .app-etiquette {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-ink-3);
+  color: var(--color-ink-2);
 }
 
 /* 1. Les annonces du jour */
@@ -265,7 +320,7 @@
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-ink-2);
 }
 /* Le nom du site à l'encre, précédé d'une pastille à sa couleur : l'orange
@@ -285,7 +340,7 @@
   background: var(--site);
 }
 .app-annonce-titre {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -296,14 +351,14 @@
   gap: 0.75rem;
 }
 .app-annonce-prix {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 .app-verdict {
   padding: 0.25rem 0.625rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -342,7 +397,7 @@
   }
 }
 .app-detail-source {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-orange-titre);
 }
@@ -409,7 +464,7 @@
   border-radius: 1rem;
   background: var(--color-card);
   font-family: var(--font-serif);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   white-space: pre-line;
 }
@@ -463,6 +518,7 @@
   .etape-onglet,
   .etape-onglet-num,
   .app-zone,
+  .app-zone > *,
   .app-actions {
     transition: none;
   }

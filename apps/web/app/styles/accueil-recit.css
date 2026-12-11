@@ -67,3 +67,6 @@
   font-size: 0.8125rem;
   color: var(--color-night-ink-2);
 }
+.temps-bouton {
+  margin-top: 2.5rem;
+}
