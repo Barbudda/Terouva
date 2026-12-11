@@ -8,11 +8,11 @@
    au-dessus (passe de corrections du 11 décembre). */
 .etapes {
   background: var(--color-paper);
-  padding-block: 1rem 5rem;
+  padding-block: 2rem 5rem;
 }
 @media (min-width: 64rem) {
   .etapes {
-    padding-block: 0 8rem;
+    padding-block: 3rem 8rem;
   }
 }
 
