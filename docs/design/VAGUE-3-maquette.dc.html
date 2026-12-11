@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Terouva, accueil sous le hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&amp;family=DM+Mono&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f3ed}
+a{color:#0a6aa8}a:hover{color:#17181a}
+.h2{margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(40px,5.6vw,80px);line-height:.98;letter-spacing:-.035em;text-align:center;text-wrap:balance}
+.lbl{font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sec{padding:128px 24px;box-sizing:border-box}
+.in{max-width:1200px;margin:0 auto}
+@media (max-width:700px){.sec{padding:80px 16px}}
+</style>
+</helmet>
+<div style="font-family: Archivo, sans-serif; color: #17181a; background: #f7f3ed">
+
+<!-- 0. Hero : inchangé, rappelé en bandeau -->
+<div style="position: relative; height: 420px; background: #081120; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(2,151,222,.55) 0 3px, rgba(8,17,32,0) 3px 9px); -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.15) 70%); mask: linear-gradient(180deg, #000 0%, rgba(0,0,0,.15) 70%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, rgba(252,115,77,0), rgba(252,115,77,.85))"></div>
+<p class="lbl" style="position: relative; margin: 0; color: #b7c2cf">Hero inchangé</p>
+<p style="position: relative; margin: 0; font-family: Fraunces, serif; font-size: 64px; line-height: 1; color: #eef3f8; text-align: center">Gagnez la course<br><em>au logement.</em></p>
+</div>
+
+<!-- 1 + 2. Plateformes puis le produit en action -->
+<section class="sec" style="padding-bottom: 96px">
+<div class="in" style="display: flex; flex-direction: column; align-items: center; gap: 40px">
+<h2 class="h2">Partout où vous cherchez.</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
+<sc-for list="{{ sites }}" as="s" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; width: 96px">
+<div style="width: 88px; height: 88px; border-radius: 22px; background: {{ s.bg }}; box-shadow: 0 10px 24px -14px rgba(23,24,26,.45); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 26px; color: {{ s.fg }}">{{ s.ini }}</div>
+<span style="font-size: 13px; font-weight: 600; color: #4e5154; text-align: center">{{ s.nom }}</span>
+</div>
+</sc-for>
+</div>
+<p class="lbl" style="margin: 0; color: #64686b">Icônes officielles sur le site, dessinées ici en aplats</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top: 64px">
+<div class="in" style="display: flex; flex-direction: column; align-items: center; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+<p class="lbl" style="margin: 0; color: #64686b">Ce que fait Terouva</p>
+<h2 class="h2">De l'alerte à votre réponse,<br><span style="color: #b8401a">sans y passer la soirée.</span></h2>
+</div>
+
+<!-- onglets -->
+<div role="tablist" aria-label="Les quatre étapes" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+<button role="tab" onClick="{{ st.pick }}" style="{{ st.tab }}">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; color: #17181a"><span style="{{ st.pastille }}">{{ st.num }}</span>{{ st.titre }}</span>
+<span style="font-size: 14px; line-height: 1.45; color: #4e5154; text-align: left">{{ st.texte }}</span>
+</button>
+</sc-for>
+</div>
+
+<!-- la fenêtre de l'app -->
+<div style="width: 100%; background: #fdfbf7; border: 1px solid #ddd6cb; border-radius: 28px; box-shadow: 0 40px 80px -40px rgba(8,17,32,.35); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #ddd6cb; background: #efe9e0">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #c6bdb0"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #c6bdb0"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #c6bdb0"></span>
+<span style="margin-left: 16px; font-family: 'DM Mono', monospace; font-size: 13px; color: #4e5154">terouva.com/app</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; min-height: 520px">
+
+<!-- zone 1 : les annonces arrivées -->
+<div style="flex: 1 1 300px; min-width: 0; padding: 24px; border-right: 1px solid #ddd6cb; display: flex; flex-direction: column; gap: 12px; {{ zListe }}">
+<p class="lbl" style="margin: 0 0 4px; color: #64686b">Annonces du jour</p>
+<sc-for list="{{ annonces }}" as="a" hint-placeholder-count="3">
+<div style="padding: 14px 16px; border-radius: 16px; background: {{ a.fond }}; border: 1px solid {{ a.bord }}; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #4e5154"><span style="font-weight: 700; color: {{ a.siteC }}">{{ a.site }}</span><span>{{ a.quand }}</span></div>
+<span style="font-size: 15px; font-weight: 700; line-height: 1.3">{{ a.titre }}</span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 800">{{ a.prix }}</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: {{ a.vBg }}; color: {{ a.vC }}">{{ a.verdict }}</span></div>
+</div>
+</sc-for>
+</div>
+
+<!-- zone 2 : l'annonce ouverte -->
+<div style="flex: 1.3 1 340px; min-width: 0; padding: 32px; border-right: 1px solid #ddd6cb; display: flex; flex-direction: column; gap: 20px; {{ zDetail }}">
+<div style="display: flex; gap: 20px; align-items: flex-start">
+<div aria-hidden="true" style="width: 132px; height: 112px; border-radius: 16px; background: #f1d9cc; flex: none; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#b8401a" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: #b8401a">Leboncoin · il y a 3 min</span>
+<span style="font-size: 22px; font-weight: 800; line-height: 1.2">T2 lumineux avec balcon, Croix-Rousse</span>
+<span style="font-size: 30px; font-weight: 900; letter-spacing: -.02em">890 € <span style="font-size: 14px; font-weight: 500; color: #4e5154">/ mois</span></span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #e4f3ea">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17663f" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg>
+<span style="font-size: 17px; font-weight: 800; color: #17663f">Vaut le coup</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #17181a">
+<span>Dans votre budget, 70 € sous votre plafond</span>
+<span>42 m², balcon, Lyon 4e, votre quartier</span>
+<span>Particulier : il répond souvent vite</span>
+</div>
+</div>
+
+<!-- zone 3 : le message prêt -->
+<div style="flex: 1.2 1 320px; min-width: 0; padding: 32px; background: #f7f3ed; display: flex; flex-direction: column; gap: 16px; {{ zMessage }}">
+<p class="lbl" style="margin: 0; color: #64686b">Votre message</p>
+<div style="background: #fdfbf7; border: 1px solid #ddd6cb; border-radius: 16px; padding: 20px; font-family: Fraunces, serif; font-size: 16px; line-height: 1.55; color: #17181a">Bonjour,<br>votre T2 à la Croix-Rousse m'intéresse beaucoup. Je suis infirmière en CDI, 2 400 € net par mois, avec la garantie Visale. Je peux visiter dès ce soir après 18 h.<br>Camille Martin</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; {{ zEnvoi }}">
+<a href="#" style="flex: 1 1 auto; text-align: center; padding: 14px 18px; border-radius: 999px; background: #fc734d; color: #081120; font-weight: 800; font-size: 15px; text-decoration: none">Copier le message</a>
+<a href="#" style="flex: 1 1 auto; text-align: center; padding: 14px 18px; border-radius: 999px; border: 1.5px solid #17181a; color: #17181a; font-weight: 700; font-size: 15px; text-decoration: none">Ouvrir l'annonce</a>
+</div>
+</div>
+
+</div>
+</div>
+<a href="#inscription" style="padding: 18px 34px; border-radius: 999px; background: #fc734d; color: #081120; font-weight: 800; font-size: 17px; text-decoration: none">Être prévenu</a>
+</div>
+</section>
+
+<!-- 3. Le temps : un chiffre géant -->
+<section class="sec" style="background: #081120; color: #eef3f8">
+<div class="in" style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<p class="lbl" style="margin: 0; color: #9fadbd">Ce que vous y gagnez</p>
+<p style="margin: 0; font-weight: 900; font-size: clamp(120px, 20vw, 280px); line-height: .85; letter-spacing: -.06em">64<span style="color: #fc734d">%</span></p>
+<p style="margin: 0; max-width: 760px; font-size: clamp(24px, 3vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em">des candidats écrivent dans l'heure.<br><span style="color: #fc734d">Avec Terouva, vous répondez dès l'alerte.</span></p>
+<p style="margin: 8px 0 0; font-size: 13px; color: #9fadbd">Source : Enquêtes leboncoin immo 2026, rapportées par MySweetImmo</p>
+</div>
+</section>
+
+<!-- 4. Les messages -->
+<section class="sec" style="overflow: hidden">
+<div class="in" style="display: flex; flex-direction: column; align-items: center; gap: 56px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
+<h2 class="h2">Un message qui donne envie<br><span style="color: #b8401a">de vous répondre.</span></h2>
+<p style="margin: 0; max-width: 620px; text-align: center; font-size: 18px; line-height: 1.5; color: #4e5154">Qui vous êtes, vos revenus, votre garant, quand vous pouvez visiter : tout ce que le propriétaire veut savoir, en quelques lignes.</p>
+</div>
+<div style="position: relative; width: 100%; height: 460px">
+<div aria-hidden="true" style="position: absolute; left: 4%; top: 48px; width: 360px; padding: 28px; background: #fdfbf7; border: 1px solid #ddd6cb; border-radius: 20px; transform: rotate(-5deg); box-shadow: 0 24px 48px -32px rgba(8,17,32,.4); font-family: Fraunces, serif; font-size: 15px; line-height: 1.55; color: #4e5154"><b style="font-family: Archivo, sans-serif; color: #17181a">Yanis Benali</b> · ton direct<br><br>Bonjour, je viens de voir votre annonce et elle me plaît. Développeur en CDI, mes parents se portent garants…</div>
+<div aria-hidden="true" style="position: absolute; right: 4%; top: 48px; width: 360px; padding: 28px; background: #fdfbf7; border: 1px solid #ddd6cb; border-radius: 20px; transform: rotate(5deg); box-shadow: 0 24px 48px -32px rgba(8,17,32,.4); font-family: Fraunces, serif; font-size: 15px; line-height: 1.55; color: #4e5154"><b style="font-family: Archivo, sans-serif; color: #17181a">Léa Moreau</b> · ton professionnel<br><br>Madame, Monsieur, votre logement correspond à ma recherche. Étudiante, je bénéficie de la garantie Visale…</div>
+<div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: min(520px, 92%); padding: 36px; background: #fff; border: 1px solid #ddd6cb; border-radius: 24px; box-shadow: 0 40px 80px -36px rgba(8,17,32,.45); box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px"><span style="font-weight: 800; font-size: 18px">Camille Martin</span><span class="lbl" style="color: #64686b">Ton chaleureux</span></div>
+<p style="margin: 0; font-family: Fraunces, serif; font-size: 18px; line-height: 1.6">Bonjour,<br>votre annonce m'intéresse beaucoup, en particulier pour le balcon. Je suis infirmière en CDI, mon revenu net est de 2 400 € par mois et je bénéficie de la garantie Visale. Je serais la seule personne à y vivre, et je peux emménager à partir du 1er décembre. Je peux visiter en semaine après 18 h ou le samedi.<br><br>Cordialement,<br>Camille Martin</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. Outils gratuits : ce que chaque outil produit -->
+<section class="sec" style="background: #efe9e0">
+<div class="in" style="display: flex; flex-direction: column; align-items: center; gap: 56px">
+<h2 class="h2">Votre message et votre dossier,<br><span style="color: #b8401a">gratuitement.</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; width: 100%">
+
+<a href="#" style="text-decoration: none; color: inherit; background: #fdfbf7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 20px 40px -30px rgba(8,17,32,.4)">
+<div style="background: #f7f3ed; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<span style="display: flex; gap: 10px; align-items: center"><span style="width: 20px; height: 20px; border-radius: 6px; background: #17663f; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center">✓</span>Pièce d'identité</span>
+<span style="display: flex; gap: 10px; align-items: center"><span style="width: 20px; height: 20px; border-radius: 6px; background: #17663f; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center">✓</span>Trois derniers bulletins de salaire</span>
+<span style="display: flex; gap: 10px; align-items: center"><span style="width: 20px; height: 20px; border-radius: 6px; border: 2px solid #c6bdb0; box-sizing: border-box"></span>Avis d'imposition</span>
+<span style="display: flex; gap: 10px; align-items: center; color: #b8401a; font-weight: 600"><span style="width: 20px; height: 20px; border-radius: 6px; background: #b8401a; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center">×</span>Relevé de compte : interdit</span>
+</div>
+<span style="font-size: 22px; font-weight: 800">Checklist de dossier</span>
+</a>
+
+<a href="#" style="text-decoration: none; color: inherit; background: #fdfbf7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 20px 40px -30px rgba(8,17,32,.4)">
+<div style="background: #f7f3ed; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 8px"><span style="padding: 6px 12px; border-radius: 999px; background: #17181a; color: #f7f3ed; font-size: 13px; font-weight: 700">Chaleureux</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #c6bdb0; font-size: 13px">Direct</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #c6bdb0; font-size: 13px">Pro</span></div>
+<p style="margin: 0; font-family: Fraunces, serif; font-size: 15px; line-height: 1.5">Bonjour, votre annonce m'intéresse beaucoup. Je suis infirmière en CDI…</p>
+</div>
+<span style="font-size: 22px; font-weight: 800">Message de candidature</span>
+</a>
+
+<a href="#" style="text-decoration: none; color: inherit; background: #fdfbf7; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 20px 40px -30px rgba(8,17,32,.4)">
+<div style="background: #f7f3ed; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #4e5154">Avec 2 400 € net par mois</span>
+<span style="font-size: 44px; font-weight: 900; letter-spacing: -.03em; line-height: 1">800 €</span>
+<span style="font-size: 14px; color: #4e5154">de loyer, la règle du tiers</span>
+</div>
+<span style="font-size: 22px; font-weight: 800">Salaire et loyer</span>
+</a>
+
+</div>
+<a href="#" style="font-weight: 700; font-size: 16px">Tous les outils</a>
+</div>
+</section>
+
+<!-- 6. Questions -->
+<section class="sec">
+<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 48px">
+<h2 class="h2">Avant de vous <span style="color: #b8401a">inscrire</span>.</h2>
+<div style="width: 100%; border-top: 1px solid #c6bdb0">
+<sc-for list="{{ questions }}" as="q" hint-placeholder-count="6">
+<button onClick="{{ q.pick }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 4px; background: none; border: 0; border-bottom: 1px solid #c6bdb0; font: inherit; font-size: 19px; font-weight: 700; color: #17181a; text-align: left; cursor: pointer">{{ q.q }}<span aria-hidden="true" style="font-size: 26px; font-weight: 400; color: #b8401a">{{ q.signe }}</span></button>
+<sc-if value="{{ q.ouvert }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 4px 4px 24px; font-size: 16px; line-height: 1.6; color: #4e5154; border-bottom: 1px solid #c6bdb0">{{ q.r }}</p></sc-if>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 7. Clôture -->
+<section id="inscription" class="sec" style="background: #081120; color: #eef3f8">
+<div class="in" style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<h2 class="h2" style="color: #eef3f8">Terouva ouvre par vagues.<br><span style="color: #fc734d">Prenez place dans la prochaine.</span></h2>
+<p style="margin: 0; font-family: Fraunces, serif; font-size: 22px">7 € le premier mois, puis 14 € par mois</p>
+<form style="display: flex; flex-wrap: wrap; gap: 10px; width: min(560px, 100%); padding: 8px; border-radius: 999px; background: #142137; border: 1px solid #2b3d55; box-sizing: border-box">
+<label for="mail" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Votre adresse e-mail</label>
+<input id="mail" type="email" placeholder="vous@exemple.fr" style="flex: 1 1 220px; min-width: 0; padding: 16px 20px; border: 0; background: transparent; color: #eef3f8; font: inherit; font-size: 17px">
+<button type="button" style="padding: 16px 30px; border-radius: 999px; border: 0; background: #fc734d; color: #081120; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer">Être prévenu</button>
+</form>
+<p style="margin: 0; font-size: 14px; color: #b7c2cf">Sur la liste d'attente : −20 % sur vos trois premiers mois</p>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1, q: 0 }; }
+  renderVals() {
+    const step = this.state.step;
+    const on = "opacity: 1; box-shadow: inset 0 0 0 3px #fc734d; transition: opacity .25s, box-shadow .25s";
+    const off = "opacity: .42; transition: opacity .25s, box-shadow .25s";
+    const T = [
+      ["L'alerte arrive", "Leboncoin, SeLoger ou PAP vous envoie une annonce, comme aujourd'hui."],
+      ["Vous savez si elle vaut le coup", "Prix, surface, quartier : vous le voyez d'un coup d'œil."],
+      ["Votre message est prêt", "Écrit pour ce logement, avec les infos de votre dossier."],
+      ["Vous l'envoyez", "Sur le site de l'annonce, vous-même."]
+    ];
+    const steps = T.map((t, i) => ({
+      num: i + 1, titre: t[0], texte: t[1],
+      pick: () => this.setState({ step: i }),
+      tab: "display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; border: 0; border-radius: 18px; cursor: pointer; font: inherit; text-align: left; background: " + (i === step ? "#fdfbf7; box-shadow: 0 16px 32px -24px rgba(8,17,32,.45), inset 0 -3px 0 #fc734d" : "transparent; box-shadow: inset 0 -1px 0 #c6bdb0"),
+      pastille: "width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: none; " + (i === step ? "background: #fc734d; color: #081120" : "background: #e4ddd2; color: #4e5154")
+    }));
+    const QS = [
+      ["Est-ce légal ? Mon compte Leboncoin ou SeLoger risque-t-il quelque chose ?", "Terouva travaille sur les alertes que les sites d'annonces vous envoient déjà et sur les annonces que vous ouvrez vous-même. Il ne vous demande jamais vos identifiants et n'agit jamais sur ces sites à votre place."],
+      ["Est-ce que Terouva envoie les messages à ma place ?", "Non. Vous relisez, vous copiez, vous envoyez."],
+      ["Est-ce que ça marche dans ma ville ?", "Réponse du site en ligne."],
+      ["Combien ça coûte ?", "7 € le premier mois, puis 14 € par mois."],
+      ["Quand est-ce que ça ouvre, et que se passe-t-il si je m'inscris ?", "Réponse du site en ligne."],
+      ["Où vont mes données ?", "Réponse du site en ligne."]
+    ];
+    const questions = QS.map((x, i) => ({ q: x[0], r: x[1], ouvert: this.state.q === i, signe: this.state.q === i ? "−" : "+", pick: () => this.setState({ q: this.state.q === i ? -1 : i }) }));
+    const sites = [
+      { nom: "Leboncoin", ini: "lbc", bg: "#ec5a13", fg: "#fff" },
+      { nom: "SeLoger", ini: "SL", bg: "#e3051b", fg: "#fff" },
+      { nom: "PAP", ini: "P", bg: "#2b2bd8", fg: "#fff" },
+      { nom: "Bien'ici", ini: "B", bg: "#ffc200", fg: "#17181a" },
+      { nom: "Logic-Immo", ini: "LI", bg: "#fff", fg: "#17181a" },
+      { nom: "ImmoJeune", ini: "IJ", bg: "#ffd400", fg: "#17181a" },
+      { nom: "Studapart", ini: "S", bg: "#2f3b8f", fg: "#fff" },
+      { nom: "La Carte des Colocs", ini: "CC", bg: "#fff", fg: "#17663f" }
+    ];
+    const annonces = [
+      { site: "Leboncoin", siteC: "#b8401a", quand: "il y a 3 min", titre: "T2 lumineux avec balcon, Croix-Rousse", prix: "890 €", verdict: "Vaut le coup", vBg: "#e4f3ea", vC: "#17663f", fond: step === 0 ? "#fff4ee" : "#fff", bord: step === 0 ? "#fc734d" : "#ddd6cb" },
+      { site: "PAP", siteC: "#2b2bd8", quand: "il y a 25 min", titre: "Studio meublé, Guillotière", prix: "620 €", verdict: "Trop petit", vBg: "#efe9e0", vC: "#4e5154", fond: "#fff", bord: "#ddd6cb" },
+      { site: "SeLoger", siteC: "#b3041a", quand: "il y a 1 h", titre: "T3 avec parking, Part-Dieu", prix: "1 150 €", verdict: "Hors budget", vBg: "#f8e3df", vC: "#a3271a", fond: "#fff", bord: "#ddd6cb" }
+    ];
+    return {
+      steps, questions, sites, annonces,
+      zListe: step === 0 ? on : off,
+      zDetail: step === 1 ? on : off,
+      zMessage: step >= 2 ? on : off,
+      zEnvoi: step === 3 ? "outline: 3px solid #fc734d; outline-offset: 6px; border-radius: 999px" : ""
+    };
+  }
+}
+</script>
+</body>
+</html>
