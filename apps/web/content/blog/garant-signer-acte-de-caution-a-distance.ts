@@ -3,7 +3,7 @@ import { article } from "@/lib/blog-format";
 export default article({
   slug: "garant-signer-acte-de-caution-a-distance",
   titre: "Votre garant habite loin : peut-il signer l'acte de caution à distance ?",
-  titreSeo: "Acte de cautionnement : signature électronique",
+  titreSeo: "Garant loin : signer l'acte de caution à distance",
   description:
     "Votre garant peut signer l'acte de cautionnement en ligne, par signature électronique, ou sur papier par courrier. La mention à écrire et les pièces.",
   chapeau:
