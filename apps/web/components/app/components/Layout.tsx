@@ -4,6 +4,7 @@ import { MobileNav, Sidebar } from "./Sidebar";
 import { DemoBanner } from "./DemoMode";
 import { ShortcutHelp } from "./ShortcutHelp";
 import { PairingModal } from "./PairingModal";
+import { cn } from "@app/lib/cn";
 import { useGlobalShortcuts } from "@app/lib/shortcuts";
 import { useStore } from "@app/store/useStore";
 import { useWatchStore } from "@app/store/useWatchStore";
@@ -43,12 +44,17 @@ export function Layout() {
   }, [title]);
 
   return (
-    <div className="app-root flex h-dvh flex-col bg-paper text-ink md:flex-row">
+    <div className="app-root monde-papier flex h-dvh flex-col bg-paper text-ink md:flex-row">
       <Sidebar />
       <MobileNav />
       <main className="app-scroll flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-5xl px-4 pt-6 pb-16 sm:px-6 md:pt-10 lg:px-10">
-          <header className="mb-6 flex items-baseline justify-between gap-4 md:mb-8">
+        <div
+          className={cn(
+            "mx-auto px-4 pt-6 pb-16 sm:px-6 lg:px-8 lg:pt-8",
+            title === TITLES["/"] ? "max-w-[92rem]" : "max-w-4xl",
+          )}
+        >
+          <header className="mb-5 flex items-baseline justify-between gap-4">
             <h1 className="display text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
               {title}
             </h1>

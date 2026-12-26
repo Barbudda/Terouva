@@ -48,7 +48,7 @@ export default function Profil() {
       <div className="border-b border-rule px-4 py-4 sm:px-5">
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[15px] font-medium text-ink">Profil complété à {completeness} %</p>
-          <p className="hidden text-[13px] text-ink-3 sm:block">
+          <p className="hidden text-sm text-ink-3 sm:block">
             Plus il est complet, plus vos messages sont convaincants.
           </p>
         </div>

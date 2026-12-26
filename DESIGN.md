@@ -259,3 +259,12 @@ brief `docs/design/VAGUE-3.md`, journaux `docs/design/journal/v3-*.md`.
 - Rythme : crème, nuit (64 %), crème, bande chaude (outils, crème mêlé à 10 % d'orange), crème, nuit.
 - « Être prévenu » revient sous la fenêtre, sous le 64 % et à la clôture.
 - Aucun texte sous 14 px dans les visuels du produit ; zones atténuées à 0,6 au plus bas.
+
+## Révision du 26 décembre : l'app rejoint la vitrine
+
+- `/app` montre la fenêtre promise par l'accueil : les annonces, celle qui est ouverte et son verdict,
+  le message prêt. Trois zones dès 1 366 px, deux en dessous, une fiche qui se déplie sur téléphone.
+- Un verdict en deux mots remplace la note sur 100 : « Vaut le coup », « À regarder », « Pourquoi pas »,
+  ou le défaut principal (« Hors budget », « Trop petit »).
+- Le bouton orange passe avant le texte du message : il se voit sans défiler sur un petit portable.
+- Fond papier, boutons en pilule de 44 px, ni italique ni surtitre.

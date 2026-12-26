@@ -12,7 +12,7 @@ const base =
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   function Input({ className, ...rest }, ref) {
-    return <input ref={ref} className={cn(base, "h-10", className)} {...rest} />;
+    return <input ref={ref} className={cn(base, "h-11", className)} {...rest} />;
   },
 );
 
@@ -33,7 +33,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
     return (
       <select
         ref={ref}
-        className={cn(base, "select-arrow h-10 appearance-none pr-9", className)}
+        className={cn(base, "select-arrow h-11 appearance-none pr-9", className)}
         {...rest}
       >
         {children}
@@ -71,7 +71,7 @@ export function Field({
   children: React.ReactNode;
   className?: string;
 }) {
-  const hintNode = hint && <p className="mt-1.5 text-[13px] leading-snug text-ink-3">{hint}</p>;
+  const hintNode = hint && <p className="mt-1.5 text-sm leading-snug text-ink-3">{hint}</p>;
   if (htmlFor) {
     return (
       <div className={className}>

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { Ouverture } from "@/components/app/components/Ouverture";
 
 /**
  * Route catch-all de l'application Terouva (local-first).
@@ -12,7 +13,7 @@ import dynamic from "next/dynamic";
  */
 const AppRoot = dynamic(() => import("@/components/app/AppRoot"), {
   ssr: false,
-  loading: () => null,
+  loading: () => <Ouverture />,
 });
 
 export default function TerouvaAppPage() {

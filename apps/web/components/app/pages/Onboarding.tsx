@@ -4,17 +4,28 @@ import { Button } from "@app/components/ui/Button";
 import { Field, Input } from "@app/components/ui/Input";
 import { createSearchProfile, setSetting, updateUserProfile } from "@app/lib/db";
 import { buildLbcSearchUrlAsync } from "@app/lib/lbcUrl";
+import { useDemoStore } from "@app/store/useDemoStore";
 
-const STEP_TITLES = ["Votre profil", "Votre recherche", "Votre navigateur"];
+const STEP_TITLES = ["Votre profil", "Votre recherche", "Vos annonces"];
 
 /**
- * Assistant de premier lancement (3 écrans). Objectif : passer de « installé »
- * à « je surveille, je te préviens » en ~2 minutes, sans jargon. Écrit le profil
+ * Assistant de premier lancement (3 écrans), sans jargon. Qui veut voir avant de
+ * se présenter passe par la démonstration, proposée sous le premier écran. Écrit le profil
  * + une première recherche en DB, puis pose le flag `onboarded`.
  */
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [demo, setDemo] = useState(false);
+  const startDemo = useDemoStore((s) => s.start);
+  const voirDemo = async () => {
+    setDemo(true);
+    try {
+      await startDemo(); // l'app s'ouvre d'elle-même (voir App.tsx)
+    } finally {
+      setDemo(false);
+    }
+  };
 
   // Étape 1 : profil express
   const [firstName, setFirstName] = useState("");
@@ -78,8 +89,8 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="app-root app-scroll h-dvh overflow-y-auto bg-paper text-ink">
-      <div className="mx-auto w-full max-w-xl px-4 py-10 sm:py-16">
+    <div className="app-root monde-papier app-scroll h-dvh overflow-y-auto bg-paper text-ink">
+      <div className="mx-auto w-full max-w-xl px-4 py-8 sm:py-14">
         <a href="/" className="inline-flex items-center gap-2.5" title="Retour au site Terouva">
           <LogoMark />
           <span className="display text-[1.35rem] font-semibold leading-none tracking-tight">
@@ -90,10 +101,10 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         <ol className="mt-10 grid grid-cols-3 gap-2" aria-label="Étapes">
           {STEP_TITLES.map((t, i) => (
             <li key={t} aria-current={i === step ? "step" : undefined}>
-              <span className={"block h-1 rounded-full " + (i <= step ? "bg-accent" : "bg-rule")} />
+              <span className={"block h-1.5 rounded-full " + (i <= step ? "bg-action" : "bg-rule")} />
               <span
                 className={
-                  "mt-2 block text-[13px] " + (i === step ? "font-medium text-ink" : "text-ink-3")
+                  "mt-2 block text-sm " + (i === step ? "font-medium text-ink" : "text-ink-3")
                 }
               >
                 {i + 1}. {t}
@@ -102,21 +113,22 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           ))}
         </ol>
 
-        <div className="mt-6 rounded-md border border-rule bg-card p-5 sm:p-7">
+        <div className="mt-6 rounded-xl border border-rule bg-card p-5 sm:p-8">
           {step === 0 && (
             <div className="space-y-5">
               <div>
-                <h1 className="display text-3xl font-medium leading-tight">
+                <h1 className="display text-3xl sm:text-4xl font-medium leading-tight">
                   Bienvenue. Qui êtes-vous ?
                 </h1>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
                   Ces informations servent à préparer vos messages de candidature. Elles restent
-                  sur cet ordinateur.
+                  sur cet appareil.
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Prénom">
                   <Input
+                    name="prenom"
                     autoComplete="given-name"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
@@ -124,6 +136,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 </Field>
                 <Field label="Nom">
                   <Input
+                    name="nom"
                     autoComplete="family-name"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
@@ -132,6 +145,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 <Field label="Téléphone">
                   <Input
                     type="tel"
+                    name="telephone"
                     autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -140,6 +154,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 <Field label="Revenus nets par mois (€)">
                   <Input
                     type="number"
+                    name="revenus"
                     inputMode="numeric"
                     min={0}
                     value={income}
@@ -148,6 +163,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 </Field>
                 <Field label="Situation">
                   <Input
+                    name="situation"
                     placeholder="Par exemple : salarié en CDI"
                     value={situation}
                     onChange={(e) => setSituation(e.target.value)}
@@ -155,13 +171,14 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 </Field>
                 <Field label="Garant">
                   <Input
+                    name="garant"
                     placeholder="Par exemple : parents, Visale"
                     value={guarantors}
                     onChange={(e) => setGuarantors(e.target.value)}
                   />
                 </Field>
               </div>
-              <p className="text-[13px] text-ink-3">
+              <p className="text-sm text-ink-3">
                 Vous pouvez laisser des champs vides et les compléter plus tard.
               </p>
             </div>
@@ -170,7 +187,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <h1 className="display text-3xl font-medium leading-tight">
+                <h1 className="display text-3xl sm:text-4xl font-medium leading-tight">
                   Que cherchez-vous ?
                 </h1>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
@@ -180,6 +197,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field label="Ville">
                   <Input
+                    name="ville"
                     autoComplete="address-level2"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
@@ -188,6 +206,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 <Field label="Loyer maximum (€)">
                   <Input
                     type="number"
+                    name="loyer-max"
                     inputMode="numeric"
                     min={0}
                     value={priceMax}
@@ -197,6 +216,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                 <Field label="Surface minimum (m²)">
                   <Input
                     type="number"
+                    name="surface-min"
                     inputMode="numeric"
                     min={0}
                     value={surfaceMin}
@@ -210,6 +230,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               >
                 <Input
                   type="url"
+                  name="adresse-recherche"
                   placeholder="https://www.leboncoin.fr/recherche?…"
                   value={lbcUrl}
                   onChange={(e) => setLbcUrl(e.target.value)}
@@ -221,30 +242,24 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h1 className="display text-3xl font-medium leading-tight">
-                  Connectez votre navigateur
+                <h1 className="display text-3xl sm:text-4xl font-medium leading-tight">
+                  Faites venir vos annonces
                 </h1>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-                  L'extension Terouva pour Chrome repère les nouvelles annonces sur vos pages de
-                  recherche Leboncoin et les transmet ici, au fil de l'eau.
+                  Deux façons, au choix. Terouva les trie et prépare vos messages.
                 </p>
               </div>
-              <ol className="space-y-3 text-[15px] leading-relaxed text-ink-2">
-                {[
-                  "Installez l'extension Terouva pour Chrome.",
-                  "Quand une fenêtre Terouva vous le demande, cliquez sur « Autoriser ».",
-                  "Ouvrez une page de recherche Leboncoin. C'est tout.",
-                ].map((line, i) => (
-                  <li key={line} className="flex gap-3">
-                    <span className="display text-xl leading-6 text-accent tabular">{i + 1}</span>
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="border-t border-rule pt-4 text-[13px] leading-relaxed text-ink-3">
-                Pas d'extension pour l'instant ? Vous pourrez aussi coller vos e-mails d'alerte
-                Leboncoin dans « Mes annonces ». Cette étape reste disponible dans les Réglages.
-              </p>
+              <ul className="divide-y divide-rule text-[15px] leading-relaxed text-ink-2">
+                <li className="pb-4">
+                  <p className="font-bold text-ink">Depuis Leboncoin</p>
+                  Un bouton à glisser une fois dans vos favoris. Ouvrez votre recherche, cliquez
+                  dessus, collez : la page entière est triée.
+                </li>
+                <li className="pt-4">
+                  <p className="font-bold text-ink">Par e-mail</p>
+                  Activez l'alerte de votre recherche Leboncoin, puis collez ici l'e-mail reçu.
+                </li>
+              </ul>
             </div>
           )}
 
@@ -266,6 +281,15 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             )}
           </div>
         </div>
+
+        {step === 0 && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-1">
+            <p className="text-[15px] text-ink-2">Envie de voir avant de vous présenter ?</p>
+            <Button variant="secondary" disabled={demo} onClick={() => void voirDemo()}>
+              {demo ? "Préparation…" : "Voir la démonstration"}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

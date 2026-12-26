@@ -163,7 +163,7 @@ function notifyExtension(
     .filter(Boolean)
     .join(" • ");
   const notif = {
-    title: `${score}/100 · ${d.title ?? "Annonce détectée"}`,
+    title: d.title ?? "Nouvelle annonce",
     body,
     url: d.url,
     score,

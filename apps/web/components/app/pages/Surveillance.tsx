@@ -1,3 +1,4 @@
+import { avisDepuisNote } from "@app/components/listing/raisons";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@app/components/ui/Button";
@@ -6,8 +7,6 @@ import { Field, Input } from "@app/components/ui/Input";
 import { useBridgeState } from "@app/components/Sidebar";
 import {
   formatPrice,
-  RECOMMENDATION,
-  recommendationFromScore,
 } from "@app/components/listing/format";
 import { connectExtension, getExtId, pingExtension, setExtId } from "@app/lib/extBridge";
 import { cn } from "@app/lib/cn";
@@ -45,7 +44,7 @@ export default function Surveillance() {
   const { connected, available } = bridge;
 
   const status = connected
-    ? { tone: "good" as const, text: "Connectée", detail: "Les nouvelles annonces repérées sur Leboncoin arrivent automatiquement dans « Mes annonces »." }
+    ? { tone: "good" as const, text: "Connectée", detail: "Les nouvelles annonces repérées sur Leboncoin arrivent automatiquement dans « Mes annonces »." }
     : bridge.error === "ext-id-manquant"
       ? { tone: "warn" as const, text: "À configurer", detail: "L'extension est présente, mais son identifiant n'est pas encore renseigné." }
       : bridge.error === "connexion-refusée"
@@ -80,8 +79,8 @@ export default function Surveillance() {
               {isDev ? (
                 <ol className="list-decimal space-y-1 pl-5">
                   <li>
-                    Chargez le dossier <code className="font-mono text-[13px] text-ink">apps/extension/</code> dans{" "}
-                    <code className="font-mono text-[13px] text-ink">chrome://extensions</code> (mode développeur).
+                    Chargez le dossier <code className="font-mono text-sm text-ink">apps/extension/</code> dans{" "}
+                    <code className="font-mono text-sm text-ink">chrome://extensions</code> (mode développeur).
                   </li>
                   <li>Revenez ici : la connexion se fait toute seule.</li>
                 </ol>
@@ -89,7 +88,7 @@ export default function Surveillance() {
                 <p>
                   Une fois l'extension Terouva ajoutée à Chrome, revenez sur cette page : la connexion
                   se fait toute seule. En attendant, vous pouvez coller vos e-mails d'alerte
-                  Leboncoin dans « Mes annonces ».
+                  Leboncoin dans « Mes annonces ».
                 </p>
               )}
             </div>
@@ -107,7 +106,7 @@ export default function Surveillance() {
                   placeholder="abcdefghijklmnopabcdefghijklmnop"
                   className="font-mono text-sm"
                 />
-                <Button variant="secondary" onClick={saveAndConnect} className="h-10">
+                <Button variant="secondary" onClick={saveAndConnect} >
                   Connecter
                 </Button>
               </div>
@@ -163,13 +162,12 @@ export default function Surveillance() {
               {recent.map((entry, i) => {
                 const r = entry.result;
                 const d = entry.payload.data;
-                const reco = r.score === null ? null : RECOMMENDATION[recommendationFromScore(r.score)];
+                const reco = r.score === null ? null : avisDepuisNote(r.score);
                 return (
                   <li key={`${r.listingId}-${entry.at}-${i}`} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
-                    <div className="w-10 display text-2xl font-medium text-ink tabular">{r.score ?? ""}</div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[15px] font-medium text-ink">{d.title ?? "Annonce sans titre"}</div>
-                      <div className="text-[13px] text-ink-3">
+                      <div className="text-sm text-ink-3">
                         {[
                           d.price !== null ? formatPrice(d.price) : null,
                           d.surface !== null ? `${d.surface} m²` : null,

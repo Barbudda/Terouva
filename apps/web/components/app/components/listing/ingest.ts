@@ -28,12 +28,12 @@ export interface ClipboardPayload {
   };
 }
 
-/** Notification système si la note dépasse le seuil choisi dans les Réglages. */
+/** Notification système si l'annonce passe le seuil choisi dans les Réglages. */
 export async function maybeNotifyHot(listing: Listing, score: number) {
   const threshold = Number((await getSetting("notification_min_score")) ?? 70);
   if (score < threshold) return;
   await notifyDesktop({
-    title: `${score}/100 · ${listing.title ?? "Nouvelle annonce"}`,
+    title: listing.title ?? "Nouvelle annonce",
     body: [
       listing.price ? formatPrice(listing.price, false) : null,
       listing.surface ? `${listing.surface} m²` : null,

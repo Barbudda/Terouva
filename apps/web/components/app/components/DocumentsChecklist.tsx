@@ -15,7 +15,7 @@ export function DocumentsChecklist() {
         <p className="text-[15px] font-medium text-ink">
           {ready} pièce{ready > 1 ? "s" : ""} prête{ready > 1 ? "s" : ""} sur {documents.length}
         </p>
-        <p className="text-[13px] text-ink-3">
+        <p className="text-sm text-ink-3">
           {requiredMissing === 0
             ? "Toutes les pièces indispensables sont prêtes."
             : `${requiredMissing} pièce${requiredMissing > 1 ? "s" : ""} indispensable${requiredMissing > 1 ? "s" : ""} à préparer`}
@@ -36,12 +36,12 @@ export function DocumentsChecklist() {
               <span className={"flex-1 text-[15px] " + (d.available ? "text-ink-3 line-through decoration-field" : "text-ink")}>
                 {d.name}
               </span>
-              <span className="text-[13px] text-ink-3">{d.required ? "Indispensable" : "Utile"}</span>
+              <span className="text-sm text-ink-3">{d.required ? "Indispensable" : "Utile"}</span>
             </label>
           </li>
         ))}
       </ul>
-      <p className="border-t border-rule px-4 py-3 text-[13px] text-ink-3 sm:px-5">
+      <p className="border-t border-rule px-4 py-3 text-sm text-ink-3 sm:px-5">
         Cochez les pièces que vous avez déjà en main. Aucun fichier n'est envoyé.
       </p>
     </Card>

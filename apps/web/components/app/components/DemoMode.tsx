@@ -8,6 +8,9 @@ import { useDemoStore } from "@app/store/useDemoStore";
 
 /** Intervalle entre deux arrivées d'annonces pendant la démonstration. */
 const ARRIVAL_MS = 11_000;
+/** La troisième, la bonne, arrive vite : c'est elle qui montre ce que fait l'app. */
+const PREMIERE_MS = 4_000;
+const DEPART = 2;
 
 /**
  * Bandeau de la démonstration : rappelle en permanence que les annonces sont
@@ -41,7 +44,7 @@ export function DemoBanner() {
     const timer = window.setTimeout(async () => {
       const listing = await next();
       if (listing?.score != null) await maybeNotifyHot(listing, listing.score);
-    }, ARRIVAL_MS);
+    }, step <= DEPART ? PREMIERE_MS : ARRIVAL_MS);
     return () => window.clearTimeout(timer);
   }, [active, step, next]);
 
@@ -60,52 +63,39 @@ export function DemoBanner() {
   };
 
   return (
-    <div className="mb-6 rounded-md border border-warn/40 bg-warn-wash px-4 py-3.5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-[15px] font-semibold text-warn">Démonstration en cours</p>
-          <p className="text-[15px] text-ink-2">
-            Ces annonces sont des exemples, elles ne viennent pas de Leboncoin.{" "}
-            {done
-              ? "Les six annonces sont arrivées."
-              : `${step} annonce${step > 1 ? "s" : ""} sur ${DEMO_TOTAL} pour l'instant, les suivantes arrivent toutes seules.`}
-          </p>
-          {done && (
-            <p className="mt-1 text-[15px] text-ink-2">
-              Vous avez vu l'essentiel : les notes, le message préparé, l'envoi, et le suivi dans
-              « Mes candidatures ».
-            </p>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {notifState === "askable" && !done && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={async () => {
-                await ensureNotificationPermission();
-                setNotifState("done");
-              }}
-            >
-              Activer les notifications
-            </Button>
-          )}
-          {done ? (
-            <>
-              <Button size="sm" disabled={leaving} onClick={() => void leave(true)}>
-                {leaving ? "Effacement…" : "Passer à mes vraies annonces"}
-              </Button>
-              <Button variant="ghost" size="sm" disabled={leaving} onClick={() => void leave(false)}>
-                Quitter
-              </Button>
-            </>
-          ) : (
-            <Button variant="secondary" size="sm" disabled={leaving} onClick={() => void leave(false)}>
-              {leaving ? "Effacement…" : "Quitter et tout effacer"}
-            </Button>
-          )}
-        </div>
+    <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-paper-2 py-1.5 pr-1.5 pl-4 text-sm">
+      <p className="min-w-0 flex-1 basis-40 py-1 text-ink-2">
+        <span className="font-bold text-ink">Démonstration.</span>{" "}
+        {done ? "Les six annonces d'exemple sont là." : "Des annonces d'exemple arrivent sous vos yeux."}
+      </p>
+      <div className="flex items-center gap-1">
+        {notifState === "askable" && !done && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="hidden md:inline-flex"
+            onClick={async () => {
+              await ensureNotificationPermission();
+              setNotifState("done");
+            }}
+          >
+            Activer les notifications
+          </Button>
+        )}
+        {done && (
+          <Button size="sm" disabled={leaving} onClick={() => void leave(true)}>
+            {leaving ? "Effacement…" : "Passer aux vraies"}
+          </Button>
+        )}
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={leaving}
+          title="Efface les annonces d'exemple"
+          onClick={() => void leave(false)}
+        >
+          {leaving && !done ? "Effacement…" : "Quitter"}
+        </Button>
       </div>
     </div>
   );

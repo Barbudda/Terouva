@@ -83,12 +83,12 @@ export default function Candidatures() {
             aria-selected={filter === s}
             onClick={() => setFilter(s)}
             className={cn(
-              "-mb-px whitespace-nowrap border-b-2 px-2.5 py-2 text-[15px] transition-colors",
+              "-mb-px min-h-11 whitespace-nowrap border-b-2 px-2.5 text-[15px] transition-colors",
               filter === s ? "border-accent font-medium text-ink" : "border-transparent text-ink-2 hover:text-ink",
             )}
           >
             {s === "all" ? "Toutes" : APPLICATION_STATUS[s].text}
-            <span className="ml-1.5 text-[13px] text-ink-3 tabular">
+            <span className="ml-1.5 text-sm text-ink-3 tabular">
               {s === "all" ? rows.length : counts[s] ?? 0}
             </span>
           </button>
@@ -112,7 +112,7 @@ export default function Candidatures() {
                   </h3>
                   {facts.length > 0 && <p className="mt-1 text-[15px] text-ink-2">{facts.join(" · ")}</p>}
                   {app.sent_at && (
-                    <p className="mt-0.5 text-[13px] text-ink-3">Envoyée le {formatDateTime(app.sent_at)}</p>
+                    <p className="mt-0.5 text-sm text-ink-3">Envoyée le {formatDateTime(app.sent_at)}</p>
                   )}
                 </div>
                 <Badge tone={status.tone}>{status.text}</Badge>
@@ -131,7 +131,7 @@ export default function Candidatures() {
               )}
 
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
-                <span className="mr-1 text-[13px] text-ink-3">Mettre à jour :</span>
+                <span className="mr-1 text-sm text-ink-3">Mettre à jour :</span>
                 {app.status !== "sent" && (
                   <Button size="sm" variant="secondary" onClick={() => changeStatus(app, "sent")}>
                     Envoyée
@@ -155,7 +155,7 @@ export default function Candidatures() {
                 {listing && (
                   <Button size="sm" variant="ghost" className="sm:ml-auto" onClick={() => openExternal(listing.url)}>
                     <ExternalLink size={16} strokeWidth={1.75} aria-hidden />
-                    Voir sur Leboncoin
+                    {listing.source === "demo" ? "Voir l'annonce" : "Voir sur Leboncoin"}
                   </Button>
                 )}
               </div>

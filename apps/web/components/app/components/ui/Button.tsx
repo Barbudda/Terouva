@@ -10,7 +10,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-card border border-accent hover:bg-accent-ink hover:border-accent-ink",
+  primary: "bg-action text-action-ink border border-action hover:bg-(--app-action-vif) hover:border-(--app-action-vif)",
   secondary: "bg-card text-ink border border-field hover:border-ink",
   ghost: "bg-transparent text-ink-2 border border-transparent hover:bg-paper-2 hover:text-ink",
   danger: "bg-transparent text-bad border border-transparent hover:bg-bad-wash hover:border-bad/30",
@@ -18,9 +18,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-9 px-4 text-[15px]",
-  lg: "h-11 px-5 text-base",
+  sm: "h-9 px-3.5 text-sm pointer-coarse:h-11",
+  md: "h-11 px-5 text-[15px]",
+  lg: "h-12 px-6 text-base font-bold",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -32,7 +32,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors duration-150",
+        "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors duration-150",
         "disabled:cursor-not-allowed disabled:opacity-50",
         variants[variant],
         sizes[size],

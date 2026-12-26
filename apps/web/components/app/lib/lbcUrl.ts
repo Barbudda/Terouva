@@ -1,15 +1,16 @@
 /**
  * Construit une URL de recherche Leboncoin à partir des critères de l'utilisateur,
  * et géocode la ville côté navigateur via la **Base Adresse Nationale**
- * (api-adresse.data.gouv.fr) — API publique de l'État, gratuite, sans clé,
+ * (data.geopf.fr, Géoplateforme) — API publique de l'État, gratuite, sans clé,
  * **CORS ouvert** (vérifié). Aucune requête vers Leboncoin : on ne fait que
  * CONSTRUIRE l'URL, c'est l'utilisateur qui l'ouvre.
  */
 import type { SearchProfile } from "@app/types";
 
 const LBC_BASE = "https://www.leboncoin.fr/recherche";
-const BAN = "https://api-adresse.data.gouv.fr/search/";
-const BAN_FALLBACK = "https://data.geopf.fr/geocodage/search/";
+const BAN = "https://data.geopf.fr/geocodage/search/";
+// L'ancienne adresse, annoncée retirée au 31 janvier 2026 mais qui répond encore.
+const BAN_FALLBACK = "https://api-adresse.data.gouv.fr/search/";
 
 export interface GeoPoint {
   label: string;
@@ -35,7 +36,7 @@ async function fetchGeo(base: string, city: string, signal: AbortSignal): Promis
 }
 
 /**
- * Géocode une ville (BAN, fallback Géoplateforme IGN). Cache localStorage pour
+ * Géocode une ville (Géoplateforme, puis l'ancienne adresse BAN). Cache localStorage pour
  * éviter de re-requêter. Sans réseau/échec → null (l'URL retombe sur le nom brut).
  */
 export async function geocodeCity(city: string): Promise<GeoPoint | null> {

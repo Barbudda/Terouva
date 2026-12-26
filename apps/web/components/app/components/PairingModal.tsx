@@ -59,26 +59,26 @@ export function PairingModal() {
             <div className="text-[15px] text-ink">{current.label}</div>
             <div className="mt-0.5 truncate font-mono text-[12px] text-ink-3">{current.ext_id}</div>
           </div>
-          <p className="mt-3 text-[13px] text-ink-3">
+          <p className="mt-3 text-sm text-ink-3">
             N'autorisez que si vous venez d'installer l'extension Terouva.
           </p>
         </div>
         <div className="flex justify-end gap-2 border-t border-rule px-6 py-4">
           <button
             onClick={() => respond(false)}
-            className="h-9 rounded-md px-4 text-[15px] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+            className="h-11 rounded-full px-5 text-[15px] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
           >
             Refuser
           </button>
           <button
             onClick={() => respond(true)}
-            className="h-9 rounded-md bg-accent px-4 text-[15px] font-medium text-card transition-colors hover:bg-accent-ink"
+            className="h-11 rounded-full bg-action px-5 text-[15px] font-semibold text-action-ink transition-colors hover:bg-(--app-action-vif)"
           >
             Autoriser
           </button>
         </div>
         {queue.length > 1 && (
-          <div className="border-t border-rule px-6 py-2 text-[13px] text-ink-3">
+          <div className="border-t border-rule px-6 py-2 text-sm text-ink-3">
             {queue.length - 1} autre(s) demande(s) en attente
           </div>
         )}

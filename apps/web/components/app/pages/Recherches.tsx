@@ -270,7 +270,7 @@ export default function Recherches() {
           action={<Button onClick={startNew}>Créer une recherche</Button>}
         >
           Indiquez la ville, le loyer et la surface qui vous conviennent. Terouva s'en sert pour
-          noter les annonces.
+          trier les annonces.
         </EmptyState>
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
@@ -285,10 +285,10 @@ export default function Recherches() {
                   {describe(s) || "Aucun critère pour l'instant"}
                 </p>
                 {s.keywords_must && (
-                  <p className="mt-2 text-[13px] text-ink-3">Mots souhaités : {s.keywords_must}</p>
+                  <p className="mt-2 text-sm text-ink-3">Mots souhaités : {s.keywords_must}</p>
                 )}
                 {s.keywords_exclude && (
-                  <p className="mt-0.5 text-[13px] text-ink-3">Mots à éviter : {s.keywords_exclude}</p>
+                  <p className="mt-0.5 text-sm text-ink-3">Mots à éviter : {s.keywords_exclude}</p>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-1 border-t border-rule px-3 py-2">

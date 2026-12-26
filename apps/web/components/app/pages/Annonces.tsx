@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useLarge } from "@app/lib/useLarge";
 import { Button } from "@app/components/ui/Button";
 import { EmptyState } from "@app/components/ui/Card";
 import {
@@ -6,9 +7,10 @@ import {
   type AddMode,
   type IngestResult,
 } from "@app/components/listing/AddListingPanel";
-import { ListingCard, PriorityBanner } from "@app/components/listing/ListingCard";
-import { ListingToolbar } from "@app/components/listing/ListingToolbar";
-import { safeParse } from "@app/components/listing/format";
+import { ListingDetail } from "@app/components/listing/ListingDetail";
+import { ListingRow } from "@app/components/listing/ListingRow";
+import { ListingToolbar, type Niveau } from "@app/components/listing/ListingToolbar";
+import { avisDe, trier } from "@app/components/listing/trier";
 import { maybeNotifyHot } from "@app/components/listing/ingest";
 import {
   deleteListing,
@@ -23,7 +25,7 @@ import { type EmailImportSummary, importLbcAlertEmail } from "@app/lib/watchBrid
 import { CaptureError, importCapture, looksLikeCapture } from "@app/lib/lbcCapture";
 import { useDemoStore } from "@app/store/useDemoStore";
 import { useStore } from "@app/store/useStore";
-import type { ListingStatus, ScoreReasons } from "@app/types";
+import type { Listing, ListingStatus } from "@app/types";
 
 export default function Annonces() {
   const listings = useStore((s) => s.listings);
@@ -45,7 +47,7 @@ export default function Annonces() {
   const [statusFilter, setStatusFilter] = useState<ListingStatus | "all">("all");
   const [searchFilter, setSearchFilter] = useState<number | "all">("all");
   const [query, setQuery] = useState("");
-  const [minScore, setMinScore] = useState(0);
+  const [niveau, setNiveau] = useState<Niveau>("toutes");
   const [sortBy, setSortBy] = useState<"score" | "date" | "price">("score");
   const [openId, setOpenId] = useState<number | null>(null);
 
@@ -86,40 +88,17 @@ export default function Annonces() {
     searches.find((s) => s.lbc_search_url)?.lbc_search_url ??
     null;
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const base = listings.filter((l) => {
-      if (statusFilter !== "all" && l.status !== statusFilter) return false;
-      if (searchFilter !== "all" && l.search_profile_id !== searchFilter) return false;
-      if (minScore > 0 && (l.score ?? 0) < minScore) return false;
-      if (q) {
-        const hay = [l.title, l.description, l.city, l.publisher_name]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-    const sorted = [...base].sort((a, b) => {
-      if (sortBy === "score") {
-        return (b.score ?? -1) - (a.score ?? -1);
-      }
-      if (sortBy === "price") {
-        return (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER);
-      }
-      return new Date(b.discovered_at).getTime() - new Date(a.discovered_at).getTime();
-    });
-    return sorted;
-  }, [listings, statusFilter, searchFilter, query, minScore, sortBy]);
+  const filtered = useMemo(
+    () => trier(listings, { statusFilter, searchFilter, query, niveau, sortBy }),
+    [listings, statusFilter, searchFilter, query, niveau, sortBy],
+  );
 
   // Les annonces « à contacter en priorité » (alertes) pas encore traitées.
   const hotListings = useMemo(
     () =>
       listings.filter((l) => {
         if (l.status !== "new" && l.status !== "to_review") return false;
-        const r = l.score_reasons ? safeParse<ScoreReasons>(l.score_reasons) : null;
-        return r?.recommendation === "to_contact_fast";
+        return avisDe(l) === "to_contact_fast";
       }),
     [listings],
   );
@@ -244,7 +223,7 @@ export default function Annonces() {
 
   const rescoreAll = async () => {
     if (!searches.length) return;
-    if (!confirm("Recalculer la note de toutes les annonces avec leur recherche ?")) return;
+    if (!confirm("Comparer de nouveau toutes vos annonces à vos recherches ?")) return;
     setAdding(true);
     for (const l of listings) {
       const sp = l.search_profile_id
@@ -288,22 +267,57 @@ export default function Annonces() {
   };
 
   const showAdd = (addOpen || listings.length === 0) && !demoActive;
-  const filtersActive = query !== "" || minScore > 0 || statusFilter !== "all" || searchFilter !== "all";
+  const filtersActive = query !== "" || niveau !== "toutes" || statusFilter !== "all" || searchFilter !== "all";
+
+  // Au large, une annonce est toujours ouverte. Tant que la personne n'a rien
+  // touché, c'est la première de la liste : la meilleure, dès qu'elle arrive.
+  // Au premier geste dans l'annonce, elle ne bouge plus.
+  const large = useLarge();
+  const choisie = filtered.find((l) => l.id === openId) ?? null;
+  const ouverte = large ? (choisie ?? filtered[0] ?? null) : choisie;
+  const garderOuverte = () => {
+    if (ouverte && ouverte.id !== openId) setOpenId(ouverte.id);
+  };
+  // Sur téléphone, l'annonce précédente se referme au-dessus de celle qu'on
+  // vient de toucher : sans ce recalage, on atterrit au milieu du message.
+  useLayoutEffect(() => {
+    if (large || openId === null) return;
+    const fiche = document.getElementById(`fiche-${openId}`);
+    if (!fiche) return;
+    const haut = fiche.getBoundingClientRect().top;
+    if (haut < 0 || haut > window.innerHeight / 2) fiche.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [openId, large]);
+  const premierePrioritaire = hotListings.some((l) => l.id === filtered[0]?.id);
+
+  const detail = (l: Listing) => (
+    <ListingDetail
+      sousLaFiche={!large}
+      key={l.id}
+      listing={l}
+      searches={searches}
+      profile={profile}
+      onStatusChange={async (status) => {
+        await updateListingStatus(l.id, status);
+        await refresh();
+      }}
+      onRescore={async (searchProfileId) => {
+        const s = searches.find((x) => x.id === searchProfileId);
+        if (!s) return;
+        const { score, reasons } = scoreListing(l, s);
+        await updateListingScore(l.id, score, reasons);
+        await refresh();
+      }}
+      onDelete={async () => {
+        if (!confirm("Supprimer cette annonce de votre liste ?")) return;
+        await deleteListing(l.id);
+        await refresh();
+        setOpenId(null);
+      }}
+    />
+  );
 
   return (
-    <div className="space-y-6">
-      {hotListings.length > 0 && (
-        <PriorityBanner
-          count={hotListings.length}
-          onShow={() => {
-            setSortBy("score");
-            setMinScore(0);
-            setQuery("");
-            setStatusFilter("all");
-          }}
-        />
-      )}
-
+    <div className="space-y-5">
       {showAdd ? (
         <AddListingPanel
           mode={mode}
@@ -342,8 +356,8 @@ export default function Annonces() {
           onStatusFilter={setStatusFilter}
           query={query}
           onQuery={setQuery}
-          minScore={minScore}
-          onMinScore={setMinScore}
+          niveau={niveau}
+          onNiveau={setNiveau}
           sortBy={sortBy}
           onSortBy={setSortBy}
           searches={searches}
@@ -351,40 +365,71 @@ export default function Annonces() {
           onSearchFilter={setSearchFilter}
           onRescoreAll={rescoreAll}
           busy={adding}
-          showAddButton={!addOpen}
+          showAddButton={!addOpen && !demoActive}
           onAdd={() => setAddOpen(true)}
         />
       )}
 
-      <div className="space-y-3">
-        {filtered.map((l) => (
-          <ListingCard
-            key={l.id}
-            listing={l}
-            searches={searches}
-            isOpen={openId === l.id}
-            onToggle={() => setOpenId(openId === l.id ? null : l.id)}
-            onStatusChange={async (status) => {
-              await updateListingStatus(l.id, status);
-              await refresh();
-            }}
-            onRescore={async (searchProfileId) => {
-              const s = searches.find((x) => x.id === searchProfileId);
-              if (!s) return;
-              const { score, reasons } = scoreListing(l, s);
-              await updateListingScore(l.id, score, reasons);
-              await refresh();
-            }}
-            onDelete={async () => {
-              if (!confirm("Supprimer cette annonce de votre liste ?")) return;
-              await deleteListing(l.id);
-              await refresh();
-              setOpenId(null);
-            }}
-            profile={profile}
-          />
-        ))}
+      {hotListings.length > 0 && !premierePrioritaire && (
+        <button
+          onClick={() => {
+            setSortBy("score");
+            setNiveau("toutes");
+            setQuery("");
+            setStatusFilter("all");
+            setOpenId(null);
+          }}
+          className="flex min-h-11 w-full items-center justify-between gap-4 rounded-lg bg-good-wash px-4 py-2.5 text-left text-[15px] font-semibold text-good transition-colors hover:bg-good-wash/70"
+        >
+          {hotListings.length === 1
+            ? "Une annonce vaut le coup et attend votre message"
+            : `${hotListings.length} annonces valent le coup et attendent votre message`}
+          <span className="shrink-0 underline underline-offset-4">Voir</span>
+        </button>
+      )}
 
+      {filtered.length > 0 && (
+        <div className="lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:overflow-clip lg:rounded-xl lg:border lg:border-rule lg:bg-card 2xl:grid-cols-[21rem_minmax(0,1fr)]">
+          <ul className="space-y-3 lg:p-4" aria-label="Vos annonces">
+            {filtered.map((l) => {
+              const isOpen = ouverte?.id === l.id;
+              const panelId = large ? "annonce-ouverte" : `annonce-${l.id}`;
+              return (
+                <li key={l.id} id={`fiche-${l.id}`} className="scroll-mt-3">
+                  <ListingRow
+                    listing={l}
+                    isOpen={isOpen}
+                    large={large}
+                    panelId={panelId}
+                    onSelect={() => setOpenId(isOpen && !large ? null : l.id)}
+                  />
+                  {isOpen && !large && (
+                    <div
+                      id={panelId}
+                      className="overflow-hidden rounded-b-lg border border-t-0 border-rule bg-card"
+                    >
+                      {detail(l)}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {large && ouverte && (
+            <section
+              id="annonce-ouverte"
+              aria-label="Annonce ouverte"
+              className="border-l border-rule"
+              onPointerDownCapture={garderOuverte}
+              onFocusCapture={garderOuverte}
+            >
+              <div className="app-scroll sticky top-0 max-h-dvh overflow-y-auto">{detail(ouverte)}</div>
+            </section>
+          )}
+        </div>
+      )}
+
+      <div className="space-y-3">
         {listings.length === 0 && (
           <EmptyState
             title="Votre liste est vide"
@@ -417,7 +462,7 @@ export default function Annonces() {
                   variant="secondary"
                   onClick={() => {
                     setQuery("");
-                    setMinScore(0);
+                    setNiveau("toutes");
                     setStatusFilter("all");
                     setSearchFilter("all");
                   }}

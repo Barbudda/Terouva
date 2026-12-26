@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "@app/components/Layout";
+import { Ouverture } from "@app/components/Ouverture";
 import { getSetting } from "@app/lib/db";
 import { useDemoStore } from "@app/store/useDemoStore";
 import { Onboarding } from "@app/pages/Onboarding";
@@ -29,11 +30,7 @@ export default function App() {
   }, [demoActive]);
 
   if (onboarded === null) {
-    return (
-      <div role="status" className="grid h-dvh place-items-center bg-paper text-[15px] text-ink-3">
-        Ouverture de Terouva…
-      </div>
-    );
+    return <Ouverture />;
   }
 
   if (!onboarded) {

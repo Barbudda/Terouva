@@ -1,13 +1,6 @@
-import type { ApplicationStatus, ListingStatus, ScoreReasons } from "@app/types";
+import { lireDate } from "@app/lib/scoring";
+import type { ApplicationStatus, ListingStatus } from "@app/types";
 import type { Tone } from "@app/components/ui/Card";
-
-/** Présentation des recommandations du moteur de note (libellés et teintes de marque). */
-export const RECOMMENDATION: Record<ScoreReasons["recommendation"], { text: string; tone: Tone }> = {
-  to_contact_fast: { text: "À contacter vite", tone: "accent" },
-  interesting: { text: "Intéressante", tone: "good" },
-  average: { text: "Moyenne", tone: "warn" },
-  ignore: { text: "Peu adaptée", tone: "muted" },
-};
 
 export const LISTING_STATUS: Record<ListingStatus, { text: string; tone: Tone }> = {
   new: { text: "Nouvelle", tone: "neutral" },
@@ -36,28 +29,23 @@ export const APPLICATION_STATUS: Record<ApplicationStatus, { text: string; tone:
   no_answer: { text: "Sans réponse", tone: "muted" },
 };
 
-/** Recommandation déduite d'une note seule (journal de l'extension). */
-export function recommendationFromScore(score: number): ScoreReasons["recommendation"] {
-  if (score >= 80) return "to_contact_fast";
-  if (score >= 65) return "interesting";
-  if (score >= 45) return "average";
-  return "ignore";
-}
-
-export function scoreColor(score: number): string {
-  if (score >= 80) return "text-good";
-  if (score >= 65) return "text-ink";
-  return "text-ink-3";
-}
-
 const euro = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 
 export function formatPrice(price: number, perMonth = true): string {
   return `${euro.format(price)} €${perMonth ? " par mois" : ""}`;
 }
 
+/** « il y a 3 min » le jour même, la date ensuite. */
+export function formatAnciennete(iso: string): string {
+  const minutes = Math.max(0, Math.floor((Date.now() - lireDate(iso)) / 60_000));
+  if (minutes < 1) return "à l'instant";
+  if (minutes < 60) return `il y a ${minutes} min`;
+  if (minutes < 24 * 60) return `il y a ${Math.floor(minutes / 60)} h`;
+  return `le ${formatDateTime(iso)}`;
+}
+
 export function formatDateTime(iso: string | number): string {
-  const d = new Date(iso);
+  const d = new Date(lireDate(iso));
   return d.toLocaleString("fr-FR", {
     day: "numeric",
     month: "short",

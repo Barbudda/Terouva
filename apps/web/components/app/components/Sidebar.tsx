@@ -19,7 +19,7 @@ export function useBridgeState(): BridgeState {
   return state;
 }
 
-export function ExtensionStatus({ compact = false }: { compact?: boolean }) {
+export function ExtensionStatus() {
   const { connected, available: detected, error } = useBridgeState();
   // « En cours » seulement si l'extension est là et qu'aucune erreur n'est remontée.
   const available = detected && !error;
@@ -34,7 +34,7 @@ export function ExtensionStatus({ compact = false }: { compact?: boolean }) {
       title="Voir l'état de la connexion avec l'extension Chrome"
       className={cn(
         "flex items-center gap-2 rounded-md text-sm transition-colors hover:bg-card",
-        compact ? "px-2 py-1.5" : "px-3 py-2.5",
+        "min-h-11 px-3",
       )}
     >
       <span
@@ -44,15 +44,15 @@ export function ExtensionStatus({ compact = false }: { compact?: boolean }) {
           connected ? "animate-breathe bg-good" : available ? "bg-warn" : "bg-field",
         )}
       />
-      <span className={cn(compact && "text-[13px]", connected ? "text-good" : "text-ink-2")}>{label}</span>
+      <span className={cn(connected ? "text-good" : "text-ink-2")}>{label}</span>
     </NavLink>
   );
 }
 
 function navClass(isActive: boolean) {
   return cn(
-    "flex items-center gap-3 rounded-md px-3 py-2 text-[15px] transition-colors",
-    isActive ? "bg-card font-medium text-ink ring-1 ring-rule" : "text-ink-2 hover:bg-card/60 hover:text-ink",
+    "flex min-h-11 items-center gap-3 rounded-md px-3 text-[15px] transition-colors",
+    isActive ? "bg-card font-semibold text-ink" : "text-ink-2 hover:bg-card/60 hover:text-ink",
   );
 }
 
@@ -75,44 +75,34 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="space-y-2 border-t border-rule px-3 py-3">
-        <ExtensionStatus />
-        <p className="px-3 pb-1 text-[13px] leading-snug text-ink-3">
-          Vos données restent sur cet ordinateur.
-        </p>
-      </div>
+      <p className="px-6 pb-6 text-sm leading-snug text-ink-3">Vos données restent sur cet appareil.</p>
     </aside>
   );
 }
 
-/** Navigation mobile : barre du haut + onglets défilants. */
+/** Sur téléphone : les quatre écrans en bas, sous le pouce. */
 export function MobileNav() {
   return (
-    <div className="border-b border-rule bg-paper-2 md:hidden">
-      <div className="flex h-14 items-center justify-between px-4">
-        <a href="/" className="flex items-center gap-2" title="Retour au site Terouva">
-          <LogoMark className="size-6" />
-          <span className="display text-xl font-semibold leading-none text-ink">Terouva</span>
-        </a>
-        <ExtensionStatus compact />
-      </div>
-      <nav aria-label="Navigation principale" className="-mb-px flex overflow-x-auto overflow-y-hidden no-scrollbar px-2">
-        {NAV.map(({ to, short }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === "/"}
-            className={({ isActive }) =>
-              cn(
-                "whitespace-nowrap border-b-2 px-3 py-2.5 text-[15px] transition-colors",
-                isActive ? "border-accent font-medium text-ink" : "border-transparent text-ink-2",
-              )
-            }
-          >
-            {short}
-          </NavLink>
-        ))}
-      </nav>
-    </div>
+    <nav
+      aria-label="Navigation principale"
+      className="order-last grid shrink-0 grid-cols-4 border-t border-rule bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+    >
+      {NAV.map(({ to, short, icon: Icon }) => (
+        <NavLink
+          key={to}
+          to={to}
+          end={to === "/"}
+          className={({ isActive }) =>
+            cn(
+              "flex h-16 flex-col items-center justify-center gap-1 text-xs transition-colors",
+              isActive ? "font-bold text-ink [&>svg]:text-orange-titre" : "font-medium text-ink-2",
+            )
+          }
+        >
+          <Icon size={22} strokeWidth={1.75} aria-hidden />
+          {short}
+        </NavLink>
+      ))}
+    </nav>
   );
 }

@@ -53,9 +53,9 @@ export function CaptureTab({
         <ol className="mt-2 space-y-1.5 text-[15px] leading-snug text-ink-2">
           <li>1. Ouvrez votre recherche sur Leboncoin et faites défiler les annonces.</li>
           <li>2. Cliquez sur « Capter les annonces » dans vos favoris.</li>
-          <li>3. Revenez ici et collez avec Ctrl + V. Les annonces arrivent notées.</li>
+          <li>3. Revenez ici et collez avec Ctrl + V. Les annonces arrivent triées.</li>
         </ol>
-        <p className="mt-2 text-[13px] leading-snug text-ink-3">
+        <p className="mt-2 text-sm leading-snug text-ink-3">
           Le bouton lit seulement la page que vous avez sous les yeux. Il n'interroge jamais
           Leboncoin et ne fait rien tout seul.
         </p>

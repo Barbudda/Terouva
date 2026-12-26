@@ -37,7 +37,7 @@ const KEY_STEP = "demo_step";
 const DEMO_PROFILE: Partial<UserProfile> = {
   first_name: "Camille",
   last_name: "Martin",
-  phone: "06 12 34 56 78",
+  phone: "06 39 98 12 34",
   situation: "infirmière",
   income_monthly: 2400,
   contract_type: "CDI",
@@ -67,6 +67,8 @@ interface DemoSpec {
   furnished: 0 | 1;
   description: string;
   publisher_type: string;
+  /** Photo d'illustration (`public/guides`), servie en petit par Next. */
+  photo: string;
   /** Ancienneté de publication, en minutes, au moment où l'annonce arrive. */
   publishedMinutesAgo: number;
 }
@@ -78,6 +80,7 @@ interface DemoSpec {
 const DEMO_LISTINGS: DemoSpec[] = [
   {
     title: "2 pièces proche Part-Dieu",
+    photo: "facade-2",
     price: 930,
     surface: 38,
     rooms: 2,
@@ -91,6 +94,7 @@ const DEMO_LISTINGS: DemoSpec[] = [
   },
   {
     title: "Grand studio avec cave, Monplaisir",
+    photo: "preavis-location",
     price: 760,
     surface: 34,
     rooms: 1,
@@ -104,6 +108,7 @@ const DEMO_LISTINGS: DemoSpec[] = [
   },
   {
     title: "T2 lumineux avec balcon, Croix-Rousse",
+    photo: "etat-des-lieux",
     price: 890,
     surface: 42,
     rooms: 2,
@@ -117,6 +122,7 @@ const DEMO_LISTINGS: DemoSpec[] = [
   },
   {
     title: "T3 au dernier étage, Villeurbanne",
+    photo: "facade-3",
     price: 1080,
     surface: 61,
     rooms: 3,
@@ -130,6 +136,7 @@ const DEMO_LISTINGS: DemoSpec[] = [
   },
   {
     title: "2 pièces rénové et lumineux, Guillotière",
+    photo: "facade-4",
     price: 845,
     surface: 40,
     rooms: 2,
@@ -143,6 +150,7 @@ const DEMO_LISTINGS: DemoSpec[] = [
   },
   {
     title: "Studio meublé, Jean Macé",
+    photo: "facade-1",
     price: 640,
     surface: 28,
     rooms: 1,
@@ -285,7 +293,7 @@ export async function addNextDemoListing(): Promise<Listing | null> {
     furnished: spec.furnished,
     property_type: "Appartement",
     description: spec.description,
-    images: JSON.stringify([]),
+    images: JSON.stringify([`/_next/image?url=%2Fguides%2F${spec.photo}.jpg&w=640&q=75`]),
     publisher_name: null,
     publisher_type: spec.publisher_type,
     published_at: sqlDate(new Date(now.getTime() - spec.publishedMinutesAgo * 60_000)),

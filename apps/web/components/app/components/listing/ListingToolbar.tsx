@@ -6,6 +6,8 @@ import type { ListingStatus, SearchProfile } from "@app/types";
 import { LISTING_FILTERS } from "./format";
 
 export type SortBy = "score" | "date" | "price";
+/** Ce qu'on garde à l'écran, dit avec les mots du verdict. */
+export type Niveau = "toutes" | "regarder" | "coup";
 export type StatusFilter = ListingStatus | "all";
 
 const FILTERS: StatusFilter[] = [
@@ -26,8 +28,8 @@ interface Props {
   onStatusFilter: (s: StatusFilter) => void;
   query: string;
   onQuery: (v: string) => void;
-  minScore: number;
-  onMinScore: (v: number) => void;
+  niveau: Niveau;
+  onNiveau: (v: Niveau) => void;
   sortBy: SortBy;
   onSortBy: (v: SortBy) => void;
   searches: SearchProfile[];
@@ -44,7 +46,7 @@ export function ListingToolbar(p: Props) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-0 flex-1 basis-64">
+        <div className="relative min-w-0 flex-1 basis-[calc(100%-9rem)] sm:basis-64">
           <Search
             size={16}
             strokeWidth={1.75}
@@ -61,27 +63,27 @@ export function ListingToolbar(p: Props) {
           />
         </div>
         <Select
-          className="w-auto"
+          className="order-1 w-auto min-w-0 flex-1 basis-36 text-ellipsis sm:basis-auto sm:order-none sm:flex-none"
           aria-label="Trier les annonces"
           value={p.sortBy}
           onChange={(e) => p.onSortBy(e.target.value as SortBy)}
         >
-          <option value="score">Meilleure note d'abord</option>
-          <option value="date">Plus récentes d'abord</option>
-          <option value="price">Loyer le plus bas d'abord</option>
+          <option value="score">Les meilleures d'abord</option>
+          <option value="date">Les plus récentes d'abord</option>
+          <option value="price">Les moins chères d'abord</option>
         </Select>
-        <Input
-          type="number"
-          min={0}
-          max={100}
-          aria-label="Note minimum"
-          value={p.minScore || ""}
-          onChange={(e) => p.onMinScore(Number(e.target.value) || 0)}
-          placeholder="Note min."
-          className="w-28"
-        />
+        <Select
+          className="order-1 w-auto min-w-0 flex-1 basis-36 text-ellipsis sm:basis-auto sm:order-none sm:flex-none"
+          aria-label="Annonces à afficher"
+          value={p.niveau}
+          onChange={(e) => p.onNiveau(e.target.value as Niveau)}
+        >
+          <option value="toutes">Toutes les annonces</option>
+          <option value="regarder">Celles à regarder</option>
+          <option value="coup">Celles qui valent le coup</option>
+        </Select>
         {p.showAddButton && (
-          <Button variant="secondary" onClick={p.onAdd} className="h-10">
+          <Button variant="secondary" onClick={p.onAdd}>
             <Plus size={16} strokeWidth={1.75} aria-hidden />
             Ajouter
           </Button>
@@ -101,20 +103,20 @@ export function ListingToolbar(p: Props) {
               aria-selected={p.statusFilter === s}
               onClick={() => p.onStatusFilter(s)}
               className={cn(
-                "whitespace-nowrap border-b-2 px-2.5 py-2 text-[15px] transition-colors",
+                "min-h-11 whitespace-nowrap border-b-2 px-2.5 text-[15px] transition-colors",
                 p.statusFilter === s
                   ? "border-accent font-medium text-ink"
                   : "border-transparent text-ink-2 hover:text-ink",
               )}
             >
               {LISTING_FILTERS[s]}
-              <span className="ml-1.5 text-[13px] text-ink-3 tabular">
+              <span className="ml-1.5 text-sm text-ink-3 tabular">
                 {s === "all" ? p.total : p.counts[s]}
               </span>
             </button>
           ))}
         </div>
-        <div className="flex w-full items-center gap-2 pb-2 sm:ml-auto sm:w-auto">
+        <div className="flex w-full items-center gap-2 empty:hidden sm:ml-auto sm:pb-2 sm:w-auto">
           {p.searches.length > 1 && (
             <Select
               className="h-8 w-48 text-sm"
@@ -133,25 +135,20 @@ export function ListingToolbar(p: Props) {
           <Button
             variant="ghost"
             size="sm"
+            className="hidden sm:inline-flex"
             onClick={p.onRescoreAll}
             disabled={p.busy || !p.searches.length}
           >
-            Recalculer les notes
+            Refaire le tri
           </Button>
         </div>
       </div>
 
-      <p className="text-[13px] text-ink-3">
-        {p.shown === p.total
-          ? `${p.total} annonce${p.total > 1 ? "s" : ""}`
-          : `${p.shown} sur ${p.total} annonces`}
-        <span className="hidden md:inline">
-          {" "}
-          · touche{" "}
-          <kbd className="rounded border border-field bg-card px-1.5 font-mono text-[12px]">?</kbd>{" "}
-          pour les raccourcis clavier
-        </span>
-      </p>
+      {p.shown !== p.total && (
+        <p role="status" className="text-sm text-ink-2">
+          {p.shown} sur {p.total} annonces
+        </p>
+      )}
     </div>
   );
 }

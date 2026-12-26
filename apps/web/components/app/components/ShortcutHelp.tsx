@@ -26,7 +26,7 @@ export function ShortcutHelp({
             <h2 id="shortcut-help-title" className="display text-xl font-medium text-ink">
               Raccourcis clavier
             </h2>
-            <p className="mt-0.5 text-[13px] text-ink-3">Fermer avec Échap ou la touche ?</p>
+            <p className="mt-0.5 text-sm text-ink-3">Fermer avec Échap ou la touche ?</p>
           </div>
           <button
             onClick={onClose}
@@ -40,13 +40,13 @@ export function ShortcutHelp({
           {SHORTCUTS.map((s) => (
             <li key={s.combo} className="flex items-center justify-between gap-3 py-1">
               <span className="text-ink-2">{s.description}</span>
-              <kbd className="rounded border border-field bg-paper px-2 py-0.5 font-mono text-[13px] text-ink">
+              <kbd className="rounded border border-field bg-paper px-2 py-0.5 font-mono text-sm text-ink">
                 {s.combo}
               </kbd>
             </li>
           ))}
         </ul>
-        <p className="border-t border-rule px-5 py-3 text-[13px] text-ink-3">
+        <p className="border-t border-rule px-5 py-3 text-sm text-ink-3">
           Les raccourcis ne se déclenchent pas quand vous écrivez dans un champ.
         </p>
       </div>

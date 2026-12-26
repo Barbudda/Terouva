@@ -28,7 +28,7 @@ export default function Dossier() {
             Mes recherches
           </h2>
           <p className="mt-1 text-[15px] text-ink-2">
-            Ce que vous cherchez. Terouva s'en sert pour noter chaque annonce.
+            Ce que vous cherchez. Terouva s'en sert pour trier vos annonces.
           </p>
         </div>
         <Recherches />

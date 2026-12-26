@@ -21,7 +21,7 @@ import {
   updateListingScore,
 } from "@app/lib/db";
 import { lbcAlertEmailToListings } from "@app/lib/lbcEmail";
-import { scoreListing } from "@app/lib/scoring";
+import { lireDate, scoreListing } from "@app/lib/scoring";
 import { notifyDesktop } from "@app/lib/tauri";
 import type { Listing, ParsedListing, SearchProfile } from "@app/types";
 
@@ -86,7 +86,7 @@ async function maybeNotifyHot(
   // nouveauté). 0 = pas de limite d'âge.
   const maxAgeMin = Number((await getSetting("alert_max_age_minutes")) ?? 60);
   if (maxAgeMin > 0 && listing.published_at) {
-    const published = Date.parse(listing.published_at);
+    const published = lireDate(listing.published_at);
     if (!Number.isNaN(published) && (Date.now() - published) / 60000 > maxAgeMin) {
       return false;
     }
@@ -103,7 +103,7 @@ async function maybeNotifyHot(
     ]
       .filter(Boolean)
       .join(" • ");
-    const title = `${score}/100 · ${listing.title ?? "Annonce détectée"}`;
+    const title = listing.title ?? "Nouvelle annonce";
     await notifyDesktop({ title, body: subtitle });
   }
   return true;

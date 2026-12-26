@@ -46,7 +46,7 @@ interface Props {
 
 export function AddListingPanel(p: Props) {
   const searchSelect = (
-    <Field label="Recherche utilisée pour la note">
+    <Field label="Comparer à la recherche">
       <Select
         value={p.searchId ?? ""}
         onChange={(e) => p.onSearchIdChange(e.target.value ? Number(e.target.value) : null)}
@@ -67,7 +67,7 @@ export function AddListingPanel(p: Props) {
         <div>
           <h2 className="display text-2xl font-medium text-ink">Ajouter des annonces</h2>
           <p className="mt-1 text-[15px] text-ink-2">
-            Collez l'e-mail d'alerte envoyé par Leboncoin : Terouva en sort les annonces, les note et
+            Collez l'e-mail d'alerte envoyé par Leboncoin : Terouva en sort les annonces, les trie et
             prépare vos messages.
           </p>
         </div>
@@ -90,7 +90,7 @@ export function AddListingPanel(p: Props) {
             aria-selected={p.mode === m.id}
             onClick={() => p.onModeChange(m.id)}
             className={cn(
-              "-mb-px whitespace-nowrap border-b-2 px-2.5 py-2 text-[15px] transition-colors",
+              "-mb-px min-h-11 whitespace-nowrap border-b-2 px-2.5 text-[15px] transition-colors",
               p.mode === m.id ? "border-accent font-medium text-ink" : "border-transparent text-ink-2 hover:text-ink",
             )}
           >
@@ -133,9 +133,8 @@ export function AddListingPanel(p: Props) {
               />
             </Field>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="max-w-md text-[13px] leading-snug text-ink-3">
-                Les annonces d'un e-mail arrivent avec une note provisoire. Elle se précise quand
-                vous ouvrez l'annonce sur Leboncoin avec l'extension.
+              <p className="max-w-md text-sm leading-snug text-ink-3">
+                Un e-mail dit peu de chaque annonce : ouvrez-la sur Leboncoin avant de vous décider.
               </p>
               <Button onClick={p.onAddEmail} disabled={p.adding}>
                 {p.adding ? "Lecture de l'e-mail…" : "Ajouter les annonces"}
@@ -168,11 +167,11 @@ export function AddListingPanel(p: Props) {
                 />
               </Field>
               {searchSelect}
-              <Button onClick={p.onAddUrl} disabled={p.adding} className="h-10">
+              <Button onClick={p.onAddUrl} disabled={p.adding} >
                 {p.adding ? "Ajout…" : "Ajouter"}
               </Button>
             </div>
-            <p className="text-[13px] leading-snug text-ink-3">
+            <p className="text-sm leading-snug text-ink-3">
               L'annonce est ajoutée avec son lien. Son prix, sa surface et ses photos apparaissent
               quand l'extension la voit sur Leboncoin.
             </p>
@@ -191,7 +190,7 @@ export function AddListingPanel(p: Props) {
             </Field>
             <div className="grid gap-3 sm:grid-cols-[15rem_auto] sm:items-end sm:justify-start">
               {searchSelect}
-              <Button onClick={p.onAddBulk} disabled={p.adding} className="h-10">
+              <Button onClick={p.onAddBulk} disabled={p.adding} >
                 {p.adding ? "Ajout en cours…" : "Ajouter les liens"}
               </Button>
             </div>
@@ -203,7 +202,7 @@ export function AddListingPanel(p: Props) {
                 {p.bulkReport
                   .filter((r) => !r.ok)
                   .map((r, i) => (
-                    <p key={i} className="text-[13px] text-bad">
+                    <p key={i} className="text-sm text-bad">
                       {truncate(r.url, 60)} : {r.error}
                     </p>
                   ))}

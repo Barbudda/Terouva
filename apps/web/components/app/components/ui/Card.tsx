@@ -2,7 +2,7 @@ import { type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "@app/lib/cn";
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-md border border-rule bg-card", className)} {...rest} />;
+  return <div className={cn("rounded-xl border border-rule bg-card", className)} {...rest} />;
 }
 
 export function CardHeader({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
@@ -55,7 +55,7 @@ export function Badge({
     <span
       title={title}
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-[13px] font-medium",
+        "inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-bold",
         TONES[tone],
         className,
       )}
@@ -78,7 +78,7 @@ export function StatPill({
     <Card className="px-4 py-3">
       <div className="text-sm text-ink-3">{label}</div>
       <div className="mt-1 display text-3xl font-medium leading-none text-ink tabular">{value}</div>
-      {hint && <div className="mt-1.5 text-[13px] text-ink-3">{hint}</div>}
+      {hint && <div className="mt-1.5 text-sm text-ink-3">{hint}</div>}
     </Card>
   );
 }
@@ -94,7 +94,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-md border border-dashed border-field px-6 py-12 text-center">
+    <div className="rounded-xl border border-rule bg-card px-6 py-12 text-center">
       <p className="display text-2xl font-medium text-ink">{title}</p>
       {children && (
         <div className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink-2">{children}</div>

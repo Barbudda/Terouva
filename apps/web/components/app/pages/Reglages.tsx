@@ -114,16 +114,6 @@ export default function Reglages() {
 
   return (
     <div className="space-y-8">
-      <Section title="Extension Chrome" description="La connexion qui fait arriver les annonces toutes seules.">
-        <Card className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
-          <ExtensionStatus />
-          <Button variant="ghost" onClick={() => navigate("/surveillance")}>
-            Détails et journal
-            <ChevronRight size={16} strokeWidth={1.75} aria-hidden />
-          </Button>
-        </Card>
-      </Section>
-
       <Section title="Alertes et messages" description="Quand être prévenu, et le ton proposé par défaut.">
         <Card>
           <div className="grid gap-4 px-4 py-5 sm:grid-cols-2 sm:px-5">
@@ -140,17 +130,18 @@ export default function Reglages() {
                 <option value="pro">Professionnel</option>
               </Select>
             </Field>
-            <Field label="Me prévenir à partir de la note" hint="Sur 100. Par défaut : 70.">
-              <Input
-                type="number"
-                min={0}
-                max={100}
-                value={minScore}
+            <Field label="Me prévenir pour">
+              <Select
+                value={minScore >= 80 ? 80 : minScore >= 65 ? 70 : 45}
                 onChange={(e) => {
                   setMinScore(Number(e.target.value));
                   markDirty();
                 }}
-              />
+              >
+                <option value={80}>Celles qui valent le coup</option>
+                <option value={70}>Celles qui me correspondent bien</option>
+                <option value={45}>Toutes celles qui peuvent convenir</option>
+              </Select>
             </Field>
             <Field
               className="sm:col-span-2"
@@ -191,13 +182,13 @@ export default function Reglages() {
 
       <Section
         title="Sauvegarde"
-        description="Vos données ne sont que dans ce navigateur. Enregistrez-les dans un fichier pour les garder ou changer d'ordinateur."
+        description="Vos données ne sont que dans ce navigateur. Enregistrez-les dans un fichier pour les garder ou changer d'appareil."
       >
         <Card className="divide-y divide-rule">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
             <div>
               <p className="text-[15px] font-medium text-ink">Enregistrer mes données</p>
-              <p className="text-[13px] text-ink-3">Profil, recherches, annonces et candidatures.</p>
+              <p className="text-sm text-ink-3">Profil, recherches, annonces et candidatures.</p>
             </div>
             <Button variant="secondary" onClick={doExport}>
               Télécharger le fichier
@@ -215,7 +206,7 @@ export default function Reglages() {
                 <option value="merge">Ajouter à mes données actuelles</option>
                 <option value="replace">Remplacer toutes mes données</option>
               </Select>
-              <Button variant="secondary" disabled={importBusy} onClick={() => fileRef.current?.click()} className="h-10">
+              <Button variant="secondary" disabled={importBusy} onClick={() => fileRef.current?.click()} >
                 {importBusy ? "Import en cours…" : "Choisir le fichier"}
               </Button>
               <input
@@ -241,6 +232,16 @@ export default function Reglages() {
         </Card>
       </Section>
 
+      <Section title="Extension Chrome" description="Pas encore disponible.">
+        <Card className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
+          <ExtensionStatus />
+          <Button variant="ghost" onClick={() => navigate("/surveillance")}>
+            Détails et journal
+            <ChevronRight size={16} strokeWidth={1.75} aria-hidden />
+          </Button>
+        </Card>
+      </Section>
+
       <Section title="À propos">
         <div className="space-y-2 text-[15px] leading-relaxed text-ink-2">
           <p>
@@ -248,13 +249,13 @@ export default function Reglages() {
             Il ne fait rien à votre place : c'est toujours vous qui envoyez vos messages.
           </p>
           <p>
-            Vos données sont enregistrées dans ce navigateur, sur cet ordinateur. Aucune n'est
-            envoyée à un serveur.{" "}
+            Vos données sont enregistrées dans ce navigateur, sur cet appareil. Elles ne
+            nous sont pas transmises.{" "}
             <a href="/confidentialite" className="text-ink underline decoration-field underline-offset-4 hover:decoration-ink">
               Politique de confidentialité
             </a>
           </p>
-          <p className="text-[13px] text-ink-3">Terouva n'a aucun lien avec Leboncoin.</p>
+          <p className="text-sm text-ink-3">Terouva n'a aucun lien avec Leboncoin.</p>
         </div>
       </Section>
     </div>
