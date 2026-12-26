@@ -108,8 +108,8 @@ Celui qui ne lit que les titres doit avoir toute l'histoire, dans cet ordre :
 8. Avant de vous inscrire. *(les objections)*
 9. Terouva ouvre par vagues. Prenez place dans la prochaine. *(le prix, puis l'action)*
 
-Le corps sous chaque titre ne dit qu'une chose nouvelle, en phrases courtes. Les mentions en capitales
-annoncent la section (« En pratique »), elles ne font pas de formule.
+Le corps sous chaque titre ne dit qu'une chose nouvelle, en phrases courtes. Pas de surtitre
+au-dessus des titres ni d'italique (Hugo, 2026-12-26) : le titre se suffit.
 
 ## Relire en une passe
 
