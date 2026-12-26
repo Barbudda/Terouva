@@ -75,7 +75,6 @@ export default async function OG() {
           >
             Vaut le coup
           </div>
-          </div>
         </div>
 
         <div
