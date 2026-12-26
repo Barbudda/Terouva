@@ -468,5 +468,6 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   n° 2026-1072 du 21 novembre 2026). Sources : ANIL n° 2026-12 et fiche F1314. Relu par blog-relecteur,
   quatre corrections appliquées. Captures de l'app refaites dans quatre articles.
 - **Porte** : 1 771 tests, build Vercel, Septune production contre préversion : aucun problème nouveau.
-- **À faire** : IndexNow et demande d'indexation après la mise en ligne ; remesure Search Console
+- **En ligne** (`ecc9845`), parcours rejoués sur terouva.com, IndexNow envoyé pour neuf pages.
+- **À faire** : demande d'indexation du nouvel article dans la Search Console ; remesure Search Console
   prévue vers le 23/12, pas faite ; repasser les articles « 1er janvier 2027 » (DPE, zone tendue) début janvier.
