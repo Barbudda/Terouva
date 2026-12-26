@@ -208,6 +208,22 @@ describe("applications — COALESCE & dernier en date", () => {
     expect(app?.message_tone).toBe("warm");
   });
 
+  it("upsert garde la date d'envoi, la relance et les notes quand elles ne sont pas fournies", async () => {
+    const lid = await insertListingFromParsed(parsed("https://lbc/ad/ap3"), null);
+    await upsertApplication({
+      listing_id: lid, message: "v1", message_tone: "pro", status: "sent",
+      sent_at: "2026-12-24 15:31:00", follow_up_at: "2026-12-31 09:00:00", notes: "rappeler",
+    });
+    await upsertApplication({ listing_id: lid, message: "v2", message_tone: "pro" });
+    const garde = await getApplicationByListing(lid);
+    expect(garde).toMatchObject({
+      message: "v2", sent_at: "2026-12-24 15:31:00", follow_up_at: "2026-12-31 09:00:00", notes: "rappeler",
+    });
+    // Une valeur nulle, elle, efface bien.
+    await upsertApplication({ listing_id: lid, message: "v2", message_tone: "pro", notes: null });
+    expect((await getApplicationByListing(lid))?.notes).toBeNull();
+  });
+
   it("setApplicationStatus conserve sent_at si non fourni (COALESCE)", async () => {
     const lid = await insertListingFromParsed(parsed("https://lbc/ad/ap2"), null);
     const aid = await upsertApplication({ listing_id: lid, message: "m", message_tone: "pro", sent_at: "2026-06-01 10:00:00" });

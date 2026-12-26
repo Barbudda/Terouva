@@ -381,9 +381,11 @@ export async function upsertApplication(a: {
       message: a.message,
       message_tone: a.message_tone,
       status: a.status ?? existing.status, // COALESCE(?, status)
-      sent_at: a.sent_at ?? null,
-      follow_up_at: a.follow_up_at ?? null,
-      notes: a.notes ?? null,
+      // Champ absent : on garde ce qu'on savait. Sinon, recopier un message
+      // déjà envoyé effaçait sa date d'envoi.
+      sent_at: a.sent_at === undefined ? existing.sent_at : a.sent_at,
+      follow_up_at: a.follow_up_at === undefined ? existing.follow_up_at : a.follow_up_at,
+      notes: a.notes === undefined ? existing.notes : a.notes,
       updated_at: t,
     });
     return existing.id;
