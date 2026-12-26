@@ -90,9 +90,9 @@ export default article({
       fait: "La hausse entre deux locataires reste limitée en zone tendue",
       valeur: "du 1er août 2026 au 31 juillet 2027",
       source: "https://www.service-public.gouv.fr/particuliers/actualites/A17566",
-      titreSource: "Service-public.gouv.fr · Encadrement de l'évolution des loyers reconduit",
-      releveLe: "2026-11-04",
-      citation: "le plafonnement des hausses est prolongé jusqu'au 31 juillet 2027",
+      titreSource: "Service-public.gouv.fr · Encadrement des loyers : le plafonnement des hausses est prolongé jusqu'au 31 juillet 2027",
+      releveLe: "2026-12-26",
+      citation: "Le décret du 20 juillet 2026 reconduit ce dispositif",
     },
   ],
   corps: `
