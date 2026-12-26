@@ -76,13 +76,13 @@ et ses sous-agents installés par `/bonds pole <id>` :
 | Pôle | Chef | État |
 |---|---|---|
 | SEO & GEO | `/pole-seo-geo`, dix-sept agents `seo-*` / `geo-*` / `blog-*`, contexte dans `docs/seo/` | installé |
-| CTO & Commerce | à créer dans BONDS sur le modèle de `pole-seo-geo` | session à part |
+| CTO & Commerce | `/pole-cto-commerce`, quatre agents `commerce-*`, message de référence dans `docs/commerce/MESSAGE.md` | installé |
 | Design | `/pole-design`, une session par zone du site, brief commun dans `docs/design/BRIEF.md` | installé le 2026-11-05 |
 
 Décisions qui valent pour tous les pôles :
-- **Modèle économique** : freemium avec clé de licence (base gratuite, fonctions avancées payantes,
-  compatible local-first). Paliers et prix à fixer par le pôle CTO & Commerce ; `llms.txt` annonce
-  encore « abonnement autour de 12 € par mois » et sera aligné quand ils le seront.
+- **Modèle économique** : abonnement, prix fixé par Hugo le 2026-12-09. Montants et remise de la liste
+  d'attente : `TARIF` dans `apps/web/lib/content.ts`, seule source ; la règle d'affichage est dans
+  `docs/commerce/MESSAGE.md`, « Le prix ». L'ancien « freemium, base gratuite » est abandonné.
 - **Leboncoin d'abord** : pas d'autre site d'annonces avant le lancement sur Leboncoin.
 - **Pôle SEO & GEO : le site web seulement** (Hugo, 2026-11-04 au soir). On ne travaille pas sur
   l'extension ; l'objectif est la visibilité du site, d'abord par un blog en volume (voir
