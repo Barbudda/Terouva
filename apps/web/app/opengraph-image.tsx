@@ -40,7 +40,7 @@ export default async function OG() {
             <div
               style={{
                 fontFamily: "Fraunces",
-                fontSize: "80px",
+                fontSize: "72px",
                 lineHeight: 0.98,
                 letterSpacing: "-0.025em",
                 maxWidth: "860px",
