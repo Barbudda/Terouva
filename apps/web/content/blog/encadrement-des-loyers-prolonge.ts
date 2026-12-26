@@ -63,7 +63,7 @@ export default article({
       citation: "ce délai est réduit à un an, à compter du jour où le titulaire du droit a connu ou aurait dû connaître les faits",
     },
     {
-      fait: "Les nouveaux délais valent aussi pour les baux déjà signés",
+      fait: "Les nouveaux délais valent aussi pour les baux en cours, sans rouvrir un délai déjà expiré",
       valeur: "applicables aux contrats en cours",
       source: ANIL,
       titreSource: TITRE_ANIL,
@@ -97,9 +97,11 @@ export default article({
   ],
   corps: `
 ## L'encadrement des loyers est-il prolongé ? {#prolonge}
-Oui. La loi du 21 novembre 2026, parue au Journal officiel le 22, prolonge le plafonnement des loyers jusqu'au 24 novembre 2028. Il devait s'arrêter le 24 novembre 2026. Les règles de calcul restent les mêmes : à la signature, le loyer ne peut pas dépasser le loyer de référence majoré, fixé par le préfet.
+Oui. La loi du 21 novembre 2026, parue au Journal officiel le 22, prolonge le plafonnement des loyers jusqu'au 24 novembre 2028. Il devait s'arrêter en 2026. Le calcul reste le même : à la signature, le loyer de base, hors charges, ne peut pas dépasser le loyer de référence majoré, fixé par le préfet. Un complément de loyer peut s'y ajouter, sous conditions.
 
-Un bail signé après le 24 novembre 2026 dans une ville concernée est donc plafonné comme avant. Si on vous dit que « l'encadrement est terminé », c'est faux.
+Un bail signé après le 24 novembre 2026 dans une ville concernée suit donc les mêmes règles qu'avant. Si on vous dit que « l'encadrement est terminé », c'est faux.
+
+Le plafond vaut pour une résidence principale ou un bail mobilité. Il ne s'applique pas aux HLM, aux logements conventionnés par l'Anah ou soumis à la loi de 1948, aux meublés de tourisme, aux sous-locations, ni aux meublés d'une résidence avec services.
 
 ## Dans quelles villes le loyer est-il plafonné ? {#villes}
 Dans neuf territoires, les mêmes qu'avant la loi, car aucune nouvelle ville ne peut s'ajouter. La loi permet en revanche à ces collectivités de demander à en sortir avant 2028, en tout ou en partie. Avant de compter sur le plafond, vérifiez donc que votre commune est toujours dans la liste officielle.
@@ -111,7 +113,7 @@ Dans neuf territoires, les mêmes qu'avant la loi, car aucune nouvelle ville ne 
 - Lyon et Villeurbanne ;
 - Bordeaux ;
 - Montpellier ;
-- Grenoble et une partie de sa métropole ;
+- une partie de Grenoble et de sa métropole : vérifiez l'adresse ;
 - une partie du Pays basque.
 
 La liste à jour, commune par commune, est sur la [fiche de Service-public](${F1314}).
@@ -119,7 +121,7 @@ La liste à jour, commune par commune, est sur la [fiche de Service-public](${F1
 ## Comment vérifier le loyer d'une annonce ? {#verifier}
 Regardez d'abord l'annonce : dans une ville plafonnée, elle doit afficher le loyer de référence, le loyer de référence majoré et, s'il y en a un, le complément de loyer. Comparez ensuite avec le simulateur officiel de la ville. Il demande l'adresse, le nombre de pièces, l'époque de construction et si le logement est meublé.
 
-Comparez toujours le loyer hors charges. À Paris, le simulateur est celui de la [Ville de Paris](https://teleservices.paris.fr/encadrementdesloyers/) ; la fiche de Service-public donne les autres.
+Comparez toujours le loyer de base, hors charges et hors complément, et vérifiez que les montants du simulateur couvrent la date de votre bail. À Paris, le simulateur est celui de la [Ville de Paris](https://teleservices.paris.fr/encadrementdesloyers/) ; la fiche de Service-public donne les autres.
 
 Une annonce sans ces montants n'est pas forcément une mauvaise affaire, mais elle mérite une question avant la visite. Le guide pour [répondre à une annonce](/guides/repondre-a-une-annonce-de-location) aide à la poser sans perdre votre place.
 
@@ -128,7 +130,7 @@ Un an dans les deux cas, mais le départ n'est pas le même. Pour un complément
 
 Avant la loi, vous n'aviez que trois mois pour un complément de loyer. Pour le loyer de base, on retenait trois ans : ce délai-là raccourcit.
 
-Ces délais s'appliquent aussi aux baux déjà signés. Si le vôtre date d'avant la loi, le calcul dépend de sa date : faites-le confirmer par l'agence d'information sur le logement de votre département (ADIL), dont le conseil est gratuit.
+Ces délais s'appliquent aussi aux baux en cours, mais ils ne rouvrent pas un délai déjà expiré : si vos trois mois pour contester un complément de loyer étaient passés avant la loi, il est trop tard. Pour le loyer de base d'un bail plus ancien, faites confirmer votre date limite par l'agence d'information sur le logement de votre département (ADIL), dont le conseil est gratuit.
 
 ## Que faire si votre loyer dépasse le plafond ? {#contester}
 Écrivez d'abord au propriétaire, montants à l'appui. Sans accord, saisissez la commission départementale de conciliation, gratuitement. Pour le loyer de base, cette saisine met le délai d'un an en pause jusqu'à son avis. Si le désaccord continue, le juge des contentieux de la protection peut baisser le loyer et faire rembourser le trop-payé.
