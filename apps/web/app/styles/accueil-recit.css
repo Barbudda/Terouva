@@ -129,7 +129,7 @@
 .ruban-annonce-site {
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-action); /* sur panneau #142137 : 6,9:1 */
+  color: var(--color-action); /* sur panneau #142137 : 5,9:1 */
 }
 .ruban-annonce-titre {
   font-size: 1rem;

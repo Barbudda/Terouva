@@ -38,6 +38,7 @@
 }
 [data-site="studapart"] {
   --site: #36417d; /* bleu nuit Studapart ; blanc dessus : 9,6:1 */
+  --tuile: #fff; /* son icône est du même bleu, sans fond : sur bleu, on n'en voyait que le sourire */
   --site-mot: #fff;
 }
 [data-site="cartedescolocs"] {
@@ -91,7 +92,7 @@
   max-width: 6.5rem;
   aspect-ratio: 1;
   border-radius: 22%;
-  background: var(--site);
+  background: var(--tuile, var(--site));
   box-shadow: 0 10px 24px -14px rgb(23 24 26 / 0.45);
 }
 .plateformes-icone {
