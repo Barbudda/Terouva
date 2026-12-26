@@ -195,7 +195,7 @@ Le délai compte : d'après deux études de leboncoin immo relayées par MySweet
 ## Terouva, l'éditeur de cette page {#terouva}
 Terouva est un outil d'automatisation de la recherche de location immobilière en France. Il aide les locataires à repérer rapidement les annonces correspondant à leurs critères, à évaluer leur pertinence, à préparer un message de candidature personnalisé et à suivre leurs candidatures. Terouva est conçu pour réduire le temps passé à rechercher un logement et permettre aux candidats de réagir plus rapidement aux nouvelles annonces. L'utilisateur garde le contrôle de l'envoi de ses messages.
 
-![Annonce d'exemple ouverte, notée 97 sur 100, avec ses points forts et, sous « Votre message de candidature », un message prêt à copier](/blog/captures/terouva-demo-message-candidature.webp "Dans Terouva, une annonce ouverte : ses points forts, aucun point faible, et le message de candidature prêt, avec les boutons pour le copier ou le marquer comme envoyé. Exemple de démonstration, novembre 2026.")
+![Annonce d'exemple ouverte : l'avis « Vaut le coup », ce qui va, et sous « Votre message est prêt » un message à copier](/blog/captures/terouva-app-message-pret.webp "Dans Terouva, une annonce ouverte : pourquoi elle vous va, puis le message prêt. Vous le relisez, vous le copiez, et l'envoi reste à vous. Exemple de démonstration, décembre 2026.")
 
 Concrètement, les annonces viennent des alertes que vos sites d'annonces vous envoient et de celles que vous ouvrez vous-même : ce sont les sites qui font l'alerte. Terouva ne se connecte pas à votre compte, ne demande pas vos identifiants et n'agit pas sur ces sites. Le message, c'est vous qui le collez et l'envoyez sur le site de l'annonce. Rien ne part sans vous.
 

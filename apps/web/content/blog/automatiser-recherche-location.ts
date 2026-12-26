@@ -123,19 +123,19 @@ En décidant une fois pour toutes ce qui vous fait renoncer, puis en appliquant 
 
 C'est l'étape qui prend le plus de temps quand les alertes sont bien réglées, car la plupart des annonces reçues ne vont pas. Écrivez votre grille avant de commencer, en séparant l'indispensable du souhaité, et tenez-vous-y. Une annonce qui ne coche pas l'indispensable ne mérite pas d'être ouverte deux fois.
 
-![Six annonces d'exemple à Lyon et Villeurbanne, notées sur 100 et étiquetées de « À contacter vite » à « Peu adaptée »](/blog/captures/terouva-demo-annonces-triees.webp "Dans Terouva, les annonces triées par note. Sur les deux mieux notées, un bouton copie le message et ouvre l'annonce ; l'envoi reste à vous. Exemple de démonstration, novembre 2026.")
+![Annonces d'exemple à Lyon, chacune avec un avis court : « Vaut le coup », « Candidature envoyée » ou « Trop petit »](/blog/captures/terouva-app-annonces-triees.webp "Dans Terouva, les meilleures annonces d'abord, avec un avis en deux mots sur chacune. Exemple de démonstration, décembre 2026.")
 
 ## Étape 3 : peut-on préparer le message de candidature à l'avance ? {#message}
 Oui, et c'est ce qui fait gagner le plus. Un message écrit une fois, avec votre situation, votre revenu, votre garant et vos disponibilités, ne demande qu'une phrase à changer pour chaque logement. Selon une enquête de Leboncoin Immo relayée par MySweetImmo, 3,7 candidatures sur dix seulement sont complètes à la réception : un message complet se remarque.
 
-![Annonce d'exemple ouverte, notée 97 sur 100, avec ses points forts et, sous « Votre message de candidature », un message prêt à copier](/blog/captures/terouva-demo-message-candidature.webp "Dans Terouva, une annonce ouverte : ses points forts, aucun point faible, et le message de candidature prêt, avec les boutons pour le copier ou le marquer comme envoyé. Exemple de démonstration, novembre 2026.")
+![Annonce d'exemple ouverte : l'avis « Vaut le coup », ce qui va, et sous « Votre message est prêt » un message à copier](/blog/captures/terouva-app-message-pret.webp "Dans Terouva, une annonce ouverte : pourquoi elle vous va, puis le message prêt. Vous le relisez, vous le copiez, et l'envoi reste à vous. Exemple de démonstration, décembre 2026.")
 
 Le [générateur de message de candidature](/outils/message-de-candidature) le rédige avec vous, gratuitement et sans inscription. Le dossier suit le même principe : un seul lien, préparé avant la première alerte, avec les pièces de la [liste officielle](/guides/dossier-de-location).
 
 ## Étape 4 : comment suivre ses candidatures quand on en envoie beaucoup ? {#suivi}
 Avec une liste tenue à jour à chaque envoi : l'adresse, la date, la réponse, la date de visite et votre ordre de préférence. Un tableur suffit, et un outil peut la remplir pour vous à partir des annonces auxquelles vous avez répondu. Quand un propriétaire propose la signature, vous savez en une minute si vous acceptez ou si vous attendez une autre réponse.
 
-![Page « Mes candidatures » de Terouva : deux candidatures d'exemple, l'une « Envoyée », l'autre « Réponse reçue », avec leur date d'envoi](/blog/captures/terouva-demo-suivi-candidatures.webp "Dans Terouva, le suivi des candidatures : chacune garde sa date d'envoi et son état, que vous mettez à jour vous-même. Exemple de démonstration, novembre 2026.")
+![Page « Mes candidatures » de Terouva : deux candidatures d'exemple, l'une « Envoyée », l'autre « Réponse reçue », avec leur date d'envoi](/blog/captures/terouva-app-suivi-candidatures.webp "Dans Terouva, le suivi des candidatures : chacune garde sa date d'envoi et son état, que vous mettez à jour vous-même. Exemple de démonstration, décembre 2026.")
 
 Ce que vous pouvez promettre ou non pendant que plusieurs candidatures sont en cours est expliqué dans l'article sur les [candidatures en même temps](/blog/plusieurs-candidatures-location-en-meme-temps).
 
