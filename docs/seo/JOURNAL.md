@@ -493,4 +493,6 @@ fêtes : des indices, pas des preuves.
   un clic. Description de changer de garant : 55 / 12,2 → 67 / 19,1.
 - **Nouvelle requête** : « dossier locataire leboncoin », 68 impressions, position 80,7.
 - **Indexation demandée** pour `/blog/encadrement-des-loyers-prolonge` (inconnue de Google avant).
+- **Ancien titre rétabli** (accord d'Hugo, `192968c`, en ligne le 26/12) pour l'acte de cautionnement :
+  « Garant loin : signer l'acte de caution à distance ». La description du 9/12 reste. IndexNow envoyé.
 - **Prochaine mesure** vers le 12/01/2027, hors fêtes, mêmes fenêtres de 15 jours.
