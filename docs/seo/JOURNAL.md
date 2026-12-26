@@ -459,3 +459,14 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   « garant en ligne » arrive sur l'article retitré. Relu par blog-relecteur (deux faits ajoutés).
   Règle de l'article 22 (pas de dépôt si loyer payé d'avance plus de deux mois) non citée : Légifrance
   bloque la lecture automatique, à relever à la main avant de l'écrire. IndexNow HTTP 200.
+
+## 2026-12-26 : passe « standards Opus 5.6 » (app, encadrement des loyers)
+
+- **App `/app`** : même fenêtre que l'accueil, verdict en deux mots au lieu de la note sur 100. Deux
+  défauts corrigés avec test : âge des annonces faux d'une à deux heures, date d'envoi effacée.
+- **Blog** : `/blog/encadrement-des-loyers-prolonge` remplace le brouillon qui attendait le vote (loi
+  n° 2026-1072 du 21 novembre 2026). Sources : ANIL n° 2026-12 et fiche F1314. Relu par blog-relecteur,
+  quatre corrections appliquées. Captures de l'app refaites dans quatre articles.
+- **Porte** : 1 771 tests, build Vercel, Septune production contre préversion : aucun problème nouveau.
+- **À faire** : IndexNow et demande d'indexation après la mise en ligne ; remesure Search Console
+  prévue vers le 23/12, pas faite ; repasser les articles « 1er janvier 2027 » (DPE, zone tendue) début janvier.
