@@ -30,7 +30,7 @@ export default function Cgu() {
           Conditions générales d&apos;utilisation
         </h1>
         <p className="mt-3 text-sm text-ink-3">
-          Mise à jour le 9 décembre 2026. Elles s&apos;appliquent au site terouva.com, à ses outils
+          Mise à jour le 26 décembre 2026. Elles s&apos;appliquent au site terouva.com, à ses outils
           gratuits et à sa liste d&apos;attente.
         </p>
 
@@ -55,8 +55,8 @@ export default function Cgu() {
 
         <Section title="Les outils gratuits">
           <p>
-            La checklist de dossier et le générateur de message sont gratuits, sans compte et sans
-            limite d&apos;utilisation. Ils fonctionnent entièrement dans votre navigateur :
+            La checklist de dossier, le générateur de message et le calculateur de loyer sont
+            gratuits, sans compte et sans limite d&apos;utilisation. Ils fonctionnent entièrement dans votre navigateur :
             aucune des informations saisies n&apos;est envoyée ni conservée.
           </p>
           <p>
@@ -211,8 +211,7 @@ export default function Cgu() {
             .
           </p>
           <p>
-            Un consommateur peut recourir gratuitement à un médiateur de la consommation, ou saisir
-            la plateforme de règlement en ligne des litiges de la Commission européenne. À défaut
+            Un consommateur peut recourir gratuitement à un médiateur de la consommation. À défaut
             d&apos;accord, les tribunaux français sont compétents.
           </p>
         </Section>

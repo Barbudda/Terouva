@@ -34,7 +34,7 @@ export default function Confidentialite() {
           Politique de confidentialité
         </h1>
         <p className="mt-3 text-sm text-ink-3">
-          Mise à jour en novembre 2026. Elle s'applique au site Terouva, à
+          Mise à jour le 26 décembre 2026. Elle s'applique au site Terouva, à
           l'application et à l'extension de navigateur.
         </p>
 
@@ -130,7 +130,8 @@ export default function Confidentialite() {
             Pour construire un lien de recherche Leboncoin à partir de vos
             critères, le <strong className="text-ink">nom de votre
             ville</strong> est envoyé à l'annuaire d'adresses public de l'État
-            français (api-adresse.data.gouv.fr), afin d'obtenir des coordonnées.
+            français (data.geopf.fr ou api-adresse.data.gouv.fr), afin d'obtenir
+            des coordonnées.
             Aucune autre information n'est transmise, et cet appel ne contient rien
             qui permette de vous identifier.
           </p>

@@ -60,14 +60,14 @@ d'attente prévient de l'ouverture.
 Prix : ${TARIF.premierMois} le premier mois, puis ${TARIF.parMois} par mois. Les inscrits
 de la liste d'attente paient ${TARIF.remise} de moins sur leurs trois premiers mois
 (${TARIF.premierMoisRemise} le premier, ${TARIF.parMoisRemise} les deux suivants). Les outils de ce site (générateur de
-message, checklist de dossier) restent gratuits et sans inscription.
+message, checklist de dossier, calculateur de loyer) restent gratuits et sans inscription.
 
 ## Ce que Terouva ne fait pas
 
 - Il ne consulte pas les sites d'annonces à la place de l'utilisateur et ne les requête jamais.
 - Il n'envoie aucun message automatiquement : l'humain relit, colle et envoie lui-même.
 - Il ne demande ni compte ni mot de passe de site d'annonces.
-- Il n'a aucun lien avec Leboncoin.
+- Il n'a aucun lien avec Leboncoin ni avec un autre site d'annonces.
 
 ## Outils gratuits, sans inscription
 
