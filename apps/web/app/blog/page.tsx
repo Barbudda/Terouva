@@ -103,7 +103,7 @@ export default function Blog() {
       <main className="pb-16">
         <div className="cadre pt-10 md:pt-20">
           <h1 className="titre max-w-[16ch] text-[clamp(3rem,1.6rem+5.4vw,6rem)] text-ink">
-            Les questions qu&apos;on se pose <em className="font-normal italic text-accent-ink">avant de signer.</em>
+            Les questions qu&apos;on se pose <span className="text-accent-ink">avant de signer.</span>
           </h1>
           <p className="mt-8 max-w-[38rem] text-[1.1875rem] leading-relaxed text-ink-2">
             Un cas précis, une réponse nette : ce que le propriétaire peut demander, ce qu&apos;il ne

@@ -47,7 +47,6 @@ export function Problem() {
   return (
     <section id="gains" aria-labelledby="gains-titre" className="temps scroll-mt-20">
       <div className="cadre temps-corps">
-        <p className="etiquette-section">{PROBLEM.eyebrow}</p>
         <h2 id="gains-titre" className="temps-titre">
           <span className="temps-chiffre">
             {CHIFFRE}

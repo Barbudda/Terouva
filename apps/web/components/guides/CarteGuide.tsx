@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RUBRIQUES, type Guide } from "@/components/guides/CadreGuide";
+import type { Guide } from "@/components/guides/CadreGuide";
 import { Vignette, motifDe } from "@/components/visuels/Vignette";
 
 /**
@@ -19,8 +19,7 @@ export function CarteGuide({ guide: g }: { guide: Guide }) {
         <Vignette motif={motifDe(g.chemin, g.etape)} graine={g.chemin} />
       </span>
       <span className="flex flex-1 flex-col p-5">
-        <span className="champ text-accent-ink">{RUBRIQUES[g.etape]}</span>
-        <span className="mt-2 text-[17px] leading-snug font-medium text-ink">{g.titreSeo}</span>
+        <span className="text-[17px] leading-snug font-medium text-ink">{g.titreSeo}</span>
         <span className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-ink-2">{g.description}</span>
         <span className="champ mt-auto pt-4 text-ink-3">{g.lecture} min de lecture</span>
       </span>

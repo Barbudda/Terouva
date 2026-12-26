@@ -54,7 +54,6 @@ export function Etapes() {
       <div className="cadre">
         <TitreSection
           id="etapes-titre"
-          etiquette="Ce que fait Terouva"
           titre="De l'alerte à votre réponse,"
           accent="sans y passer la soirée."
         />

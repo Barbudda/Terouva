@@ -137,8 +137,7 @@ export function CadreGuide({ guide, children }: { guide: Guide; children: React.
 
       <main className="pb-16">
         <header className="cadre pt-8 md:pt-14">
-          <div className="flex items-center justify-between gap-4">
-            <p className="champ text-accent-ink">{RUBRIQUES[guide.etape]}</p>
+          <div className="flex items-center">
             <Link
               href="/guides"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rule-fort bg-card px-4 text-[14px] text-ink transition-colors duration-200 hover:border-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink"

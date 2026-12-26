@@ -80,7 +80,7 @@ export default function Guides() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h1 className="titre text-[clamp(3rem,1.6rem+5.4vw,6rem)] text-ink">
-                Louez en connaissant <em className="font-normal italic text-accent-ink">vos droits.</em>
+                Louez en connaissant <span className="text-accent-ink">vos droits.</span>
               </h1>
               <p className="mt-8 max-w-[36rem] text-[1.1875rem] leading-relaxed text-ink-2">
                 Le dossier, le garant, la caution, l&apos;état des lieux, le préavis : des{" "}
@@ -102,8 +102,7 @@ export default function Guides() {
           </div>
 
           <section aria-labelledby="outils" className="mt-24">
-            <p className="champ text-accent-ink">Outils gratuits</p>
-            <h2 id="outils" className="titre titre--petit mt-3 text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-ink">
+            <h2 id="outils" className="titre titre--petit text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-ink">
               Préparez votre candidature pendant votre lecture
             </h2>
             <p className="mt-3 max-w-[40rem] leading-relaxed text-ink-2">
