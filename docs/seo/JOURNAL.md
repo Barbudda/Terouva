@@ -469,5 +469,28 @@ dépôt de garantie 17 (47) ; dossier 14 (34) ; état des lieux 13 (36) ; Visale
   quatre corrections appliquées. Captures de l'app refaites dans quatre articles.
 - **Porte** : 1 771 tests, build Vercel, Septune production contre préversion : aucun problème nouveau.
 - **En ligne** (`ecc9845`), parcours rejoués sur terouva.com, IndexNow envoyé pour neuf pages.
-- **À faire** : demande d'indexation du nouvel article dans la Search Console ; remesure Search Console
-  prévue vers le 23/12, pas faite ; repasser les articles « 1er janvier 2027 » (DPE, zone tendue) début janvier.
+- **À faire** : repasser les articles « 1er janvier 2027 » (DPE, zone tendue) début janvier.
+
+## 2026-12-26 (soir) : remesure Search Console
+
+Deux fenêtres de 15 jours : avant = 25/11 au 9/12, après = 10/12 au 24/12. Petits volumes et période de
+fêtes : des indices, pas des preuves.
+
+- **Site** : clics 30 → 24, impressions 2 900 → 3 170, position 19,4 → 18,2. Total depuis le 11/10 :
+  98 clics, 10 600 impressions, position 17,4 (le 9/12 : 70 clics, 6 990, 17,1).
+- **Indexation** : 92 → 132 pages dans l'index, 59 → 21 hors index (3 redirections, 12 explorées non
+  indexées, 6 détectées). Vraies pages explorées non indexées : `trouver-un-appartement-rapidement`,
+  `location-appartement-pour-stage`, `louer-en-apprentissage-alternance`. Détectées : clauses abusives,
+  logement décent, retraité, épargne, loyer en espèces, travaux promis.
+- **Les quatre pages outil demandées le 9/12 reçoivent des impressions** : alerte 0 → 43 (pos. 16,4), Jinka
+  0 → 43 (19,7), automatiser 3 (8,7), chasseur 1. Mais `meilleures-applications` 54 (29,8) → 1.
+- **Question en H2** : « combien de temps entre la visite et la signature du bail » 8,2 → 3,8, premier
+  clic ; « bonjour je suis intéressé… » 8,6 → 5,6 ; garant de plusieurs 124 / 7,9 → 243 / 7,1, un clic ;
+  question AAH 10,3 → 7,3 ; à quel âge louer 105 → 74, position égale (6,5).
+- **Titres changés le 9/12 : pas de gain.** Acte de cautionnement 95 / 27,5 → 52 / 45,0 (« signature
+  électronique » 30,6 → 47,4 ; « en ligne » 35,8 → 86,0) ; prorata 129 / 27,7 → 32 / 22,8 ; bail non écrit
+  38 / 48,5 → 13 / 69,1 ; revenu du garant 54 / 10,0 → 21 / 8,2 ; bail en couple 68 / 27,4 → 54 / 28,3,
+  un clic. Description de changer de garant : 55 / 12,2 → 67 / 19,1.
+- **Nouvelle requête** : « dossier locataire leboncoin », 68 impressions, position 80,7.
+- **Indexation demandée** pour `/blog/encadrement-des-loyers-prolonge` (inconnue de Google avant).
+- **Prochaine mesure** vers le 12/01/2027, hors fêtes, mêmes fenêtres de 15 jours.
