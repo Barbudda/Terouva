@@ -172,7 +172,7 @@ export function GenerateurMessage() {
             label="Téléphone"
             value={champs.telephone}
             onChange={set("telephone")}
-            placeholder="06 12 34 56 78"
+            placeholder="06 39 98 12 34"
             type="tel"
           />
           <Champ

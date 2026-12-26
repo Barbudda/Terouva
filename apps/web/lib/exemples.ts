@@ -107,8 +107,13 @@ export type MessageExemple = {
  *
  * Aucun ne récite l'annonce : ni surface, ni prix, ni quartier, ni code postal.
  * Chacun donne en revanche ce avec quoi un bailleur trie avant la visite : la
- * situation, les ressources, le garant, le nombre d'occupants, la date
- * d'emménagement, la durée envisagée et des créneaux de visite précis.
+ * situation, les ressources, le garant, le nombre d'occupants, la durée
+ * envisagée et des créneaux de visite précis. Pas de date d'emménagement : le
+ * générateur l'omet quand le profil n'en donne pas, et une date écrite ici se
+ * périme (fin décembre, l'accueil proposait encore d'emménager le 15 novembre).
+ *
+ * Les numéros sont pris dans 06 39 98 XX XX, la tranche que l'Arcep réserve aux
+ * œuvres de fiction : aucun ne peut être celui de quelqu'un.
  */
 export const MESSAGES: MessageExemple[] = [
   {
@@ -118,7 +123,7 @@ export const MESSAGES: MessageExemple[] = [
     note: 97,
     ton: "Direct",
     texte:
-      "Bonjour,\n\nVotre annonce m'intéresse beaucoup, en particulier pour le balcon.\n\nJe suis infirmière en CDI. Mon revenu net est de 2 400 € par mois et je bénéficie de la garantie Visale. Mon dossier est complet.\n\nJe serais la seule personne à y vivre, et je peux emménager à partir du 1er décembre. Je cherche à m'installer durablement.\n\nPour la visite, je suis disponible en semaine après 18 h ou le samedi.\n\nCordialement,\nCamille Martin\n06 12 34 56 78",
+      "Bonjour,\n\nVotre annonce m'intéresse beaucoup, en particulier pour le balcon.\n\nJe suis infirmière en CDI. Mon revenu net est de 2 400 € par mois et je bénéficie de la garantie Visale. Mon dossier est complet.\n\nJe serais la seule personne à y vivre. Je cherche à m'installer durablement.\n\nPour la visite, je suis disponible en semaine après 18 h ou le samedi.\n\nCordialement,\nCamille Martin\n06 39 98 12 34",
   },
   {
     annonce: "2 pièces rénové",
@@ -127,7 +132,7 @@ export const MESSAGES: MessageExemple[] = [
     note: 96,
     ton: "Chaleureux",
     texte:
-      "Bonjour,\n\nJe viens de voir votre annonce et elle me plaît beaucoup, en particulier pour le calme.\n\nJe suis Yanis Benali, développeur en CDI, avec un revenu net de 3 100 € par mois. J'ai un garant : mes parents. Tous mes justificatifs sont prêts.\n\nNous serions 2 à y vivre, et nous pouvons emménager à partir du 15 novembre. Nous cherchons à nous installer pour au moins trois ans.\n\nPour la visite, je suis disponible le soir et le week-end.\n\nBien à vous,\nYanis Benali\n07 55 21 09 44",
+      "Bonjour,\n\nJe viens de voir votre annonce et elle me plaît beaucoup, en particulier pour le calme.\n\nJe suis Yanis Benali, développeur en CDI, avec un revenu net de 3 100 € par mois. J'ai un garant : mes parents. Tous mes justificatifs sont prêts.\n\nNous serions 2 à y vivre. Nous cherchons à nous installer pour au moins trois ans.\n\nPour la visite, je suis disponible le soir et le week-end.\n\nBien à vous,\nYanis Benali\n06 39 98 21 09",
   },
   {
     annonce: "2 pièces proche Part-Dieu",
@@ -136,7 +141,7 @@ export const MESSAGES: MessageExemple[] = [
     note: 66,
     ton: "Professionnel",
     texte:
-      "Madame, Monsieur,\n\nJe me permets de vous contacter au sujet de votre annonce, en particulier pour la rénovation.\n\nJe suis Awa Diop, ingénieure en CDI. Mon revenu net mensuel est de 3 600 €. Je bénéficie de la garantie Visale. L'ensemble des justificatifs (pièce d'identité, contrat de travail, bulletins de salaire, avis d'imposition) est prêt à vous être transmis.\n\nJe serais la seule personne à y vivre, et je peux emménager à partir du 5 janvier. Je cherche à m'installer durablement.\n\nPour la visite, je suis disponible en journée, du lundi au vendredi.\n\nCordialement,\nAwa Diop\n06 78 90 12 34\nawa.diop@exemple.fr",
+      "Madame, Monsieur,\n\nJe me permets de vous contacter au sujet de votre annonce, en particulier pour la rénovation.\n\nJe suis Awa Diop, ingénieure en CDI. Mon revenu net mensuel est de 3 600 €. Je bénéficie de la garantie Visale. L'ensemble des justificatifs (pièce d'identité, contrat de travail, bulletins de salaire, avis d'imposition) est prêt à vous être transmis.\n\nJe serais la seule personne à y vivre. Je cherche à m'installer durablement.\n\nPour la visite, je suis disponible en journée, du lundi au vendredi.\n\nCordialement,\nAwa Diop\n06 39 98 47 15\nawa.diop@exemple.fr",
   },
   {
     annonce: "T3 au dernier étage",
@@ -145,7 +150,7 @@ export const MESSAGES: MessageExemple[] = [
     note: 1,
     ton: "Direct",
     texte:
-      "Bonjour,\n\nVotre annonce m'intéresse beaucoup, en particulier pour la terrasse.\n\nJe suis étudiant en alternance, avec un revenu net de 1 250 € par mois. J'ai un garant : mes parents. Tous mes justificatifs sont prêts.\n\nJe serais la seule personne à y vivre, et je peux emménager à partir du 2 novembre. Je cherche à m'installer pour au moins deux ans.\n\nPour la visite, je suis disponible le mercredi et le week-end.\n\nCordialement,\nLucas Deniel\n06 44 33 22 11",
+      "Bonjour,\n\nVotre annonce m'intéresse beaucoup, en particulier pour la terrasse.\n\nJe suis étudiant en alternance, avec un revenu net de 1 250 € par mois. J'ai un garant : mes parents. Tous mes justificatifs sont prêts.\n\nJe serais la seule personne à y vivre. Je cherche à m'installer pour au moins deux ans.\n\nPour la visite, je suis disponible le mercredi et le week-end.\n\nCordialement,\nLucas Deniel\n06 39 98 33 22",
   },
   {
     annonce: "Grand studio avec cave",
@@ -154,7 +159,7 @@ export const MESSAGES: MessageExemple[] = [
     note: 47,
     ton: "Chaleureux",
     texte:
-      "Bonjour,\n\nJe viens de voir votre annonce et elle me plaît beaucoup, en particulier pour le cachet.\n\nJe cherche un logement calme pour préparer l'agrégation.\n\nJe suis Inès Mercier, professeure, fonctionnaire. Je gagne 2 250 € net par mois. Je bénéficie de la garantie Visale, et mon dossier est prêt à vous être envoyé.\n\nJe serais la seule personne à y vivre, et je peux emménager à partir du 15 décembre. Je cherche à m'installer durablement.\n\nPour la visite, je suis disponible en semaine après 17 h.\n\nBien à vous,\nInès Mercier\n07 11 22 33 44",
+      "Bonjour,\n\nJe viens de voir votre annonce et elle me plaît beaucoup, en particulier pour le cachet.\n\nJe cherche un logement calme pour préparer l'agrégation.\n\nJe suis Inès Mercier, professeure, fonctionnaire. Je gagne 2 250 € net par mois. Je bénéficie de la garantie Visale, et mon dossier est prêt à vous être envoyé.\n\nJe serais la seule personne à y vivre. Je cherche à m'installer durablement.\n\nPour la visite, je suis disponible en semaine après 17 h.\n\nBien à vous,\nInès Mercier\n06 39 98 56 40",
   },
   {
     annonce: "Studio meublé",
@@ -163,7 +168,7 @@ export const MESSAGES: MessageExemple[] = [
     note: 14,
     ton: "Professionnel",
     texte:
-      "Bonjour,\n\nVotre annonce a retenu toute mon attention, en particulier pour la vue.\n\nJe suis Thomas Bastien, graphiste, indépendant. Mon revenu net est de 2 800 € par mois. J'ai un garant : une caution solidaire. L'ensemble des justificatifs (pièce d'identité, avis d'imposition, deux derniers bilans) est prêt à vous être transmis.\n\nNous serions 2 à y vivre, et nous pouvons emménager à partir du 1er décembre. Nous cherchons à nous installer pour au moins trois ans.\n\nPour la visite, je suis disponible en semaine, en fin de journée.\n\nCordialement,\nThomas Bastien\n06 90 80 70 60\nt.bastien@exemple.fr",
+      "Bonjour,\n\nVotre annonce a retenu toute mon attention, en particulier pour la vue.\n\nJe suis Thomas Bastien, graphiste, indépendant. Mon revenu net est de 2 800 € par mois. J'ai un garant : une caution solidaire. L'ensemble des justificatifs (pièce d'identité, avis d'imposition, deux derniers bilans) est prêt à vous être transmis.\n\nNous serions 2 à y vivre. Nous cherchons à nous installer pour au moins trois ans.\n\nPour la visite, je suis disponible en semaine, en fin de journée.\n\nCordialement,\nThomas Bastien\n06 39 98 80 70\nt.bastien@exemple.fr",
   },
 ];
 
@@ -176,10 +181,10 @@ export const MESSAGES: MessageExemple[] = [
 export const DECOMPOSITION = {
   note: 97,
   lignes: [
-    { critere: "Prix dans le budget", detail: "890 € ≤ 950 €", delta: 26 },
+    { critere: "Prix dans le budget", detail: "950 € au plus", delta: 26 },
     { critere: "Annonce très récente", detail: "moins de 2 h", delta: 20 },
     { critere: "Ville correspondante", detail: "Lyon 4e", delta: 20 },
-    { critere: "Surface suffisante", detail: "42 m² ≥ 30 m²", delta: 20 },
+    { critere: "Surface suffisante", detail: "30 m² au moins", delta: 20 },
     { critere: "Mots-clés trouvés", detail: "balcon, lumineux", delta: 10 },
     { critere: "Ascenseur présent", detail: "demandé", delta: 8 },
   ],

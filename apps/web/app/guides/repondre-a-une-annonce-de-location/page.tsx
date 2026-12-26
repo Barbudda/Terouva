@@ -98,8 +98,7 @@ export default function GuideRepondre() {
           garantie Visale. Mon dossier est complet.
         </p>
         <p>
-          Je serais la seule personne à y vivre, et je peux emménager à partir du 1er décembre. Je
-          cherche à m&apos;installer durablement.
+          Je serais la seule personne à y vivre. Je cherche à m&apos;installer durablement.
         </p>
         <p>Pour la visite, je suis disponible en semaine après 18 h ou le samedi.</p>
         <p>
@@ -107,7 +106,7 @@ export default function GuideRepondre() {
           <br />
           Camille Martin
           <br />
-          06 12 34 56 78
+          06 39 98 12 34
         </p>
       </div>
       <p>
