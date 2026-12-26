@@ -118,9 +118,19 @@ function parseCsv(s: string | null): string[] {
     .filter(Boolean);
 }
 
+/**
+ * Lit une date enregistrée. La base écrit « 2026-12-26 14:13:00 » en heure
+ * universelle, sans le dire : lue telle quelle, elle passait pour de l'heure
+ * locale et toutes les annonces vieillissaient d'une ou deux heures en France.
+ */
+export function lireDate(iso: string | number): number {
+  if (typeof iso === "number") return iso;
+  return Date.parse(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(iso) ? `${iso.replace(" ", "T")}Z` : iso);
+}
+
 function hoursSince(iso: string | null): number | null {
   if (!iso) return null;
-  const t = Date.parse(iso);
+  const t = lireDate(iso);
   if (Number.isNaN(t)) return null;
   return (Date.now() - t) / 3_600_000;
 }

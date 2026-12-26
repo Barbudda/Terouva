@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Listing, SearchProfile } from "./types";
-import { extractFloor, scoreListing } from "./scoring";
+import { extractFloor, lireDate, scoreListing } from "./scoring";
 
 // ────────────────────────────── fixtures ──────────────────────────────
 
@@ -349,5 +349,18 @@ describe("extractFloor", () => {
 
   it("ignores absurd floor numbers", () => {
     expect(extractFloor("99e étage")).toBe(null);
+  });
+});
+
+describe("lireDate", () => {
+  // La base écrit « AAAA-MM-JJ HH:MM:SS » en UTC, sans le dire : lue telle quelle, une annonce
+  // toute neuve passait pour vieille d'une à deux heures en France.
+  it("lit une date de la base comme de l'UTC", () => {
+    expect(lireDate("2026-12-26 10:00:00")).toBe(Date.UTC(2026, 11, 26, 10));
+  });
+
+  it("ne touche pas aux dates qui portent déjà leur fuseau", () => {
+    expect(lireDate("2026-12-26T10:00:00+01:00")).toBe(Date.UTC(2026, 11, 26, 9));
+    expect(lireDate(1_000)).toBe(1_000);
   });
 });
