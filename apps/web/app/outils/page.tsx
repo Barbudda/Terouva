@@ -94,12 +94,8 @@ export default function Outils() {
         <div className="cadre pt-10 md:pt-20">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="champ flex items-center gap-3 text-blue-clair">
-                <span aria-hidden className="h-px w-8 bg-blue-clair" />
-                Les outils gratuits
-              </p>
-              <h1 className="titre mt-6 text-[clamp(3rem,1.6rem+5.4vw,6rem)] text-ink">
-                Un dossier complet, <em className="font-normal italic text-blue-clair">un message prêt.</em>
+              <h1 className="titre text-[clamp(3rem,1.6rem+5.4vw,6rem)] text-ink">
+                Un dossier complet, <span className="text-blue-clair">un message prêt.</span>
               </h1>
               {/* Les trois outils sont décrits par leurs cartes, la confidentialité
                   par sa section : il ne reste que ce qu'aucune n'annonce. */}
@@ -156,11 +152,7 @@ export default function Outils() {
                         i % 2 === 0 ? "lg:col-span-6 lg:col-start-7" : "lg:col-span-6 lg:col-start-1",
                       )}
                     >
-                      <p className="champ text-accent">
-                        {String(i + 1).padStart(2, "0")} <span className="text-ink-3">/</span>{" "}
-                        <span className="text-ink">{o.court}</span>
-                      </p>
-                      <h2 className="titre mt-4 text-[clamp(1.875rem,1.3rem+2vw,2.75rem)] text-ink">
+                      <h2 className="titre text-[clamp(1.875rem,1.3rem+2vw,2.75rem)] text-ink">
                         {v?.gain ?? o.titre}
                       </h2>
                       {v && (
@@ -230,8 +222,7 @@ export default function Outils() {
           <section aria-labelledby="guides" className="mt-24">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="champ text-blue-clair">Les guides</p>
-                <h2 id="guides" className="titre titre--petit mt-3 text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-ink">
+                <h2 id="guides" className="titre titre--petit text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] text-ink">
                   Vos droits, en moins de dix minutes de lecture
                 </h2>
               </div>

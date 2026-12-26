@@ -52,7 +52,7 @@ export function MessagesTons({ lettres, depart }: { lettres: MessageExemple[]; d
       </div>
 
       {lettres.map((m, i) => (
-        <article
+        <div
           key={m.annonce}
           role="tabpanel"
           id={`${base}-lettre-${i}`}
@@ -76,7 +76,7 @@ export function MessagesTons({ lettres, depart }: { lettres: MessageExemple[]; d
               </p>
             ))}
           </div>
-        </article>
+        </div>
       ))}
     </div>
   );

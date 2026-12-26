@@ -149,8 +149,7 @@ async function Tableau() {
     <>
       <header className="mt-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Liste d&apos;attente</p>
-          <h1 className="display mt-2 text-[2rem] text-ink">
+          <h1 className="display text-[2rem] text-ink">
             <span className="numero">{actifs.length}</span>{" "}
             {actifs.length > 1 ? "personnes attendent" : "personne attend"}
           </h1>

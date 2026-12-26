@@ -14,8 +14,7 @@ export function RelaisOutil({ chemin }: { chemin?: string }) {
   if (!outil) return null;
   return (
     <aside aria-label="Outil gratuit" className="relais-outil mt-14 bg-night p-6 text-night-ink sm:p-8">
-      <p className="champ text-blue-clair">Outil gratuit</p>
-      <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
         <div className="max-w-[30rem]">
           <p className="text-[1.375rem] leading-tight font-medium">{outil.court}</p>
           <p className="mt-2 text-[15px] leading-relaxed text-night-ink-2">{typographier(outil.resume)}</p>

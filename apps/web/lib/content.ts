@@ -63,7 +63,6 @@ export const NAV_COLONNES = [
  * dessous, dans la rangée des plateformes.
  */
 export const HERO = {
-  eyebrow: "",
   titleLead: "Gagnez la course",
   titleTail: "au logement.",
   /** Le gain d'abord, puis qui fait quoi. */
@@ -239,7 +238,6 @@ export const SIGNUP = {
  * MySweetImmo cité ; il porte une urgence réelle, qu'on n'a pas à fabriquer.
  */
 export const PROBLEM = {
-  eyebrow: "Ce que vous y gagnez",
   titreLead: "Près de deux candidats sur trois",
   titreTail: "écrivent dans l'heure.",
   texte:

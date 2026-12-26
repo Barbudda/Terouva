@@ -587,21 +587,11 @@ body {
   text-wrap: balance;
 }
 
-/* La mention : Fraunces italique, petite, à l'encre grise. Elle précède un
-   énoncé comme une rubrique de presse. `eyebrow` est son ancien nom. */
-.mention,
-.eyebrow {
-  font-family: var(--font-serif);
-  font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 24;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.0625rem;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-blue-clair);
-}
-.monde-papier .mention {
-  color: var(--color-accent-ink);
+/* Aucun italique sur le site (Hugo, 26 décembre) : l'insistance se lit à la
+   graisse. */
+em {
+  font-style: normal;
+  font-weight: 600;
 }
 
 /* Le paragraphe-énoncé et la seconde voix de la coquille « papier large ». */

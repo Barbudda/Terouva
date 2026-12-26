@@ -34,7 +34,7 @@ export function PiedLogotype({
                   <li key={l.href + l.label}>
                     <Link
                       href={l.href}
-                      className="inline-block py-1.5 text-[15px] leading-snug text-ink-2 transition-colors duration-150 hover:text-ink"
+                      className="inline-flex min-h-11 items-center text-[15px] leading-snug sm:min-h-0 sm:py-1.5 text-ink-2 transition-colors duration-150 hover:text-ink"
                     >
                       {l.label}
                     </Link>
